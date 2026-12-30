@@ -90,6 +90,12 @@ function Portrait({ npc }: { npc: Npc }) {
         {npc.blazer && (
           <path d="M20 33 L24 42 L28 33 Z" fill={npc.blouse ?? '#f4efe6'} />
         )}
+        {npc.medic && (
+          <g fill="none" stroke="#27405a" strokeWidth="1.5">
+            <path d="M18.5 32.5 C18.5 41 29.5 41 29.5 32.5 M24 39 L24 42" />
+            <circle cx="24" cy="43.5" r="1.8" fill="#c9d2da" />
+          </g>
+        )}
         <rect x="21" y="27" width="6" height="6" fill={skin} />
         <circle cx="24" cy="20" r="9" fill={skin} />
         <path d="M15 19 C15 11 33 11 33 19 C30 15 18 15 15 19 Z" fill={hair} />

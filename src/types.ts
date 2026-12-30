@@ -203,6 +203,11 @@ export interface Npc {
   blazer?: string
   /** The blouse under it. Off-white if not given. */
   blouse?: string
+  /**
+   * Dressed for the ward: a white `blazer` grows into a doctor's coat, with
+   * tails to the knee, a stethoscope, a badge and pens in the pocket.
+   */
+  medic?: boolean
   /** A mouth, turned up. Reserved for the people he is glad to see. */
   smile?: boolean
   /** In a dinner jacket. Set for the day by `feastWear`, never otherwise. */

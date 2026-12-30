@@ -1416,10 +1416,16 @@ export const NPCS: Npc[] = [
     colors: {
       skin: SKIN.light,
       hair: '#5a3a28',
-      shirt: '#2f8f9b',
-      pants: '#2f8f9b',
+      shirt: '#f4f7f8',
+      pants: '#f4f7f8',
     },
     hair: 'long',
+    /* Whites, the coat and all, so she reads as the hospital from across a
+       floor of people dressed for an office. The scrubs show at the neck and
+       the cuffs, which is what keeps the coat's edges visible. */
+    blazer: '#ffffff',
+    blouse: '#9fd3d6',
+    medic: true,
     smile: true,
     lines: [
       'Dana, charge nurse. I am the one holding the schedule when somebody calls out at five in the morning.',

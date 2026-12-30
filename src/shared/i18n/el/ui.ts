@@ -186,6 +186,11 @@ export const UI: Record<string, string> = {
   'The journal, the keyring and everything found have been forgotten.':
     'Το ημερολόγιο, τα κλειδιά και ό,τι είχες βρει ξεχάστηκαν.',
 
+  /* ------------------------------ Cheats ----------------------------- */
+  Cheats: 'Κρυφοί κωδικοί',
+  'Cheat code': 'Κρυφός κωδικός',
+  'Say the magic word…': 'Πες τη μαγική λέξη…',
+
   /* --------------------------- Controls list -------------------------- */
   Move: 'Κίνηση',
   Sprint: 'Τρέξιμο',

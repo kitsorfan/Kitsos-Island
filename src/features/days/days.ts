@@ -89,6 +89,8 @@ export function keepsakeFor(
 }
 
 interface DayCard {
+  /** What it is called, for the calendar in features/cheats. */
+  name: string
   /** What the title screen says, under the name of the island. */
   greeting: string
   icon: string
@@ -98,21 +100,25 @@ interface DayCard {
 
 export const DAYS: Record<SpecialDay, DayCard> = {
   birthday: {
+    name: 'Kitsos’ birthday',
     greeting: 'It is Kitsos’ birthday today. The cake is by the square!',
     icon: '🎂',
     mood: 'birthday',
   },
   independence: {
+    name: 'Greek Independence Day',
     greeting: '25 March 1821. Happy Greek Independence Day!',
     icon: '💙',
     mood: 'parade',
   },
   ochi: {
+    name: 'Ochi Day',
     greeting: '28 October 1940. Happy Ochi Day!',
     icon: '💙',
     mood: 'parade',
   },
   easter: {
+    name: 'Greek Easter',
     greeting: 'Christos Anesti! Happy Easter!',
     icon: '🕯️',
     mood: 'easter',

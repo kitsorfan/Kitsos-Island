@@ -132,6 +132,20 @@ export const FEAST: Record<string, string> = {
   'I made a snowman! He does not go forward OR turn. Yet.':
     'Έφτιαξα χιονάνθρωπο! Ούτε μπροστά πάει ούτε στρίβει. Προς το παρόν.',
 
+  /* ------------------- the calendar a cheat brings out --------------- */
+  'Christmas on the island': 'Χριστούγεννα στο νησί',
+  'Greek Independence Day': 'Επέτειος της Επανάστασης του 1821',
+  'Ochi Day': 'Επέτειος του Όχι',
+  'Greek Easter': 'Πάσχα',
+  'A day like any other': 'Μια μέρα σαν όλες τις άλλες',
+  'What the island celebrates': 'Τι γιορτάζει το νησί',
+  'Previous year': 'Προηγούμενη χρονιά',
+  'Next year': 'Επόμενη χρονιά',
+  'Go to this day': 'Πάμε σ’ αυτή τη μέρα',
+  'Back to today': 'Πίσω στο σήμερα',
+  'The island opens again on the day you choose. What you have found is kept.':
+    'Το νησί θα ξανανοίξει στη μέρα που διάλεξες. Ό,τι έχεις βρει δεν χάνεται.',
+
   /* ------------------------------ his birthday ----------------------- */
   'It is Kitsos’ birthday today. The cake is by the square!':
     'Σήμερα ο Κίτσος έχει γενέθλια. Η τούρτα είναι δίπλα στην πλατεία!',

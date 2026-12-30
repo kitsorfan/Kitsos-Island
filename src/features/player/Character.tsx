@@ -13,7 +13,9 @@ import { partyBeat } from '../party/partyLogic'
 import { RING } from '../party/partyData'
 import { starShape } from '../launch/starShape'
 import { SEASON } from '../christmas/season'
-import type { HandLight, Npc } from '../../types'
+import { Carried, PartyHat } from '../days/Carried'
+import { isToday } from '../days/days'
+import type { HandLight, Keepsake, Npc } from '../../types'
 
 export interface CharacterMotion {
   moving: boolean
@@ -119,7 +121,9 @@ interface CharacterProps {
   map?: boolean
   /** A crash helmet in this colour, over the hair. Nobody rides without one. */
   helmet?: string
-  /** Keeps the Christmas hat off, for whoever is dressed for something else. */
+  /** What they are carrying for the day, if their hands are free for it. */
+  keepsake?: Keepsake
+  /** Keeps a festive hat off whoever is dressed for something else. */
   bareheaded?: boolean
   /** Match kit in a team colour: a bib over the shirt and a mask over the eyes. */
   kit?: string
@@ -218,6 +222,7 @@ export function Character({
   bouquet = false,
   map = false,
   helmet,
+  keepsake,
   bareheaded = false,
   spacesuit,
   starShirt,
@@ -225,6 +230,8 @@ export function Character({
   kit,
   ring = false,
 }: CharacterProps) {
+  /** Held up in front of him like a torch, and put away for anything else. */
+  const carried = gun || hand || ring ? undefined : keepsake
   const root = useRef<Group>(null)
   const body = useRef<Group>(null)
   const legL = useRef<Group>(null)
@@ -352,7 +359,7 @@ export function Character({
         ? -1.36 - lean + kick * 0.2
         : ring
           ? -1.22 - lean + Math.sin(t * 1.4) * 0.02
-          : hand === 'torch'
+          : hand === 'torch' || carried
             ? -0.95 - lean + Math.sin(phase.current) * 0.05
             : hand === 'flashlight'
               ? -1.18 - lean + Math.sin(phase.current) * 0.05
@@ -361,7 +368,7 @@ export function Character({
         ? -0.44
         : ring
           ? -0.12
-          : hand === 'torch'
+          : hand === 'torch' || carried
             ? -0.36
             : hand === 'flashlight'
               ? -0.16
@@ -1416,9 +1423,11 @@ export function Character({
                     )}
                   </group>
                 )}
-                {(hand || ring) && arm.ref === armL && (
+                {(hand || ring || carried) && arm.ref === armL && (
                   <group ref={gripRef} position={[0, -0.6, 0]}>
-                    {hand ? <HandLightRig kind={hand} /> : <RingBand />}
+                    {hand && <HandLightRig kind={hand} />}
+                    {!hand && ring && <RingBand />}
+                    {carried && <Carried kind={carried} />}
                   </group>
                 )}
               </group>
@@ -1514,13 +1523,14 @@ export function Character({
               {helmet && !spacesuit && <Helmet color={helmet} />}
               {kit && !helmet && !spacesuit && <Mask color={kit} />}
               {!helmet && !spacesuit && <Accessory prop={prop} />}
-              {SEASON &&
+              {FESTIVE &&
                 !bareheaded &&
                 !helmet &&
                 !spacesuit &&
                 !kit &&
                 !suit &&
-                !(prop && HEADWEAR.has(prop)) && <SantaHat />}
+                !(prop && HEADWEAR.has(prop)) &&
+                (SEASON ? <SantaHat /> : <PartyHat color={hatColor(seed)} />)}
             </group>
           </group>
         </group>
@@ -2771,6 +2781,13 @@ const HEADWEAR = new Set<Npc['prop']>([
   'hardhat',
   'flowers',
 ])
+
+/** Whether there is a hat for everybody today, and which one. */
+const FESTIVE = SEASON || isToday('birthday')
+
+const HATS = ['#ff5a4e', '#ffd166', '#5fd08a', '#63b8ff', '#ff8ad0']
+const hatColor = (seed: number) =>
+  HATS[Math.floor(Math.abs(seed) * 10) % HATS.length]
 
 /**
  * The hat everybody with a bare head is in from December to the seventh of

@@ -36,6 +36,7 @@ import { CHALLENGE_EARSHOT, GUARD } from './guard'
 import { HIDE, PLAYERS } from '../hide/hideLogic'
 import { resolveCollisions } from '../../shared/engine/collision'
 import { ISLAND_WALK_RADIUS } from '../island/world'
+import { keepsakeFor } from '../days/days'
 import { STATIC_COLLIDERS } from '../island/terrainLogic'
 import type { Collider } from '../island/terrainLogic'
 import { useGame } from '../../shared/state/store'
@@ -241,6 +242,8 @@ function NpcActor({
   /** Any game of hide and seek at all, which hides the journal marker: a
    *  yellow exclamation over somebody's head rather gives them away. */
   const anonymous = useGame((s) => s.hide !== null)
+  /** What everybody has in their hand today, which on most days is nothing. */
+  const keepsake = useGame((s) => keepsakeFor(s.night))
 
   useEffect(() => {
     // `at` is the authority once the frame loop has it, so somebody whose
@@ -827,6 +830,7 @@ function NpcActor({
           map={npc.map}
           // Dressed for dinner, which is a different sort of hat.
           bareheaded={feasting}
+          keepsake={anonymous || feasting ? undefined : keepsake}
           gun={Boolean(team) && !painted}
           gunColor={team === 'friend' ? PAINT.friend : PAINT.enemy}
           kit={

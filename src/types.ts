@@ -114,6 +114,15 @@ export interface DinnerSuit {
   buttonhole: string
 }
 
+/** The single days the island dresses for. See features/days. */
+export type SpecialDay = 'birthday' | 'independence' | 'ochi' | 'easter'
+
+/**
+ * What the townspeople carry about on one of them: a paper flag, a red egg
+ * to knock against somebody else's, or the candle from the midnight service.
+ */
+export type Keepsake = 'flag' | 'egg' | 'candle'
+
 /** What the player can carry in his off hand after dark, or nothing. */
 export type HandLight = 'torch' | 'flashlight'
 export type Carried = HandLight | 'none'
@@ -159,6 +168,8 @@ export interface Npc {
   lines: string[]
   /** Said first, from the first of December to the seventh of January. */
   seasonLines?: string[]
+  /** And on the single days the island dresses for, on the day itself. */
+  dayLines?: Partial<Record<SpecialDay, string[]>>
   /** Omitted for ambient townsfolk, who do not count toward the journal. */
   journal?: { title: string; body: string }
   /** Optional accessory rendered on the character. */

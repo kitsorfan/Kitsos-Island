@@ -34,6 +34,7 @@ import type { Mood } from './features/radio/music'
 import { setMood, setMusicEnabled, setMusicLevel } from './features/radio/music'
 import { FEAST_AREA } from './features/party/feast'
 import { SEASON } from './features/christmas/season'
+import { DAY_MOOD } from './features/days/days'
 import { TRAILER } from './features/trailer/rig'
 
 /**
@@ -149,9 +150,8 @@ export default function App() {
                      and night, and not only to the basement. */
                   SEASON
                   ? 'christmas'
-                  : night
-                    ? 'night'
-                    : 'island'
+                  : /* And a feast day has its own tune, after dark too. */
+                    (DAY_MOOD ?? (night ? 'night' : 'island'))
               : /* The summit room is a flight deck and gets the fanfare.
                    'lighthouse' - the quiet, shimmering one - was written for
                    a keeper's room, and it is the wrong music for a man

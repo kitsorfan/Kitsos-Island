@@ -4,6 +4,7 @@ import { Hide } from '../hide/Hide'
 import { Buildings } from './Buildings'
 import { Christmas } from '../christmas/Christmas'
 import { Daylight } from './Daylight'
+import { FeastDays } from '../days/FeastDays'
 import { Foliage } from './Foliage'
 import { GamesBoard } from '../arcade/GamesBoard'
 import { MotoGame } from '../moto/Moto'
@@ -19,6 +20,7 @@ import { Props } from './Props'
 import { SEASON } from '../christmas/season'
 import { Snowed } from '../christmas/Snowed'
 import { SwimWake } from '../rescue/Swim'
+import { TODAY } from '../days/days'
 import { swimmingPlayer } from '../rescue/swimLogic'
 import { Terrain } from './Terrain'
 import { Water } from './Water'
@@ -55,6 +57,7 @@ export function Island() {
         <GamesBoard />
       </Snowed>
       {SEASON && <Christmas />}
+      {TODAY.length > 0 && <FeastDays />}
       <PartyButton />
       <Npcs area="island" />
       {/* On the bike, up in the basket or out at sea the game owns the

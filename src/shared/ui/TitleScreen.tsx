@@ -1,5 +1,6 @@
 import { NAME, PROFILE } from '../../features/cv/profile'
 import { SEASON, SEASON_GREETING } from '../../features/christmas/season'
+import { DAYS, TODAY } from '../../features/days/days'
 import { useGame } from '../state/store'
 import * as sfx from '../engine/audio'
 import { useT } from '../i18n/useT'
@@ -29,6 +30,12 @@ export function TitleScreen() {
             <span aria-hidden>🎄</span>
           </p>
         )}
+        {TODAY.map((day) => (
+          <p key={day} className={`title__season title__season--${day}`}>
+            <span aria-hidden>{DAYS[day].icon}</span> {t(DAYS[day].greeting)}{' '}
+            <span aria-hidden>{DAYS[day].icon}</span>
+          </p>
+        ))}
         <p className="title__name">{t(NAME)}</p>
         <p className="title__role">
           {t(PROFILE.title)} · {t(PROFILE.location)}

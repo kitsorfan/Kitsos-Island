@@ -164,12 +164,18 @@ canvas {
     6px 6px 0 rgba(42, 32, 51, 0.22);
 }
 
-/* Only from the first of December to the seventh of January. */
+/* Only from the first of December to the seventh of January, and on the
+   single days the island dresses for. */
 .title__season {
   margin: 1.4rem 0 -0.4rem;
   font-size: 1.12rem;
   font-weight: 800;
   color: #b3372a;
+}
+
+.title__season--independence,
+.title__season--ochi {
+  color: #0d5eaf;
 }
 
 .title__name {

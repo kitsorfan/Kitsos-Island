@@ -432,6 +432,9 @@ export const NPCS: Npc[] = [
       [6, -8],
     ],
     pace: 1.7,
+    seasonLines: [
+      'Happy holidays! We turn the fountain off for the winter, so we stood the tree in it. No complaints so far.',
+    ],
     lines: [
       'Welcome to KITSOS TOWN! Small island, big CV.',
       `Everything here belongs to ${PROFILE.nickname} ${PROFILE.lastName}, a senior full stack engineer and technical lead out of ${PROFILE.location}.`,
@@ -676,6 +679,9 @@ export const NPCS: Npc[] = [
       pants: '#43484f',
     },
     prop: 'cap',
+    seasonLines: [
+      'The lights stay up until the seventh of January. That is Saint John’s, which makes it my nameday, so nobody goes up a ladder before the cake.',
+    ],
     lines: [
       'Sea is calm. Good day for a long conversation.',
       'Athens is over that horizon. That is where he lives and works.',
@@ -709,6 +715,9 @@ export const NPCS: Npc[] = [
     gives: 'm-house',
     missionLines: [
       'Shelf by the chessboard. You cannot miss it, he never tidies.',
+    ],
+    seasonLines: [
+      'There are melomakarona in the oven. You are not leaving this street without a plate of them.',
     ],
     lines: [
       'That is his house, right there. Lights on late, always.',
@@ -775,6 +784,7 @@ export const NPCS: Npc[] = [
       [-62, -42],
     ],
     pace: 2.2,
+    seasonLines: ['I made a snowman! He does not go forward OR turn. Yet.'],
     lines: [
       'Look! My robot goes forward AND turns!',
       'Kitsos taught robotics to kids like me at Citylab in Alimos, 2020 to 2021.',

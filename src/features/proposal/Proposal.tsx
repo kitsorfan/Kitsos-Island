@@ -293,6 +293,8 @@ export function Proposal() {
           danceStyle={3}
           scale={1.02}
           ring={wearing}
+          // Not tonight, whatever the date is.
+          bareheaded
         />
         <pointLight
           ref={lamp}

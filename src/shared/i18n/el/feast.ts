@@ -120,4 +120,15 @@ export const FEAST: Record<string, string> = {
     'Εσύ και ο Κωστής χτίζετε. Εγώ πρώτα σχεδιάζω και μετά τσακώνομαι με όποιον πρέπει να το χτίσει. Ίδια οικογένεια προβλημάτων.',
   'Chronia polla! And happy Christmas, in that order, since the nameday is the one people forget.':
     'Χρόνια πολλά! Και καλά Χριστούγεννα, με αυτή τη σειρά, γιατί τη γιορτή είναι που ξεχνάει ο κόσμος.',
+
+  /* ----------- the whole island, 1 December to 7 January ------------- */
+  'Merry Christmas and a happy New Year!': 'Καλά Χριστούγεννα και καλή χρονιά!',
+  'Happy holidays! We turn the fountain off for the winter, so we stood the tree in it. No complaints so far.':
+    'Καλές γιορτές! Το σιντριβάνι τον χειμώνα το κλείνουμε, οπότε στήσαμε το δέντρο μέσα. Μέχρι στιγμής δεν γκρίνιαξε κανείς.',
+  'The lights stay up until the seventh of January. That is Saint John’s, which makes it my nameday, so nobody goes up a ladder before the cake.':
+    'Τα λαμπάκια μένουν ως τις επτά του Γενάρη. Είναι του Αϊ-Γιαννιού και γιορτάζω, οπότε σκάλα δεν ανεβαίνει κανείς πριν κόψουμε την τούρτα.',
+  'There are melomakarona in the oven. You are not leaving this street without a plate of them.':
+    'Έχω μελομακάρονα στον φούρνο. Δεν φεύγεις από τη γειτονιά αν δεν πάρεις ένα πιάτο.',
+  'I made a snowman! He does not go forward OR turn. Yet.':
+    'Έφτιαξα χιονάνθρωπο! Ούτε μπροστά πάει ούτε στρίβει. Προς το παρόν.',
 }

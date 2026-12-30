@@ -1,4 +1,5 @@
 import { NAME, PROFILE } from '../../features/cv/profile'
+import { SEASON, SEASON_GREETING } from '../../features/christmas/season'
 import { useGame } from '../state/store'
 import * as sfx from '../engine/audio'
 import { useT } from '../i18n/useT'
@@ -22,6 +23,12 @@ export function TitleScreen() {
           <span>{t('KITSOS')}</span>
           <span>{t('ISLAND')}</span>
         </h1>
+        {SEASON && (
+          <p className="title__season">
+            <span aria-hidden>🎄</span> {t(SEASON_GREETING)}{' '}
+            <span aria-hidden>🎄</span>
+          </p>
+        )}
         <p className="title__name">{t(NAME)}</p>
         <p className="title__role">
           {t(PROFILE.title)} · {t(PROFILE.location)}

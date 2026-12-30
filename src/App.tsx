@@ -33,6 +33,7 @@ import { setMuted, setSfxLevel } from './shared/engine/audio'
 import type { Mood } from './features/radio/music'
 import { setMood, setMusicEnabled, setMusicLevel } from './features/radio/music'
 import { FEAST_AREA } from './features/party/feast'
+import { SEASON } from './features/christmas/season'
 import { TRAILER } from './features/trailer/rig'
 
 /**
@@ -144,9 +145,13 @@ export default function App() {
             (area === 'island'
               ? party
                 ? 'party'
-                : night
-                  ? 'night'
-                  : 'island'
+                : /* The carol belongs to the whole island at Christmas, day
+                     and night, and not only to the basement. */
+                  SEASON
+                  ? 'christmas'
+                  : night
+                    ? 'night'
+                    : 'island'
               : /* The summit room is a flight deck and gets the fanfare.
                    'lighthouse' - the quiet, shimmering one - was written for
                    a keeper's room, and it is the wrong music for a man
@@ -156,7 +161,9 @@ export default function App() {
                 : // The one room on the island with a date attached to it.
                   area === FEAST_AREA && christmas
                   ? 'christmas'
-                  : 'indoor')),
+                  : SEASON
+                    ? 'fireside'
+                    : 'indoor')),
     )
   }, [
     area,

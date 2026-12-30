@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import { Color } from 'three'
+import { SEASON } from '../christmas/season'
 import { useGame } from '../../shared/state/store'
-import { conditionsOf, gloom } from './weatherLogic'
+import { FLURRIES, conditionsOf, gloom } from './weatherLogic'
 import type { Conditions } from './weatherLogic'
 
 /**
@@ -12,10 +13,17 @@ import type { Conditions } from './weatherLogic'
  * is worked out here, once, and the three of them ask for it.
  */
 
-/** The weather on the island now: fair whenever Live is off. */
+/**
+ * The weather on the island now: fair whenever Live is off, or a little snow
+ * at Christmas. A real reading always wins, so Live over a mild Athens in
+ * December is still Athens; the snow already on the ground stays there.
+ */
 export function useConditions(): Conditions {
   const weather = useGame((s) => s.weather)
-  return useMemo(() => conditionsOf(weather), [weather])
+  return useMemo(
+    () => (SEASON && !weather ? FLURRIES : conditionsOf(weather)),
+    [weather],
+  )
 }
 
 /** A bright overcast: the colour of a sky that is all cloud at noon. */

@@ -8,6 +8,8 @@ import {
   type MeshBasicMaterial,
   type MeshStandardMaterial,
 } from 'three'
+import { DoorWreath } from '../../christmas/DoorWreath'
+import { SEASON } from '../../christmas/season'
 import { useGame } from '../../../shared/state/store'
 import { bandShed, revealPhase } from '../../launch/revealLogic'
 import {
@@ -119,6 +121,7 @@ function Door({
         <sphereGeometry args={[0.08, 8, 6]} />
         <meshStandardMaterial color="#f0c14b" metalness={0.6} roughness={0.3} />
       </mesh>
+      {SEASON && <DoorWreath position={[0, height * 0.22, 0.16]} />}
       {/* The step. Its top used to sit at exactly the height of the ground,
           which put two flat surfaces on the same plane and left the pair of
           them fighting over the depth buffer — the flicker you saw at the

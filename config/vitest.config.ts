@@ -80,6 +80,7 @@ export default defineConfig({
         'src/features/rescue/{Boat,Swim}.tsx',
         'src/features/rescue/lifeboatHull.ts',
         'src/features/lecture/Slides.tsx',
+        'src/features/christmas/*.tsx',
         'src/features/arcade/GamesBoard.tsx',
         'src/features/showcase/ProjectScreen.tsx',
         'src/features/live/Weather.tsx',

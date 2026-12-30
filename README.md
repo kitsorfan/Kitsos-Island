@@ -236,6 +236,7 @@ src/
     arcade/       the games board and the list it offers
     paintball/  moto/  balloon/  hide/  rescue/     one minigame each
     live/         the live sky: the sun over Athens, the weather, the card
+    christmas/    the season: snow, lights, the tree, and the dates it is up
     lecture/  party/  proposal/  calendar/  radio/  toys/
     showcase/     the side projects: their screens in the Work lobby and their cards
   shared/
@@ -281,6 +282,18 @@ Some notes on how it hangs together:
   A game, a party or the candles keep the light they started in: the sun
   coming up over Athens waits for them to finish. Pressing Day / Night by
   hand takes Live off.
+- **It is Christmas from 1 December to 7 January.** Both days included, by the
+  visitor's own clock: snow on the ground and on everything that faces the
+  sky, lights on the roofs and the lamp posts, the tree standing in the
+  fountain, snowmen, Santa hats, a tree in the main room of six buildings,
+  and a carol instead of the usual tune. `features/christmas/season.ts` holds
+  the dates and is the only place that asks; it is read once, as the page
+  loads, and for the rest of the year none of it is drawn. The snow is a few
+  lines added to the materials' own shader (`Snowed.tsx`) rather than a white
+  copy of every model, and all the bulbs go out in a handful of draw calls.
+  Live still has the last word on the weather, and the trailer is always
+  filmed in summer. The wall calendar in the basement keeps a Christmas of
+  its own, and is a separate thing.
 - **The music is composed in code**, not shipped as a file — a I–V–vi–IV loop in
   D major with a pad, bass, arpeggio, melody and light percussion, scheduled a
   bar and a half ahead of the audio clock. Original by construction, so there is

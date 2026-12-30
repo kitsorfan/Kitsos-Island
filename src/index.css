@@ -164,6 +164,14 @@ canvas {
     6px 6px 0 rgba(42, 32, 51, 0.22);
 }
 
+/* Only from the first of December to the seventh of January. */
+.title__season {
+  margin: 1.4rem 0 -0.4rem;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #b3372a;
+}
+
 .title__name {
   margin: 1.5rem 0 0.2rem;
   font-size: 1.5rem;

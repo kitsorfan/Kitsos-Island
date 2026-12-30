@@ -23,6 +23,8 @@ import { ARMY_AREA, admits } from '../army/army'
 import { Barracks } from '../army/Barracks'
 import { ProjectScreen, ShowcaseFrame } from '../showcase/ProjectScreen'
 import { SHOWCASE } from '../showcase/projects'
+import { RoomLights } from '../christmas/RoomLights'
+import { SEASON } from '../christmas/season'
 import { liftPhase } from '../lift/lift'
 import { useGame } from '../../shared/state/store'
 import { useT } from '../../shared/i18n/useT'
@@ -167,6 +169,8 @@ function Room({ interior }: { interior: InteriorData }) {
   const walls = useRef<Group>(null)
   const camera = useThree((s) => s.camera)
   const night = useGame((s) => s.night)
+  /* Everywhere but the flight deck, which is a spaceship. */
+  const strung = SEASON && interior.id !== LAUNCH_AREA
 
   /**
    * The floor, with a hole cut for every stairwell. The shape is drawn in
@@ -231,6 +235,9 @@ function Room({ interior }: { interior: InteriorData }) {
             <Window side={w.side} at={w.at} hx={hx} hz={hz} night={night} />
           </group>
         ))}
+        {strung && (
+          <RoomLights half={interior.half} height={WALL_HEIGHT - 0.5} />
+        )}
         <mesh
           userData={{ side: 'north' }}
           position={[0, WALL_HEIGHT / 2, -hz - 0.2]}

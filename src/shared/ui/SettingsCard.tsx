@@ -5,6 +5,7 @@ import * as sfx from '../engine/audio'
 import type { Quality } from '../../types'
 import { LOCALES, fill, useTranslate } from '../i18n'
 import { useScreen } from './useScreen'
+import { CheatCode } from '../../features/cheats/CheatCode'
 
 /**
  * Everything the visitor is allowed to turn down, in one place.
@@ -229,6 +230,8 @@ export function SettingsCard() {
           </button>
         )}
       </div>
+
+      <CheatCode />
 
       {/* A keyboard chart, and a phone has no keyboard to read it against. */}
       {!mobile && (

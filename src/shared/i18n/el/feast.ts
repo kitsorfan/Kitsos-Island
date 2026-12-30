@@ -131,4 +131,56 @@ export const FEAST: Record<string, string> = {
     'Έχω μελομακάρονα στον φούρνο. Δεν φεύγεις από τη γειτονιά αν δεν πάρεις ένα πιάτο.',
   'I made a snowman! He does not go forward OR turn. Yet.':
     'Έφτιαξα χιονάνθρωπο! Ούτε μπροστά πάει ούτε στρίβει. Προς το παρόν.',
+
+  /* ------------------- the calendar a cheat brings out --------------- */
+  'Christmas on the island': 'Χριστούγεννα στο νησί',
+  'Greek Independence Day': 'Επέτειος της Επανάστασης του 1821',
+  'Ochi Day': 'Επέτειος του Όχι',
+  'Greek Easter': 'Πάσχα',
+  'A day like any other': 'Μια μέρα σαν όλες τις άλλες',
+  'What the island celebrates': 'Τι γιορτάζει το νησί',
+  'Previous year': 'Προηγούμενη χρονιά',
+  'Next year': 'Επόμενη χρονιά',
+  'Go to this day': 'Πάμε σ’ αυτή τη μέρα',
+  'Back to today': 'Πίσω στο σήμερα',
+  'The island opens again on the day you choose. What you have found is kept.':
+    'Το νησί θα ξανανοίξει στη μέρα που διάλεξες. Ό,τι έχεις βρει δεν χάνεται.',
+
+  /* ------------------------------ his birthday ----------------------- */
+  'It is Kitsos’ birthday today. The cake is by the square!':
+    'Σήμερα ο Κίτσος έχει γενέθλια. Η τούρτα είναι δίπλα στην πλατεία!',
+  'You picked a good day. The eighth of April: it is his birthday. The cake by the square is for everybody.':
+    'Πέτυχες τη μέρα! 8 Απριλίου σήμερα, έχει γενέθλια. Η τούρτα δίπλα στην πλατεία είναι για όλους.',
+  'It is his birthday, so I let him win this morning. That is what I am telling people, anyway.':
+    'Έχει γενέθλια, οπότε το πρωί τον άφησα να κερδίσει. Έτσι λέω σε όλους, τουλάχιστον.',
+  'It is his birthday, bless him. He will tell you not to make a fuss. Make a fuss.':
+    'Έχει γενέθλια σήμερα, να μας ζήσει! Θα σου πει να μην το κάνεις θέμα. Εσύ να το κάνεις.',
+
+  /* ------------------------------- 25 March -------------------------- */
+  '25 March 1821. Happy Greek Independence Day!':
+    '25η Μαρτίου 1821. Χρόνια πολλά!',
+  'Chronia polla! Two feasts on one day: the Revolution of 1821 and the Annunciation. Hence all the flags.':
+    'Χρόνια πολλά! Διπλή γιορτή σήμερα: η Επανάσταση του 1821 και ο Ευαγγελισμός. Γι’ αυτό και οι σημαίες.',
+  'Fried cod and skordalia today, like every twenty-fifth of March. If you are meeting anybody later, go easy on the garlic.':
+    'Σήμερα έχει μπακαλιάρο σκορδαλιά, όπως κάθε 25η Μαρτίου. Αν έχεις ραντεβού μετά, κόψε κάτι από το σκόρδο.',
+  'I marched in the school parade! Left, right, left, right. My robot cannot do that yet.':
+    'Έκανα παρέλαση με το σχολείο! Εν, δυο, εν, δυο! Το ρομπότ μου δεν το μπορεί ακόμα.',
+
+  /* ------------------------------ 28 October ------------------------- */
+  '28 October 1940. Happy Ochi Day!': '28η Οκτωβρίου 1940. Χρόνια πολλά!',
+  'Chronia polla! On 28 October 1940 an army asked to be let through, and the answer was no. We put it up every year, in large letters.':
+    'Χρόνια πολλά! Στις 28 Οκτωβρίου 1940 ένας στρατός ζήτησε να περάσει, κι η απάντηση ήταν ΟΧΙ. Τη στήνουμε κάθε χρόνο, με μεγάλα γράμματα.',
+  'He made a quiz about today, OXI 1940. It is on a screen on the ground floor of the Work District. Eighteen out of twenty and there is a medal in it.':
+    'Έχει φτιάξει κουίζ για τη σημερινή μέρα, το ΟΧΙ 1940. Είναι σε μια οθόνη στο ισόγειο της Συνοικίας Εργασίας. Με 18 στα 20 παίρνεις και μετάλλιο.',
+  'Today we think of the ones who spent that winter up in the mountains.':
+    'Σήμερα ο νους μας είναι σ’ εκείνους που έβγαλαν τον χειμώνα του ’40 στα βουνά.',
+
+  /* -------------------------------- Easter --------------------------- */
+  'Christos Anesti! Happy Easter!': 'Χριστός Ανέστη! Χρόνια πολλά!',
+  'Christos Anesti! The spit has been turning since seven this morning. Find a bench and stay a while.':
+    'Χριστός Ανέστη! Η σούβλα γυρίζει από τις επτά το πρωί. Πιάσε ένα παγκάκι και κάτσε μαζί μας.',
+  'Lamb today. The fish have the day off.':
+    'Σήμερα έχει αρνί. Τα ψάρια έχουν ρεπό.',
+  'Take a red egg and knock it against mine. If yours does not crack, you have good luck all year.':
+    'Πάρε ένα κόκκινο αυγό να τσουγκρίσουμε. Αν δεν σπάσει το δικό σου, θα έχεις τύχη όλο τον χρόνο.',
 }

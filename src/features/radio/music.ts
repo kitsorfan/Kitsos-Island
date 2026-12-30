@@ -26,6 +26,10 @@ export type Mood =
   | 'christmas'
   /** The same carol from inside, the way 'indoor' is the island's tune. */
   | 'fireside'
+  /** The single days in features/days: his birthday, the flags, and Easter. */
+  | 'birthday'
+  | 'parade'
+  | 'easter'
   /**
    * On the flight deck, with a rocket standing over him.
    *
@@ -1021,6 +1025,227 @@ function scheduleChristmas(ac: AudioContext, index: number, at: number) {
   thump(ac, at + BEAT * 2, 0.2, 92, 42)
 }
 
+/* ------------------------------ the feast days ------------------------- */
+
+/**
+ * His birthday. The one tune everybody would expect is not here, for the
+ * same reason there is no carol above: what plays on this island was written
+ * on it. This is the island's own key with a paper hat on: a music box for
+ * the tune, a bass that hops rather than walks, and handclaps.
+ */
+const BIRTHDAY: Chord[] = [
+  { bass: 38, triad: [62, 66, 69] }, // D
+  { bass: 43, triad: [62, 67, 71] }, // G
+  { bass: 45, triad: [61, 64, 69] }, // A
+  { bass: 38, triad: [62, 66, 69] }, // D
+  { bass: 35, triad: [62, 66, 71] }, // Bm
+  { bass: 43, triad: [62, 67, 71] }, // G
+  { bass: 45, triad: [61, 64, 69] }, // A
+  { bass: 38, triad: [62, 66, 69] }, // D
+]
+
+const CANDLES_OUT: (number | null)[][] = [
+  [81, null, 78, 81, 86, null, 81, null],
+  [83, null, 79, 83, 86, null, 83, null],
+  [81, 83, 81, 79, 76, null, 79, null],
+  [78, null, 81, null, 74, null, null, null],
+  [83, null, 78, 83, 86, null, 85, null],
+  [83, null, 79, null, 83, 81, 79, null],
+  [76, null, 79, 81, 85, null, 83, 81],
+  [86, null, null, 81, 86, null, null, null],
+]
+
+function scheduleBirthday(ac: AudioContext, index: number, at: number) {
+  const chord = BIRTHDAY[index % BIRTHDAY.length]
+  const line = CANDLES_OUT[index % CANDLES_OUT.length]
+
+  pad(ac, chord.triad, at, 0.1, 0.2)
+  for (let beat = 0; beat < 4; beat++) {
+    tone(ac, {
+      freq: midi(chord.bass + (beat % 2 ? 12 : 0)),
+      at: at + beat * BEAT,
+      duration: BEAT * 0.42,
+      type: 'triangle',
+      level: beat % 2 ? 0.2 : 0.3,
+    })
+  }
+  for (let i = 0; i < line.length; i++) {
+    const note = line[i]
+    if (note === null) continue
+    // A music box: a struck note, and its octave going quiet above it.
+    for (const [up, level] of [
+      [0, 0.12],
+      [12, 0.03],
+    ]) {
+      tone(ac, {
+        freq: midi(note + up),
+        at: at + i * (BEAT / 2),
+        duration: BEAT * 0.9,
+        type: 'sine',
+        level,
+        attack: 0.006,
+      })
+    }
+  }
+  thump(ac, at, 0.34)
+  thump(ac, at + BEAT * 2, 0.28)
+  clap(ac, at + BEAT, 0.07)
+  clap(ac, at + BEAT * 3, 0.07)
+  for (const beat of [0.5, 1.5, 2.5, 3.5]) tick(ac, at + beat * BEAT, 0.045)
+}
+
+/**
+ * The twenty-fifth of March and the twenty-eighth of October: the school
+ * band coming down the road. C major, a tuba on the beat and the horns on
+ * the offbeat, a dotted trumpet line, and the side drum that every Greek has
+ * marched to at least once.
+ */
+const PARADE: Chord[] = [
+  { bass: 36, triad: [60, 64, 67] }, // C
+  { bass: 41, triad: [60, 65, 69] }, // F
+  { bass: 36, triad: [60, 64, 67] }, // C
+  { bass: 43, triad: [59, 62, 67] }, // G
+  { bass: 45, triad: [60, 64, 69] }, // Am
+  { bass: 41, triad: [60, 65, 69] }, // F
+  { bass: 43, triad: [59, 62, 67] }, // G
+  { bass: 36, triad: [60, 64, 67] }, // C
+]
+
+const TRUMPET: (number | null)[][] = [
+  [67, null, 72, null, 72, 74, 76, null],
+  [77, null, 76, 74, 72, null, 69, null],
+  [67, null, 72, 74, 76, null, 79, null],
+  [74, null, null, 74, 74, null, null, null],
+  [76, null, 76, null, 72, 74, 76, null],
+  [77, null, 81, 79, 77, null, 76, null],
+  [74, null, 79, 77, 76, null, 74, null],
+  [72, null, null, 67, 72, null, null, null],
+]
+
+/** Rim, then the roll into the next bar, in sixteenths. */
+const SIDE_DRUM = [0, 3, 4, 6, 7, 8, 11, 12, 13, 14, 15]
+
+function scheduleParade(ac: AudioContext, index: number, at: number) {
+  const chord = PARADE[index % PARADE.length]
+  const line = TRUMPET[index % TRUMPET.length]
+
+  for (let beat = 0; beat < 4; beat++) {
+    tone(ac, {
+      freq: midi(chord.bass + (beat % 2 ? 7 : 0)),
+      at: at + beat * BEAT,
+      duration: BEAT * 0.5,
+      type: 'sawtooth',
+      level: 0.17,
+      attack: 0.02,
+    })
+    for (const note of chord.triad) {
+      tone(ac, {
+        freq: midi(note),
+        at: at + (beat + 0.5) * BEAT,
+        duration: BEAT * 0.24,
+        type: 'sawtooth',
+        level: 0.032,
+        attack: 0.012,
+      })
+    }
+  }
+  for (let i = 0; i < line.length; i++) {
+    const note = line[i]
+    if (note === null) continue
+    const held = line[i + 1] === null
+    tone(ac, {
+      freq: midi(note),
+      at: at + i * (BEAT / 2),
+      duration: BEAT * (held ? 0.8 : 0.4),
+      type: 'sawtooth',
+      level: 0.075,
+      attack: 0.02,
+      vibrato: held ? 1.4 : undefined,
+    })
+  }
+  for (const step of SIDE_DRUM) {
+    snare(ac, at + step * (BEAT / 4), step % 4 === 0 ? 0.075 : 0.034)
+  }
+  thump(ac, at, 0.42, 110, 44)
+  thump(ac, at + BEAT * 2, 0.36, 110, 44)
+}
+
+/**
+ * Easter: an island dance, with a circle of people holding hands to it.
+ *
+ * A syrtos, which is counted slow, quick, quick, or three eighths, three and
+ * two. The laouto strums that count and the bass sits under it, and over the
+ * top a violin runs about in the mode the islands use, D major with the
+ * seventh let down on the way home.
+ */
+const EASTER: Chord[] = [
+  { bass: 38, triad: [62, 66, 69] }, // D
+  { bass: 38, triad: [62, 66, 69] }, // D
+  { bass: 43, triad: [62, 67, 71] }, // G
+  { bass: 38, triad: [62, 66, 69] }, // D
+  { bass: 36, triad: [60, 64, 67] }, // C, the seventh let down
+  { bass: 43, triad: [62, 67, 71] }, // G
+  { bass: 45, triad: [61, 64, 69] }, // A
+  { bass: 38, triad: [62, 66, 69] }, // D
+]
+
+const VIOLIN: (number | null)[][] = [
+  [74, 76, 78, 79, 78, 76, 74, null],
+  [81, null, 78, 81, null, 79, 78, 76],
+  [79, 78, 79, 83, null, 81, 79, null],
+  [78, 79, 78, 76, 74, null, 74, null],
+  [72, 74, 76, 79, null, 76, 74, 72],
+  [74, null, 79, 78, 79, 81, 83, null],
+  [81, 79, 76, 73, null, 76, 79, 76],
+  [74, null, null, 73, 74, null, null, null],
+]
+
+/** Slow, quick, quick, in eighths from the top of the bar. */
+const SYRTOS = [0, 3, 6]
+
+function scheduleEaster(ac: AudioContext, index: number, at: number) {
+  const chord = EASTER[index % EASTER.length]
+  const line = VIOLIN[index % VIOLIN.length]
+  const half = BEAT / 2
+
+  for (const [i, step] of SYRTOS.entries()) {
+    tone(ac, {
+      freq: midi(chord.bass + (i === 2 ? 7 : 0)),
+      at: at + step * half,
+      duration: half * 1.7,
+      type: 'triangle',
+      level: i === 0 ? 0.32 : 0.24,
+    })
+    thump(ac, at + step * half, i === 0 ? 0.36 : 0.22, 130, 58)
+    // A strum is the strings one after another, not all at once.
+    chord.triad.forEach((note, string) => {
+      tone(ac, {
+        freq: midi(note),
+        at: at + step * half + string * 0.018,
+        duration: half * 1.3,
+        type: 'sawtooth',
+        level: i === 0 ? 0.045 : 0.034,
+        attack: 0.005,
+      })
+    })
+  }
+  for (let i = 0; i < line.length; i++) {
+    const note = line[i]
+    if (note === null) continue
+    const held = line[(i + 1) % line.length] === null
+    tone(ac, {
+      freq: midi(note),
+      at: at + i * half,
+      duration: half * (held ? 1.8 : 0.95),
+      type: 'sawtooth',
+      level: 0.062,
+      attack: 0.03,
+      vibrato: held ? 3.2 : 1,
+    })
+  }
+  for (const step of [2, 5, 7]) tick(ac, at + step * half, 0.045)
+}
+
 /* -------------------------------- tracks ------------------------------ */
 
 interface Track {
@@ -1170,6 +1395,9 @@ const TRACKS: Record<Mood, Track> = {
   boat: { gain: 0.14, cutoff: 2400, play: scheduleBoat },
   christmas: { gain: 0.125, cutoff: 3400, play: scheduleChristmas },
   fireside: { gain: 0.09, cutoff: 1100, play: scheduleChristmas },
+  birthday: { gain: 0.16, cutoff: 3600, play: scheduleBirthday },
+  parade: { gain: 0.27, cutoff: 2800, play: scheduleParade },
+  easter: { gain: 0.23, cutoff: 3000, play: scheduleEaster },
 }
 
 /* ------------------------------ sequencing ---------------------------- */

@@ -189,12 +189,12 @@ export const LIGHTHOUSE_LIGHTS: Vec3[] = BUILDINGS.filter(
 /* -------------------------------- the square ---------------------------- */
 
 /** The lamps in the ring round the square: the last eight of the list. */
-const RING_LAMPS: Vec2[] = LAMPS.slice(-8)
+export const RING_LAMPS: Vec2[] = LAMPS.slice(-8)
 
 /** Where a string is tied to a lamp post, under the bulb. */
 const HOOK = 3.9
 
-const overFountain = (x: number, z: number) =>
+export const overFountain = (x: number, z: number) =>
   Math.hypot(x - FOUNTAIN[0], z - FOUNTAIN[1]) < FOUNTAIN_RADIUS
 
 /**

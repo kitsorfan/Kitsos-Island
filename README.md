@@ -237,6 +237,8 @@ src/
     paintball/  moto/  balloon/  hide/  rescue/     one minigame each
     live/         the live sky: the sun over Athens, the weather, the card
     christmas/    the season: snow, lights, the tree, and the dates it is up
+    days/         the single days: his birthday, 25 March, Ochi Day, Greek Easter
+    cheats/       the words the settings listen for, and the calendar one brings
     lecture/  party/  proposal/  calendar/  radio/  toys/
     showcase/     the side projects: their screens in the Work lobby and their cards
   shared/
@@ -294,6 +296,21 @@ Some notes on how it hangs together:
   Live still has the last word on the weather, and the trailer is always
   filmed in summer. The wall calendar in the basement keeps a Christmas of
   its own, and is a separate thing.
+- **And four other days get dressed for.** `features/days/days.ts` has the
+  dates: his birthday on 8 April (a cake, balloons, a party hat on everybody),
+  25 March and 28 October (a flag on every lamp post, and 1821 or ΟΧΙ in
+  letters taller than he is), and Greek Easter, Sunday and Monday (a spit, red
+  eggs, candles and fireworks after dark). Easter is worked out rather than
+  looked up, and in 2029 it lands on his birthday, so the code keeps a list of
+  days and `dressing.ts` gives each its own plot. Every day has its own tune,
+  a line on the title screen, and somebody in town with something to say.
+- **There is a cheat for not waiting.** Type `calendar` (or `ημερολόγιο`) into
+  the box under Progress in the settings and a calendar comes out, with the days
+  the island dresses for marked on it and a button for each. Going to one opens
+  the page again at `?date=2027-05-02`, which is all the cheat does, and which
+  works typed by hand too: `features/days/today.ts` reads the address before it
+  asks the visitor's clock. Nothing is stored, so closing the tab or pressing
+  Back to today is the end of it. The words live in `features/cheats/cheats.ts`.
 - **The music is composed in code**, not shipped as a file — a I–V–vi–IV loop in
   D major with a pad, bass, arpeggio, melody and light percussion, scheduled a
   bar and a half ahead of the audio clock. Original by construction, so there is

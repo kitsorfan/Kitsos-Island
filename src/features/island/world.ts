@@ -435,6 +435,20 @@ export const NPCS: Npc[] = [
     seasonLines: [
       'Happy holidays! We turn the fountain off for the winter, so we stood the tree in it. No complaints so far.',
     ],
+    dayLines: {
+      birthday: [
+        'You picked a good day. The eighth of April: it is his birthday. The cake by the square is for everybody.',
+      ],
+      independence: [
+        'Chronia polla! Two feasts on one day: the Revolution of 1821 and the Annunciation. Hence all the flags.',
+      ],
+      ochi: [
+        'Chronia polla! On 28 October 1940 an army asked to be let through, and the answer was no. We put it up every year, in large letters.',
+      ],
+      easter: [
+        'Christos Anesti! The spit has been turning since seven this morning. Find a bench and stay a while.',
+      ],
+    },
     lines: [
       'Welcome to KITSOS TOWN! Small island, big CV.',
       `Everything here belongs to ${PROFILE.nickname} ${PROFILE.lastName}, a senior full stack engineer and technical lead out of ${PROFILE.location}.`,
@@ -561,6 +575,11 @@ export const NPCS: Npc[] = [
       pants: '#4a4436',
     },
     prop: 'cap',
+    dayLines: {
+      birthday: [
+        'It is his birthday, so I let him win this morning. That is what I am telling people, anyway.',
+      ],
+    },
     lines: [
       'Sit down, I have white. …No? Fine.',
       'Kitsos plays here between runs. Chess, running, cycling. The man cannot sit still.',
@@ -602,6 +621,11 @@ export const NPCS: Npc[] = [
       [-8.5, -4],
     ],
     pace: 1.5,
+    dayLines: {
+      ochi: [
+        'He made a quiz about today, OXI 1940. It is on a screen on the ground floor of the Work District. Eighteen out of twenty and there is a medal in it.',
+      ],
+    },
     lines: [
       'Lovely square, is it not? He rebuilt those benches himself.',
       'Careful on Inspiration Road. The students cycle like maniacs.',
@@ -682,6 +706,9 @@ export const NPCS: Npc[] = [
     seasonLines: [
       'The lights stay up until the seventh of January. That is Saint John’s, which makes it my nameday, so nobody goes up a ladder before the cake.',
     ],
+    dayLines: {
+      easter: ['Lamb today. The fish have the day off.'],
+    },
     lines: [
       'Sea is calm. Good day for a long conversation.',
       'Athens is over that horizon. That is where he lives and works.',
@@ -719,6 +746,17 @@ export const NPCS: Npc[] = [
     seasonLines: [
       'There are melomakarona in the oven. You are not leaving this street without a plate of them.',
     ],
+    dayLines: {
+      birthday: [
+        'It is his birthday, bless him. He will tell you not to make a fuss. Make a fuss.',
+      ],
+      independence: [
+        'Fried cod and skordalia today, like every twenty-fifth of March. If you are meeting anybody later, go easy on the garlic.',
+      ],
+      easter: [
+        'Take a red egg and knock it against mine. If yours does not crack, you have good luck all year.',
+      ],
+    },
     lines: [
       'That is his house, right there. Lights on late, always.',
       'Not this week, mind. This week he is out before dark with a toolbox, up Freedom Road, and back when the birds start.',
@@ -785,6 +823,11 @@ export const NPCS: Npc[] = [
     ],
     pace: 2.2,
     seasonLines: ['I made a snowman! He does not go forward OR turn. Yet.'],
+    dayLines: {
+      independence: [
+        'I marched in the school parade! Left, right, left, right. My robot cannot do that yet.',
+      ],
+    },
     lines: [
       'Look! My robot goes forward AND turns!',
       'Kitsos taught robotics to kids like me at Citylab in Alimos, 2020 to 2021.',
@@ -814,6 +857,11 @@ export const NPCS: Npc[] = [
     missionLines: [
       'Footlocker. End of the bunks. Do not rearrange my barracks.',
     ],
+    dayLines: {
+      ochi: [
+        'Today we think of the ones who spent that winter up in the mountains.',
+      ],
+    },
     lines: [
       'Halt. …Relax, civilian, the camp is open today.',
       'Military service is compulsory in Greece. Becoming a reserve officer is not: you sit the exams, and then they decide whether to take you.',

@@ -13,6 +13,7 @@ import { BALLOON, CALLS, PAYLOAD_COLOR } from '../balloon/balloonLogic'
 import { BEACH, LAST_GASP, RESCUE } from '../rescue/rescue'
 import { HIDE } from '../hide/hideLogic'
 import { PLAYER_POS, PLAYER_VIEW } from '../player/playerLogic'
+import { SEASON } from '../christmas/season'
 
 /** Half the world width the map shows, in world units. */
 export const MAP_RADIUS = 132
@@ -22,8 +23,9 @@ const NPC_BY_ID = new Map(NPCS.map((n) => [n.id, n]))
 const SEA = '#3f93c4'
 const SHALLOW = '#63bcd8'
 const SAND = '#e6d5a6'
-const GRASS = '#79b64e'
-const GRASS_DARK = '#5f9c3e'
+/* Under snow on the map while it is under snow outside. */
+const GRASS = SEASON ? '#e4ecf4' : '#79b64e'
+const GRASS_DARK = SEASON ? '#bccbda' : '#5f9c3e'
 const PATH = '#dcc394'
 const INK = '#2a2033'
 

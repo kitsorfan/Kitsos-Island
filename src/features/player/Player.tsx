@@ -76,6 +76,8 @@ import {
   stepLecture,
 } from '../lecture/lecture'
 import { PLAYER_POS, PLAYER_VIEW } from './playerLogic'
+import { SEASON } from '../christmas/season'
+import { SNOWMAN_COLLIDERS } from '../christmas/snowmen'
 import {
   cameraZoom,
   capeHold,
@@ -598,7 +600,12 @@ export function Player() {
 
   const staticColliders = useMemo<Collider[]>(() => {
     if (interior) return interiorColliders(interior, christmas)
-    return [...STATIC_COLLIDERS, ...PROP_COLLIDERS, ...TREE_COLLIDERS]
+    return [
+      ...STATIC_COLLIDERS,
+      ...PROP_COLLIDERS,
+      ...TREE_COLLIDERS,
+      ...(SEASON ? SNOWMAN_COLLIDERS : []),
+    ]
   }, [interior, christmas])
 
   /**
@@ -696,13 +703,20 @@ export function Player() {
           const quiz = npc.quiz
           const settled = quiz && state.secrets[quiz.id]
           const asking = quiz && !settled && !ongoing
+          /* What they have to say about the time of year goes first, and
+             only in front of what they always say: somebody waiting on a
+             key or an answer sticks to the point. */
+          const usual =
+            SEASON && npc.seasonLines
+              ? [...npc.seasonLines, ...npc.lines]
+              : npc.lines
           const lines = ongoing
             ? npc.missionLines!
             : settled
               ? quiz.right
               : asking
-                ? [...npc.lines, quiz.question]
-                : npc.lines
+                ? [...usual, quiz.question]
+                : usual
 
           state.talk({
             speaker: npc.name,

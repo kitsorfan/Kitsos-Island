@@ -22,8 +22,10 @@ export type Mood =
   | 'balloon'
   | 'moto'
   | 'boat'
-  /** The basement, on the one day of the year it is decorated. */
+  /** The basement on the twenty-fifth, and the whole island in season. */
   | 'christmas'
+  /** The same carol from inside, the way 'indoor' is the island's tune. */
+  | 'fireside'
   /**
    * On the flight deck, with a rocket standing over him.
    *
@@ -913,7 +915,8 @@ function scheduleBoat(ac: AudioContext, index: number, at: number) {
 /* --------------------------- the twenty-fifth -------------------------- */
 
 /**
- * The basement on Christmas Day.
+ * The basement on Christmas Day, and everywhere else from the first of
+ * December to the seventh of January.
  *
  * An original piece in the idiom rather than a carol: everything on this
  * island is written here so there is no licence to honour, and that holds for
@@ -1166,6 +1169,7 @@ const TRACKS: Record<Mood, Track> = {
   moto: { gain: 0.15, cutoff: 5200, play: scheduleMoto },
   boat: { gain: 0.14, cutoff: 2400, play: scheduleBoat },
   christmas: { gain: 0.125, cutoff: 3400, play: scheduleChristmas },
+  fireside: { gain: 0.09, cutoff: 1100, play: scheduleChristmas },
 }
 
 /* ------------------------------ sequencing ---------------------------- */

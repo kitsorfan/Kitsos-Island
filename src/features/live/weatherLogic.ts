@@ -52,6 +52,19 @@ export const FAIR: Conditions = {
   windFrom: 0,
 }
 
+/**
+ * And its own weather at Christmas: big slow flakes out of a clear sky. No
+ * cloud and no haze, which no forecast would ever agree to, so that the sun
+ * is still on the snow by day and the stars are still out over it at night.
+ */
+export const FLURRIES: Conditions = {
+  ...FAIR,
+  sky: 'snow',
+  snow: 0.3,
+  wind: 1.5,
+  windFrom: 330,
+}
+
 /** Each WMO code the forecast uses: what kind it is, and how much of it. */
 const CODES: Record<number, { sky: Sky; amount: number }> = {
   0: { sky: 'clear', amount: 0 },

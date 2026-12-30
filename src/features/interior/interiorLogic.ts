@@ -9,6 +9,7 @@ import type { Collider } from '../island/terrainLogic'
 import { CONSOLE } from '../launch/deck'
 import { LAUNCH_AREA } from '../launch/launch'
 import { SHOWCASE, showcaseColliders } from '../showcase/projects'
+import { SEASON } from '../christmas/season'
 
 /** Half-extents each furniture kind occupies on the floor, before rotation. */
 export const PROP_FOOTPRINT: Record<PropKind, Vec2> = {
@@ -262,26 +263,32 @@ export function doorwayReached(
 }
 
 /**
- * Everything a room holds, with the Christmas dressing folded in when the
- * calendar says so. One function, so the furniture that is drawn and the
- * furniture that is walked into can never disagree.
+ * Everything a room holds, with the Christmas dressing folded in: `festive`
+ * when the calendar on the basement wall says so, `seasonal` when the real
+ * one does. One function, so the furniture that is drawn and the furniture
+ * that is walked into can never disagree.
  */
 export function roomProps(
   interior: Interior,
   festive: boolean,
+  season = SEASON,
 ): InteriorProp[] {
-  if (!festive || !interior.festive) return interior.props
-  return [...interior.props, ...interior.festive]
+  const dressing = [
+    ...((festive && interior.festive) || []),
+    ...((season && interior.seasonal) || []),
+  ]
+  return dressing.length ? [...interior.props, ...dressing] : interior.props
 }
 
 /** Everything solid in a room: furniture, exhibits and the four walls. */
 export function interiorColliders(
   interior: Interior,
   festive = false,
+  season = SEASON,
 ): Collider[] {
   const out: Collider[] = []
 
-  for (const prop of roomProps(interior, festive)) {
+  for (const prop of roomProps(interior, festive, season)) {
     if (prop.solid === false || PASSABLE.has(prop.kind)) continue
     const base = PROP_FOOTPRINT[prop.kind]
     if (!base || (base[0] === 0 && base[1] === 0)) continue

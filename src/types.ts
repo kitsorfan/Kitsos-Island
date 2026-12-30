@@ -157,6 +157,8 @@ export interface Npc {
   colors: { skin: string; hair: string; shirt: string; pants: string }
   /** One page of dialogue per entry. */
   lines: string[]
+  /** Said first, from the first of December to the seventh of January. */
+  seasonLines?: string[]
   /** Omitted for ambient townsfolk, who do not count toward the journal. */
   journal?: { title: string; body: string }
   /** Optional accessory rendered on the character. */
@@ -527,6 +529,11 @@ export interface Interior {
    * alone, furniture and colliders together.
    */
   festive?: InteriorProp[]
+  /**
+   * What goes up in here while the whole island is dressed for Christmas,
+   * from the first of December to the seventh of January.
+   */
+  seasonal?: InteriorProp[]
   exhibits: Exhibit[]
   /**
    * Stairs and doors to other rooms of the same building. The front room is

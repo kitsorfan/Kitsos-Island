@@ -188,8 +188,8 @@ export const WORLD: Record<string, string> = {
 
   /* --------------------------- Journal entries ------------------------ */
   'Welcome to Kitsos Town': 'Καλώς ήρθες στην Πόλη του Κίτσου',
-  'Kitsos Orfanopoulos, Senior Full Stack Software Engineer & Technical Lead, based in Athens, Greece. Five keys, one per district, open the Old Lighthouse on the north-west cape.':
-    'Κίτσος Ορφανόπουλος, Senior Full Stack Software Engineer & Technical Lead, με έδρα την Αθήνα. Πέντε κλειδιά, ένα ανά συνοικία, ανοίγουν τον Παλιό Φάρο στο βορειοδυτικό ακρωτήρι.',
+  'Kitsos Orfanopoulos, Senior Software Engineer, AI Forward Deployed Engineer & Technical Lead, based in Athens, Greece. Five keys, one per district, open the Old Lighthouse on the north-west cape.':
+    'Κίτσος Ορφανόπουλος, Senior Software Engineer, AI Forward Deployed Engineer & Technical Lead, με έδρα την Αθήνα. Πέντε κλειδιά, ένα ανά συνοικία, ανοίγουν τον Παλιό Φάρο στο βορειοδυτικό ακρωτήρι.',
   Volunteering: 'Εθελοντισμός',
   'Leading volunteer (2017–2021, 2023–today) and Director (2021–2022) at the Christian Youth Foundation "Pantokrator", Paleo Faliro. Blood donor since 2017.':
     'Επικεφαλής εθελοντής (2017–2021, 2023–σήμερα) και Διευθυντής (2021–2022) στο Χριστιανικό Ίδρυμα Νεότητας «Παντοκράτωρ», Παλαιό Φάληρο. Αιμοδότης από το 2017.',
@@ -256,8 +256,8 @@ export const WORLD: Record<string, string> = {
   'Leads cross-functional teams of 5–10 across Greece, Boston and Morocco: written handover and decisions so no time zone finds out late, line-by-line code review, and he runs the technical interviews and onboards every new engineer himself.':
     'Ηγείται ομάδων 5–10 ατόμων από διαφορετικές ειδικότητες, σε Ελλάδα, Βοστώνη και Μαρόκο: γραπτή παράδοση και γραπτές αποφάσεις ώστε καμία ζώνη ώρας να μη μαθαίνει αργά, code review γραμμή γραμμή, και κάνει ο ίδιος τις τεχνικές συνεντεύξεις και το onboarding κάθε νέου μηχανικού.',
   'What the platform is made of': 'Από τι είναι φτιαγμένη η πλατφόρμα',
-  'Spring AI documentation assistant with RAG and agentic AI, a SMART on FHIR app inside Epic EHR, a Length of Stay plugin, UKG integration, SAML 2.0 SSO via Microsoft ADFS, secure notifications, audit logging and Jira-integrated ticketing with reCAPTCHA — on Java, Spring Boot, React, MySQL, AWS and Docker, released to production most weeks.':
-    'Βοηθός τεκμηρίωσης σε Spring AI με RAG και agentic AI, εφαρμογή SMART on FHIR μέσα στο Epic EHR, plugin Length of Stay, ενσωμάτωση UKG, SSO με SAML 2.0 μέσω Microsoft ADFS, ασφαλείς ειδοποιήσεις, audit logging και σύστημα αιτημάτων με Jira και reCAPTCHA — πάνω σε Java, Spring Boot, React, MySQL, AWS και Docker, με έκδοση στην παραγωγή τις περισσότερες εβδομάδες.',
+  'Spring AI documentation assistant with RAG, an agentic scheduling assistant on direct function calling, a SMART on FHIR app inside Epic EHR, a Length of Stay plugin, UKG integration, SAML 2.0 SSO via Microsoft ADFS, secure notifications, audit logging and Jira-integrated ticketing with reCAPTCHA — on Java, Spring Boot, React, MySQL, AWS and Docker, released to production most weeks.':
+    'Βοηθός τεκμηρίωσης σε Spring AI με RAG, βοηθός για τις βάρδιες με agentic AI και απευθείας function calling, εφαρμογή SMART on FHIR μέσα στο Epic EHR, plugin Length of Stay, ενσωμάτωση UKG, SSO με SAML 2.0 μέσω Microsoft ADFS, ασφαλείς ειδοποιήσεις, audit logging και σύστημα αιτημάτων με Jira και reCAPTCHA — πάνω σε Java, Spring Boot, React, MySQL, AWS και Docker, με έκδοση στην παραγωγή τις περισσότερες εβδομάδες.',
   'Java 17–25, Spring Boot and Spring AI, React, MySQL, AWS, Docker, Jenkins and GitLab CI, watched with Grafana, Graylog and Sentry — shipped to production most weeks, into major U.S. hospitals.':
     'Java 17–25, Spring Boot και Spring AI, React, MySQL, AWS, Docker, Jenkins και GitLab CI, υπό παρακολούθηση με Grafana, Graylog και Sentry — σε παραγωγή τις περισσότερες εβδομάδες, σε μεγάλα νοσοκομεία των ΗΠΑ.',
   'The H2O side': 'Η πλευρά του H2O',
@@ -700,8 +700,10 @@ export const WORLD: Record<string, string> = {
     'Μιχάλης. Μπήκα περίπου την ίδια εποχή με εκείνον, οπότε είδα όλο αυτό να χτίζεται.',
   'You want the interesting part? The integrations.':
     'Θες το ενδιαφέρον κομμάτι; Οι ενσωματώσεις.',
-  'A documentation assistant on Spring AI — retrieval-augmented generation over the hospital’s own material, with agentic AI on top so it can actually do something rather than just answer.':
-    'Ένας βοηθός τεκμηρίωσης σε Spring AI — retrieval-augmented generation πάνω στο υλικό του ίδιου του νοσοκομείου, με agentic AI από πάνω ώστε να μπορεί να κάνει κάτι και όχι απλώς να απαντά.',
+  'A documentation assistant on Spring AI: retrieval-augmented generation over the hospital’s own material, and it only finds you what you are allowed to see.':
+    'Ένας βοηθός τεκμηρίωσης σε Spring AI: retrieval-augmented generation πάνω στο υλικό του ίδιου του νοσοκομείου, και σου βρίσκει μόνο όσα έχεις δικαίωμα να δεις.',
+  'Then a scheduling assistant that does things rather than just answer. You ask in plain words, it turns that into an action, and every action is validated. He weighed MCP for it and went with direct function calling: one assistant, one API, nothing extra to guard.':
+    'Μετά, ένας βοηθός για τις βάρδιες που κάνει πράγματα, δεν απαντάει μόνο. Του το λες με απλά λόγια, το κάνει ενέργεια, και κάθε ενέργεια ελέγχεται. Ζύγισε και το MCP, αλλά πήγε με απευθείας function calling: ένας βοηθός, ένα API, τίποτα παραπάνω να φυλάς.',
   'A SMART on FHIR application running inside Epic. If you have not worked with an EHR: you do not get to ask Epic to change. You arrive in the shape it expects.':
     'Μια εφαρμογή SMART on FHIR που τρέχει μέσα στο Epic. Αν δεν έχεις δουλέψει με EHR: δεν έχεις το δικαίωμα να ζητήσεις από το Epic να αλλάξει. Φτάνεις στη μορφή που περιμένει εκείνο.',
   'A Length of Stay analytics plugin delivered the same way, UKG workforce management wired in, SAML 2.0 single sign-on against Microsoft ADFS.':

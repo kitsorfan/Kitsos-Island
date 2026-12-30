@@ -442,7 +442,7 @@ export const NPCS: Npc[] = [
     ],
     journal: {
       title: 'Welcome to Kitsos Town',
-      body: 'Kitsos Orfanopoulos, Senior Full Stack Software Engineer & Technical Lead, based in Athens, Greece. Five keys, one per district, open the Old Lighthouse on the north-west cape.',
+      body: 'Kitsos Orfanopoulos, Senior Software Engineer, AI Forward Deployed Engineer & Technical Lead, based in Athens, Greece. Five keys, one per district, open the Old Lighthouse on the north-west cape.',
     },
   },
   {
@@ -1351,7 +1351,8 @@ export const NPCS: Npc[] = [
     lines: [
       'Michalis. I joined about the same time he did, so I watched all of this get built.',
       'You want the interesting part? The integrations.',
-      'A documentation assistant on Spring AI — retrieval-augmented generation over the hospital’s own material, with agentic AI on top so it can actually do something rather than just answer.',
+      'A documentation assistant on Spring AI: retrieval-augmented generation over the hospital’s own material, and it only finds you what you are allowed to see.',
+      'Then a scheduling assistant that does things rather than just answer. You ask in plain words, it turns that into an action, and every action is validated. He weighed MCP for it and went with direct function calling: one assistant, one API, nothing extra to guard.',
       'A SMART on FHIR application running inside Epic. If you have not worked with an EHR: you do not get to ask Epic to change. You arrive in the shape it expects.',
       'A Length of Stay analytics plugin delivered the same way, UKG workforce management wired in, SAML 2.0 single sign-on against Microsoft ADFS.',
       'A secure notification framework, full activity audit logging, and a Jira-integrated ticketing system with reCAPTCHA on the front so the queue stays real.',
@@ -1360,7 +1361,7 @@ export const NPCS: Npc[] = [
     ],
     journal: {
       title: 'What the platform is made of',
-      body: 'Spring AI documentation assistant with RAG and agentic AI, a SMART on FHIR app inside Epic EHR, a Length of Stay plugin, UKG integration, SAML 2.0 SSO via Microsoft ADFS, secure notifications, audit logging and Jira-integrated ticketing with reCAPTCHA — on Java, Spring Boot, React, MySQL, AWS and Docker, released to production most weeks.',
+      body: 'Spring AI documentation assistant with RAG, an agentic scheduling assistant on direct function calling, a SMART on FHIR app inside Epic EHR, a Length of Stay plugin, UKG integration, SAML 2.0 SSO via Microsoft ADFS, secure notifications, audit logging and Jira-integrated ticketing with reCAPTCHA — on Java, Spring Boot, React, MySQL, AWS and Docker, released to production most weeks.',
     },
   },
 

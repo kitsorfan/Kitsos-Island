@@ -24,6 +24,19 @@ const KEPT = [
   'Ram Altman',
   'Playwright',
   'Accelerating Education',
+  'Premo',
+  'PySide6',
+  'FFmpeg',
+  'NVENC',
+  'pytest',
+  'GitHub Releases',
+  'three.js',
+  'Expo',
+  'Pocket TTS',
+  'Whisper',
+  'Jest',
+  'Ordino',
+  'Pillow',
 ]
 
 const AS_WRITTEN: Record<string, string> = Object.fromEntries(
@@ -36,6 +49,10 @@ export const SHOWCASE: Record<string, string> = {
   /* ------------------------------ The stand --------------------------- */
   'Side Projects': 'Προσωπικά Project',
   'Try <b>Dental CBCT Viewer</b>': 'Δοκίμασε το <b>Dental CBCT Viewer</b>',
+  'Try <b>Premo</b>': 'Δοκίμασε το <b>Premo</b>',
+  'Try <b>Argonauts of the Galaxy</b>':
+    'Δες τους <b>Αργοναύτες του Γαλαξία</b>',
+  'Try <b>Ordino</b>': 'Δοκίμασε το <b>Ordino</b>',
   'Try <b>OXI 1940</b>': 'Παίξε το <b>ΟΧΙ 1940</b>',
   'Try <b>Orfanopoulos Dental Clinic</b>':
     'Δες το site του <b>Οδοντιατρείου Ορφανόπουλου</b>',
@@ -106,6 +123,142 @@ export const SHOWCASE: Record<string, string> = {
 
   'A side project, free and open source: a dental CBCT viewer that runs entirely in the browser. Panoramic, cross-sections, 3D, measurements and a PDF report in one click, and the scan never leaves the device. Live at kitsorfan.github.io/dental-cbct-viewer.':
     'Ένα προσωπικό project, δωρεάν και ανοιχτού κώδικα: πρόγραμμα προβολής οδοντιατρικών εξετάσεων CBCT που τρέχει ολόκληρο μέσα στον browser. Πανοραμική, εγκάρσιες τομές, 3D, μετρήσεις και αναφορά PDF με ένα κλικ, και η εξέταση δεν φεύγει ποτέ από τη συσκευή. Online στο kitsorfan.github.io/dental-cbct-viewer.',
+
+  /* -------------------------------- Premo ----------------------------- */
+  'Premo after a run, in its dark theme: an example queue of six videos and five photos, all done, 5.57 GB saved and 72% smaller':
+    'Το Premo στο σκοτεινό του θέμα, μόλις έχει τελειώσει: μια ενδεικτική λίστα με έξι βίντεο και πέντε φωτογραφίες, 5,57 GB κέρδος, 72% μικρότερα',
+  'Download Premo': 'Κατέβασε το Premo',
+
+  'A desktop app for Windows and Linux that makes videos and photos smaller and keeps them looking the same. Drag in files or whole folders, press Start, and get copies that take a fraction of the space.':
+    'Μια εφαρμογή για Windows και Linux που μικραίνει βίντεο και φωτογραφίες χωρίς να φαίνεται η διαφορά. Σέρνεις μέσα αρχεία ή ολόκληρους φακέλους, πατάς «Έναρξη» και παίρνεις αντίγραφα που πιάνουν πολύ λιγότερο χώρο.',
+  'Everything is compressed on your own computer, and there is nothing else to install. The name is Latin for “I press”.':
+    'Η συμπίεση γίνεται στον δικό σου υπολογιστή, και δεν χρειάζεται να εγκαταστήσεις τίποτε άλλο. Το όνομα είναι λατινικό και σημαίνει «πιέζω».',
+
+  'Compresses video to H.265 on NVIDIA, Intel or AMD graphics, and on the processor when there is no card that can. On the newer NVIDIA cards it does AV1 too.':
+    'Συμπιέζει βίντεο σε H.265 με κάρτα γραφικών NVIDIA, Intel ή AMD, κι αν δεν βρει κάρτα που να μπορεί, με τον επεξεργαστή. Στις νεότερες NVIDIA κάνει και AV1.',
+  'Five quality levels, calibrated with VMAF, which measures how close a compressed video looks to its original. The default is hard to tell apart in normal viewing.':
+    'Πέντε επίπεδα ποιότητας, ρυθμισμένα με το VMAF, που μετράει πόσο κοντά στο αρχικό δείχνει ένα συμπιεσμένο βίντεο. Με την προεπιλογή, δύσκολα θα καταλάβεις ποιο είναι ποιο.',
+  'JPEGs often come out around half the size, and PNGs get smaller without changing a pixel. The date, the place and the camera stay with the file.':
+    'Τα JPEG βγαίνουν συχνά γύρω στο μισό μέγεθος, και τα PNG μικραίνουν χωρίς να αλλάξει ούτε ένα pixel. Η ημερομηνία, η τοποθεσία και η κάμερα μένουν στο αρχείο.',
+  'Estimate tries your settings on a few of the files and says how much space you would save and how long it would take. Preview lays the compressed picture over the original, with a line to drag between the two.':
+    'Η «Εκτίμηση» δοκιμάζει τις ρυθμίσεις σου σε μερικά αρχεία και σου λέει πόσο χώρο θα γλιτώσεις και πόση ώρα θα πάρει. Η προεπισκόπηση βάζει τη συμπιεσμένη εικόνα πάνω στην αρχική, με μια γραμμή που τη σέρνεις για να τις συγκρίνεις.',
+  'Works through a whole library, for days if it has to. It keeps the computer awake, lets other programs go first, and if it is interrupted, the next run skips what is already done.':
+    'Βγάζει πέρα ολόκληρη συλλογή, ακόμα κι αν θέλει μέρες. Κρατάει τον υπολογιστή ξύπνιο, αφήνει τα άλλα προγράμματα να προηγούνται, κι αν κάτι το διακόψει, την επόμενη φορά προσπερνάει όσα είναι ήδη έτοιμα.',
+  'In English, Greek and French, with a light and a dark theme.':
+    'Στα ελληνικά, στα αγγλικά και στα γαλλικά, με φωτεινό και σκοτεινό θέμα.',
+
+  'Careful with the originals': 'Προσέχει τα αρχικά',
+  'Unless you ask otherwise, the originals stay where they are and each smaller copy is saved next to its own.':
+    'Αν δεν του πεις κάτι άλλο, τα αρχικά μένουν στη θέση τους και κάθε μικρότερο αντίγραφο αποθηκεύεται δίπλα στο δικό του.',
+  'If you ask it to replace them, every new video is checked first: it has to be as long as the original and at least 5% smaller, or the original stays.':
+    'Αν του ζητήσεις να τα αντικαταστήσει, ελέγχει πρώτα κάθε νέο βίντεο: πρέπει να έχει την ίδια διάρκεια με το αρχικό και να είναι τουλάχιστον 5% μικρότερο, αλλιώς μένει το αρχικό.',
+  'The originals it replaces go to the recycle bin, so you can still get one back.':
+    'Όσα αρχικά αντικαθιστά πάνε στον κάδο ανακύκλωσης, οπότε μπορείς ακόμα να τα πάρεις πίσω.',
+  'Photos that hold more than a picture, such as motion photos and portraits with a depth map, are left alone, because compressing them would lose the rest.':
+    'Τις φωτογραφίες που έχουν μέσα τους κάτι παραπάνω από μια εικόνα, όπως τις κινούμενες ή τα πορτρέτα με χάρτη βάθους, δεν τις πειράζει, γιατί με τη συμπίεση τα υπόλοιπα θα χάνονταν.',
+
+  'Runs on': 'Τρέχει σε',
+  'Windows and Linux': 'Windows και Linux',
+  Encoding: 'Κωδικοποίηση',
+  'On the GPU or the CPU': 'Στην GPU ή στη CPU',
+  'Python and Qt, with FFmpeg doing the encoding. The same encoder works from the command line too, for scripts and batch jobs.':
+    'Python και Qt, με το FFmpeg να κάνει την κωδικοποίηση. Δουλεύει κι από τη γραμμή εντολών, για scripts και μαζικές δουλειές.',
+  'The installed app updates itself. The checksums of every release are signed, and nothing is installed until the signature and the download have both been checked.':
+    'Η εγκατεστημένη εφαρμογή ενημερώνεται μόνη της. Τα checksums κάθε έκδοσης είναι υπογεγραμμένα, και τίποτα δεν εγκαθίσταται πριν ελεγχθούν και η υπογραφή και το αρχείο που κατέβηκε.',
+  'The tests run on Windows and on Linux. They compress clips and photos made on the spot, try the ways that replacing a file could go wrong, and hand the updater downloads that are damaged or wrongly signed. A release goes out only once every package has been built and has started.':
+    'Τα tests τρέχουν και σε Windows και σε Linux. Συμπιέζουν βίντεο και φωτογραφίες που φτιάχνονται επιτόπου, δοκιμάζουν όσα μπορεί να πάνε στραβά όταν αντικαθιστάς ένα αρχείο, και δίνουν στο σύστημα ενημέρωσης αρχεία χαλασμένα ή με λάθος υπογραφή. Μια έκδοση βγαίνει μόνο αφού χτιστούν όλα τα πακέτα και ανοίξουν κανονικά.',
+
+  'A side project, free and open source: a desktop app for Windows and Linux that makes videos and photos smaller and keeps them looking the same. It uses the graphics card when there is one, shows a preview and an estimate before you start, and is careful with the originals. At github.com/kitsorfan/Premo.':
+    'Ένα προσωπικό project, δωρεάν και ανοιχτού κώδικα: μια εφαρμογή για Windows και Linux που μικραίνει βίντεο και φωτογραφίες χωρίς να φαίνεται η διαφορά. Χρησιμοποιεί την κάρτα γραφικών όταν υπάρχει, σου δίνει προεπισκόπηση και εκτίμηση πριν ξεκινήσεις, και προσέχει τα αρχικά. Στο github.com/kitsorfan/Premo.',
+
+  /* ----------------------- Argonauts of the Galaxy -------------------- */
+  'Argonauts of the Galaxy': 'Αργοναύτες του Γαλαξία',
+  'The title screen of Argonauts of the Galaxy: Jason waves in his orange spacesuit with LUX, the little robot, beside him, and behind them the colony ship is wrapped in glowing pink vines':
+    'Η αρχική οθόνη του παιχνιδιού «Αργοναύτες του Γαλαξία»: ο Ιάσονας χαιρετάει με την πορτοκαλί στολή του, δίπλα του ο ΛΟΥΞ, το μικρό ρομπότ, και πίσω τους το διαστημόπλοιο τυλιγμένο στα φωτεινά ροζ κλαδιά του φυτού',
+  'See the game on GitHub': 'Δες το παιχνίδι στο GitHub',
+
+  'A 3D action-adventure platformer for Android. A glowing space vine has taken over a colony ship and is steering it into a star. You are Jason, a junior engineer who woke up too early, and with you is LUX, a repair drone who is scared of the dark.':
+    'Μια τρισδιάστατη περιπέτεια δράσης για Android. Ένα φωτεινό διαστημικό φυτό έχει απλωθεί σε ένα σκάφος γεμάτο αποίκους και το πάει κατευθείαν πάνω σε ένα αστέρι. Είσαι ο Ιάσονας, ένας δόκιμος μηχανικός που ξύπνησε πριν την ώρα του, και μαζί σου έχεις τον ΛΟΥΞ, ένα μικρό ρομπότ επισκευών που φοβάται το σκοτάδι.',
+  'It is the Argonauts’ story, retold in space: three chapters that go from the decks of the ship to a new planet, and then after the Golden Fleece, past the Clashing Rocks, the Sirens and Medusa. The code is open, and the game is on its way to Google Play.':
+    'Είναι ο μύθος των Αργοναυτών, στο διάστημα: τρία κεφάλαια, από τα καταστρώματα του σκάφους σε έναν καινούργιο πλανήτη, κι από εκεί στο κυνήγι του Χρυσόμαλλου Δέρατος, περνώντας από τις Συμπληγάδες, τις Σειρήνες και τη Μέδουσα. Ο κώδικας είναι ανοιχτός, και το παιχνίδι έρχεται στο Google Play.',
+
+  'Three heroes to play: Jason, Atalanta the archer, and General Brennus, the villain of the second chapter, out to pay his debts in the third.':
+    'Τρεις ήρωες για να παίξεις: ο Ιάσονας, η Αταλάντη με το τόξο της, κι ο Στρατηγός Βρέννος, ο κακός του δεύτερου κεφαλαίου, που στο τρίτο βγαίνει να ξεπληρώσει τα χρέη του.',
+  'You run, jump, dash and fight on foot, fly the Argo through an asteroid belt, and take a submarine down into the Sirens’ Sea.':
+    'Τρέχεις, πηδάς, ορμάς και πολεμάς, πιλοτάρεις την Αργώ μέσα από μια ζώνη αστεροειδών, και βουτάς με υποβρύχιο στη Θάλασσα των Σειρήνων.',
+  'Boss fights, side quests, secret endings, and a shop with upgrades, weapons and outfits.':
+    'Μάχες με bosses, δευτερεύουσες αποστολές, κρυφά φινάλε, κι ένα μαγαζί με αναβαθμίσεις, όπλα και στολές.',
+  'Cutscenes that move the camera through the level itself, and story pictures drawn like a graphic novel.':
+    'Σκηνές όπου η κάμερα κινείται μέσα στην ίδια την πίστα, και εικόνες της ιστορίας ζωγραφισμένες σαν graphic novel.',
+  'English and Greek. It asks which you want the first time it starts, and a test fails if any line is missing its Greek.':
+    'Ελληνικά και αγγλικά. Σε ρωτάει ποια γλώσσα θέλεις την πρώτη φορά που ανοίγει, κι αν λείπει έστω και μία φράση στα ελληνικά, ένα test αποτυγχάνει.',
+  'It sizes up the phone when it starts and picks the graphics to match, then eases off if play gets slow.':
+    'Στην αρχή κοιτάει τι κινητό έχεις και διαλέγει τα ανάλογα γραφικά, κι αν το παιχνίδι αρχίσει να σέρνεται, τα χαμηλώνει μόνο του.',
+
+  'Levels that prove they can be won': 'Πίστες που αποδεδειγμένα βγαίνουν',
+  'The levels are maps written in plain text, and a solver goes through them before any player does. It simulates Jason’s jumps, dashes and hovering, and reports anything he cannot reach.':
+    'Οι πίστες είναι χάρτες γραμμένοι σε απλό κείμενο, κι ένας solver τις περνάει πριν από οποιονδήποτε παίκτη. Προσομοιώνει τα άλματα, τις εφορμήσεις και τις αιωρήσεις του Ιάσονα, και λέει αν κάπου δεν μπορεί να φτάσει.',
+  'It also checks that each deck really needs the new ability it hands you, and times the fastest way through every countdown puzzle, to prove it can be beaten with time to spare. The same checks run with the tests.':
+    'Ελέγχει ακόμα ότι κάθε κατάστρωμα χρειάζεται στ’ αλήθεια τη νέα ικανότητα που σου δίνει, και χρονομετρεί την πιο γρήγορη διαδρομή σε κάθε γρίφο με αντίστροφη μέτρηση, για να είναι σίγουρο ότι βγαίνει και περισσεύει και χρόνος. Οι ίδιοι έλεγχοι τρέχουν μαζί με τα tests.',
+
+  'A cast of synthetic voices': 'Ηθοποιοί με συνθετική φωνή',
+  'The whole story is voiced in English, about 1,140 lines and two hours of speech, by open speech models running locally. A script finds every line that is new or has changed and records it, and Whisper listens to every take and points out the ones that dropped or swapped a word.':
+    'Όλη η ιστορία έχει φωνές στα αγγλικά, γύρω στις 1.140 ατάκες και δύο ώρες ομιλίας, από ανοιχτά μοντέλα ομιλίας που τρέχουν τοπικά. Ένα script βρίσκει ποιες ατάκες είναι καινούργιες ή άλλαξαν και τις ηχογραφεί, και το Whisper ακούει κάθε λήψη και δείχνει σε ποιες χάθηκε ή άλλαξε κάποια λέξη.',
+
+  'How to play': 'Πώς παίζεται',
+  Levels: 'Πίστες',
+  'Android phones': 'Σε κινητά Android',
+  '22, in three chapters': '22, σε τρία κεφάλαια',
+  'TypeScript and three.js. The whole game is one web page that works offline, and an Expo app shows it full screen and looks after what a page cannot: saving, vibration, the back button and which way up the screen is.':
+    'TypeScript και three.js. Όλο το παιχνίδι είναι μία ιστοσελίδα που δουλεύει χωρίς internet, και μια εφαρμογή Expo τη δείχνει σε πλήρη οθόνη κι αναλαμβάνει όσα δεν μπορεί μια σελίδα: την αποθήκευση, τη δόνηση, το κουμπί «πίσω» και τον προσανατολισμό της οθόνης.',
+  'The characters, the bosses and the levels are built in code, the textures are drawn on a canvas, and the sound effects are synthesised on the spot. The music and the voices are recordings, all under open licences and all credited.':
+    'Οι χαρακτήρες, τα bosses και οι πίστες φτιάχνονται με κώδικα, οι υφές ζωγραφίζονται σε canvas, και τα ηχητικά εφέ συντίθενται επιτόπου. Η μουσική και οι φωνές είναι ηχογραφήσεις, όλες με ανοιχτές άδειες και με τα ονόματα των δημιουργών τους.',
+
+  'A side project, open source: a 3D action-adventure platformer for Android that retells the Argonauts’ story in space. Three chapters, 22 levels that a solver has checked can be won, and a story voiced by synthetic speech. On its way to Google Play. At github.com/kitsorfan/ArgonautsOfTheGalaxy.':
+    'Ένα προσωπικό project ανοιχτού κώδικα: μια τρισδιάστατη περιπέτεια δράσης για Android, με τον μύθο των Αργοναυτών στο διάστημα. Τρία κεφάλαια, 22 πίστες που ένας solver έχει ελέγξει ότι βγαίνουν, και μια ιστορία με συνθετικές φωνές. Έρχεται στο Google Play. Στο github.com/kitsorfan/ArgonautsOfTheGalaxy.',
+
+  /* ------------------------------- Ordino ----------------------------- */
+  'Ordino with example photos sorted into four suggested events, and one of them being named “Odysseus’s birthday”':
+    'Το Ordino με φωτογραφίες για παράδειγμα, χωρισμένες σε τέσσερις προτεινόμενες εκδηλώσεις, την ώρα που η μία παίρνει το όνομα «Odysseus’s birthday»',
+  'Download Ordino': 'Κατέβασε το Ordino',
+
+  'A desktop app for Windows and Linux that turns a pile of photos into a tidy archive. Drop in a folder and the photos come back as suggested events. You give each one a name, and they go where they belong: a folder for the year, the month and the event.':
+    'Μια εφαρμογή για Windows και Linux που παίρνει έναν σωρό φωτογραφίες και τον κάνει τακτοποιημένο αρχείο. Ρίχνεις μέσα έναν φάκελο, και σου προτείνει ποιες φωτογραφίες είναι από την ίδια εκδήλωση. Δίνεις ένα όνομα στην καθεμία, κι εκείνες πάνε στη θέση τους: σε φάκελο για τη χρονιά, τον μήνα και την εκδήλωση.',
+  'It works with the folders you already have, however they are spelled, and the archive stays plain folders and files that any other program can open.':
+    'Δουλεύει με τους φακέλους που έχεις ήδη, όπως κι αν τους έχεις γράψει, και το αρχείο σου παραμένει απλοί φάκελοι και αρχεία, που ανοίγουν με οποιοδήποτε πρόγραμμα.',
+
+  'Groups photos by the gaps between them. You can split an event, join two, or drag photos from one to another, and a video plays in its place when you point at it.':
+    'Ομαδοποιεί τις φωτογραφίες από τα χρονικά κενά ανάμεσά τους. Μπορείς να χωρίσεις μια εκδήλωση, να ενώσεις δύο ή να σύρεις φωτογραφίες από τη μία στην άλλη, και τα βίντεο παίζουν επιτόπου μόλις τα δείξεις με το ποντίκι.',
+  'Sorts into more than one archive, such as one for the family and one for the club. Photos of a wedding can go to both, a copy in each.':
+    'Τακτοποιεί σε περισσότερα από ένα αρχεία, ας πούμε ένα για την οικογένεια κι ένα για τον σύλλογο. Οι φωτογραφίες ενός γάμου μπορούν να πάνε και στα δύο, από ένα αντίγραφο στο καθένα.',
+  'Spots the photos an archive already has, whatever they are called there, and sets them aside for you to look at.':
+    'Εντοπίζει ποιες φωτογραφίες υπάρχουν ήδη στο αρχείο, όπως κι αν λέγονται εκεί, και τις βάζει στην άκρη για να τις δεις.',
+  'Marks dates that look wrong, such as 1 January from a camera whose clock had started again, and can move every photo from that camera by as much.':
+    'Σημειώνει τις ημερομηνίες που δεν στέκουν, όπως την 1η Ιανουαρίου από μια κάμερα που μηδένισε το ρολόι της, και μπορεί να διορθώσει μαζί όλες τις φωτογραφίες της ίδιας κάμερας.',
+  'Tidy up goes through a year of an old archive and proposes what to fix: folders to rename, files that are there twice, photos in the wrong month.':
+    'Η «Τακτοποίηση αρχείου» περνάει μια ολόκληρη χρονιά από ένα παλιό αρχείο και προτείνει τι να φτιάξεις: φακέλους που θέλουν άλλο όνομα, αρχεία που υπάρχουν δύο φορές, φωτογραφίες σε λάθος μήνα.',
+  'In English and Greek, and it reads the dates in old Greek folder names too, such as «Πάρτι-Κυριακή 9 Φεβρουαρίου 2014».':
+    'Στα ελληνικά και στα αγγλικά, και καταλαβαίνει τις ημερομηνίες ακόμα και σε παλιά ονόματα φακέλων, όπως «Πάρτι-Κυριακή 9 Φεβρουαρίου 2014».',
+
+  'Careful with your only copy': 'Προσέχει το μοναδικό σου αντίγραφο',
+  'You see every old and new name before anything happens.':
+    'Βλέπεις κάθε παλιό και κάθε νέο όνομα πριν γίνει οτιδήποτε.',
+  'Nothing is ever overwritten, and it never deletes a photo by itself. Duplicates go to a folder for you to review.':
+    'Δεν γράφει ποτέ πάνω σε άλλο αρχείο, και δεν σβήνει ποτέ φωτογραφία από μόνο του. Τα διπλά πάνε σε έναν φάκελο για να τα ελέγξεις.',
+  'Between two disks, each file is copied and compared before the original is removed.':
+    'Από δίσκο σε δίσκο, κάθε αρχείο αντιγράφεται και συγκρίνεται πριν φύγει το αρχικό.',
+  'History undoes a whole batch, even one that a power cut stopped halfway.':
+    'Το «Ιστορικό» αναιρεί μια ολόκληρη παρτίδα αλλαγών, ακόμα κι αν κόπηκε το ρεύμα στη μέση.',
+
+  'Your archive': 'Το αρχείο σου',
+  'Plain folders and files': 'Απλοί φάκελοι και αρχεία',
+  'Python and Qt. The photos themselves are never edited: a corrected date is remembered in the archive, next to its history, so both go wherever the archive goes.':
+    'Python και Qt. Τις ίδιες τις φωτογραφίες δεν τις πειράζει ποτέ: όποια ημερομηνία διορθώσεις τη θυμάται το αρχείο, μαζί με το ιστορικό του, οπότε πάνε κι οι δύο όπου πάει κι αυτό.',
+  'The tests run on Windows and on Linux, and drive the real window the way a person would, on archives made to be thrown away. Releases are built by GitHub Actions and signed, and the app checks the signature before it updates itself.':
+    'Τα tests τρέχουν και σε Windows και σε Linux, και δουλεύουν το αληθινό παράθυρο όπως θα το έκανε ένας άνθρωπος, πάνω σε αρχεία μιας χρήσης. Οι εκδόσεις χτίζονται από το GitHub Actions και υπογράφονται, και η εφαρμογή ελέγχει την υπογραφή πριν ενημερωθεί.',
+
+  'A side project, free and open source: a desktop app for Windows and Linux that sorts photos into events, in a tidy archive. You see every new name before anything happens, nothing is overwritten, and a whole batch can be undone. At github.com/kitsorfan/Ordino.':
+    'Ένα προσωπικό project, δωρεάν και ανοιχτού κώδικα: μια εφαρμογή για Windows και Linux που χωρίζει τις φωτογραφίες σε εκδηλώσεις και τις βάζει σε ένα τακτοποιημένο αρχείο. Βλέπεις κάθε νέο όνομα πριν γίνει οτιδήποτε, δεν γράφει πάνω σε τίποτα, και αναιρεί ολόκληρη παρτίδα αλλαγών. Στο github.com/kitsorfan/Ordino.',
 
   /* ------------------------------ OXI 1940 ---------------------------- */
   /* As the quiz itself calls itself in Greek. */

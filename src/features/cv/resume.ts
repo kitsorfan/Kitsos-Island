@@ -108,7 +108,7 @@ export const RESUME = {
   firstName: PROFILE.firstName,
   nickname: PROFILE.nickname,
   lastName: PROFILE.lastName,
-  title: 'Senior Software Engineer',
+  title: 'Senior Software Engineer & AI FDE',
   subtitle: 'Technical Lead · Health Tech',
 
   /*
@@ -136,7 +136,7 @@ export const RESUME = {
   ],
 
   summary:
-    'Senior full-stack engineer and technical lead with a track record of taking healthcare products from concept to production. Java and Spring Boot on the backend, React on the front, AWS underneath, and teams of 5–10 engineers across three countries shipping weekly into U.S. hospitals under HIPAA.',
+    'Senior full-stack and AI Forward Deployed Engineer and technical lead, taking healthcare products from concept to production. Java and Spring Boot on the backend, React on the front, AWS underneath, and teams of 5–10 engineers across three countries shipping weekly into U.S. hospitals under HIPAA.',
 
   experience: [
     promoted(
@@ -147,14 +147,17 @@ export const RESUME = {
         'Architected and built the cloud-native Nurse Scheduling platform (Java, Spring Boot, React, MySQL, AWS), now live in four major U.S. hospitals.',
         'Took it beyond the web with a React Native mobile app, so nurses check their schedule and set their shift preferences from their phone.',
         'Leads cross-functional teams of 5–10 developers across Greece, Boston (USA) and Morocco: architecture, technical decisions, code reviews and sprint planning.',
-        'Also software lead at Holistic Hospital Optimization, a sister company in the Dynamic Ideas group: length-of-stay optimisation and SMART on FHIR integrations.',
-        'Delivered an AI documentation assistant (Spring AI, RAG), SMART on FHIR apps inside Epic EHR, SAML 2.0 SSO, UKG integration, notifications and audit logging.',
-        'Modernised a legacy Java/Angular application through Agile practices, engineering standards, CI/CD, documentation and incremental refactoring.',
+        'Also software lead at Holistic Hospital Optimization, a sister company in the Dynamic Ideas group: length-of-stay optimisation, showing clinicians the SHAP factors behind each risk score, and SMART on FHIR integrations.',
+        'Delivered an AI documentation assistant (Spring AI, RAG) with permission-gated retrieval, prompt-injection defences and per-user rate limits.',
+        'Built an agentic AI scheduling assistant that turns plain-language requests into actions, with validation on each; chose direct function calling over MCP.',
+        'Delivered SMART on FHIR apps inside Epic EHR, SAML 2.0 SSO, UKG integration and notifications.',
+        'Fixed penetration-test findings, added MFA step-up for administrators and rebuilt activity audit logging for SOC 2.',
+        'Modernised a legacy Java/Angular application and built CI quality gates: affected-test selection, migration checks and security scanning.',
         'Ships weekly, secure, HIPAA-compliant releases with customers, Product, QA and DevOps; runs technical interviews, mentors and onboards engineers.',
       ],
       [
         'Java',
-        'Spring Boot',
+        'Spring Boot 4',
         'Spring AI',
         'React',
         'React Native',
@@ -243,8 +246,8 @@ export const RESUME = {
   /* The groups a CV reader scans for, in the order they scan them. */
   skills: [
     'Languages',
-    'Backend',
     'AI',
+    'Backend',
     'Frontend',
     'Databases',
     'Cloud & DevOps',

@@ -18,6 +18,7 @@
 const KEPT = [
   'Java',
   'Spring Boot',
+  'Spring Boot 4',
   'Spring AI',
   'Ollama',
   'Vitest',
@@ -91,6 +92,21 @@ const KEPT = [
   'AWS S3',
   'AWS SES',
   'AWS SNS',
+  'AWS Bedrock',
+  'MCP',
+  'Function calling',
+  'Next.js',
+  'React Query',
+  'Zustand',
+  'React Testing Library',
+  'MSW',
+  'Playwright',
+  'Checkstyle',
+  'Spotless',
+  'OSV-Scanner',
+  'Datadog SAST',
+  'SOC 2',
+  'MFA',
 ]
 
 const AS_WRITTEN: Record<string, string> = Object.fromEntries(
@@ -101,11 +117,11 @@ export const PROFILE: Record<string, string> = {
   ...AS_WRITTEN,
 
   /* ---------------------------- Trainer card -------------------------- */
-  'Senior Software Engineer & Technical Lead':
-    'Senior Software Engineer & Technical Lead',
+  'Senior Software Engineer & AI FDE, Technical Lead':
+    'Senior Software Engineer & AI FDE, Technical Lead',
   'Trainer card': 'Κάρτα εκπαιδευτή',
-  'Senior Software Engineer and Technical Lead based in Athens, Greece. I build cloud-native healthcare products end to end, Java and Spring Boot on the backend, React on the front, AWS underneath, and I lead the teams that ship them into hospitals.':
-    'Senior Software Engineer και Technical Lead με έδρα την Αθήνα. Φτιάχνω cloud-native προϊόντα υγείας από την αρχή ως το τέλος: Java και Spring Boot στο backend, React στο frontend, AWS από κάτω, και ηγούμαι των ομάδων που τα βγάζουν στα νοσοκομεία.',
+  'Senior Software Engineer, AI Forward Deployed Engineer and Technical Lead based in Athens, Greece. I build cloud-native healthcare products end to end, Java and Spring Boot on the backend, React on the front, AWS underneath, and I lead the teams that ship them into hospitals.':
+    'Senior Software Engineer, AI Forward Deployed Engineer και Technical Lead με έδρα την Αθήνα. Φτιάχνω cloud-native προϊόντα υγείας από την αρχή ως το τέλος: Java και Spring Boot στο backend, React στο frontend, AWS από κάτω, και ηγούμαι των ομάδων που τα βγάζουν στα νοσοκομεία.',
   'Athens, Greece': 'Αθήνα, Ελλάδα',
   Nationality: 'Υπηκοότητα',
   Greek: 'Ελληνική',
@@ -546,8 +562,8 @@ export const PROFILE: Record<string, string> = {
     'Ένας από τους πρώτους μηχανικούς της εταιρείας· έχτισε τη ναυαρχίδα της, την πλατφόρμα Nurse Scheduling, από τη σύλληψη ως την παραγωγή.',
   'Led production deployments across major U.S. hospitals, working directly with hospital stakeholders.':
     'Έτρεξε τις εγκαταστάσεις σε παραγωγή σε μεγάλα νοσοκομεία των ΗΠΑ, δουλεύοντας απευθείας με τους ανθρώπους των νοσοκομείων.',
-  'Modernized legacy applications: Agile practices, engineering standards, CI/CD pipelines, documentation, automated testing and incremental refactoring.':
-    'Εκσυγχρόνισε παλαιές εφαρμογές: Agile πρακτικές, πρότυπα μηχανικής, pipelines CI/CD, τεκμηρίωση, αυτοματοποιημένες δοκιμές και σταδιακό refactoring.',
+  'Modernized a legacy Java/Angular application and built CI quality gates: affected-test selection, migration checks and security scanning.':
+    'Εκσυγχρόνισε μια παλιά εφαρμογή σε Java/Angular και έστησε τους ελέγχους ποιότητας στο CI: τρέχουν τα τεστ που αγγίζει κάθε αλλαγή, ελέγχονται τα migrations και ο κώδικας σαρώνεται για κενά ασφαλείας.',
   'Also the software lead at Holistic Hospital Optimization, its sister company in the Dynamic Ideas group: AI-powered applications for U.S. hospitals, from nurse scheduling to length-of-stay optimization and SMART on FHIR integrations.':
     'Επίσης επικεφαλής λογισμικού στη Holistic Hospital Optimization, την αδελφή της εταιρεία στον όμιλο Dynamic Ideas: εφαρμογές με τεχνητή νοημοσύνη για νοσοκομεία των ΗΠΑ, από τον προγραμματισμό βαρδιών νοσηλευτών ως τη βελτιστοποίηση διάρκειας νοσηλείας και τις ενσωματώσεις SMART on FHIR.',
   'The flagship Nurse Scheduling platform, live in major U.S. hospitals.':
@@ -556,18 +572,24 @@ export const PROFILE: Record<string, string> = {
     'Technical lead σε κάθε ένα από αυτά: η αρχιτεκτονική, οι αποφάσεις, τα reviews και η παράδοση μέσα στο νοσοκομείο.',
   'A React Native mobile app for the nurses themselves: their schedule, their shift preferences and the rest of the platform on their phone, not only on the web.':
     'Εφαρμογή κινητού σε React Native για τους ίδιους τους νοσηλευτές: το πρόγραμμά τους, οι προτιμήσεις βαρδιών τους και η υπόλοιπη πλατφόρμα στο κινητό τους, όχι μόνο στο web.',
-  'An AI-powered documentation assistant built on Spring AI, retrieval-augmented generation and agentic AI.':
-    'Βοηθός τεκμηρίωσης με τεχνητή νοημοσύνη, χτισμένος πάνω σε Spring AI, retrieval-augmented generation και agentic AI.',
+  'An AI documentation assistant built on Spring AI and retrieval-augmented generation, with permission-gated retrieval, prompt-injection defences and per-user rate limits.':
+    'Βοηθός τεκμηρίωσης με τεχνητή νοημοσύνη, χτισμένος πάνω σε Spring AI και retrieval-augmented generation: βρίσκει μόνο όσα έχει δικαίωμα να δει ο καθένας, αντέχει στο prompt injection και έχει όριο χρήσης ανά άτομο.',
+  'An agentic AI scheduling assistant that turns plain-language requests into actions, with validation on each action.':
+    'Βοηθός για τις βάρδιες με agentic AI: του λες τι θέλεις με απλά λόγια, το κάνει ενέργεια, και κάθε ενέργεια ελέγχεται.',
+  'For the scheduling assistant I weighed MCP against direct function calling, and chose function calling: with one assistant and one API, MCP would have added a gateway to run and secure for no gain. It earns its place once several AI clients need the same tools.':
+    'Για τον βοηθό στις βάρδιες ζύγισα το MCP με το απευθείας function calling και διάλεξα το δεύτερο: με έναν βοηθό και ένα API, το MCP θα έφερνε άλλο ένα gateway να τρέχεις και να ασφαλίζεις, χωρίς να κερδίζεις κάτι. Αξίζει όταν πολλοί AI clients χρειάζονται τα ίδια εργαλεία.',
   'A SMART on FHIR application embedded inside Epic EHR.':
     'Εφαρμογή SMART on FHIR ενσωματωμένη μέσα στο Epic EHR.',
-  'A Length of Stay analytics plugin delivered into Epic EHR through SMART on FHIR.':
-    'Plugin analytics για τη διάρκεια νοσηλείας (Length of Stay), μέσα στο Epic EHR μέσω SMART on FHIR.',
+  'A Length of Stay analytics plugin delivered into Epic EHR through SMART on FHIR, showing clinicians the SHAP factors behind each risk score.':
+    'Plugin analytics για τη διάρκεια νοσηλείας (Length of Stay), μέσα στο Epic EHR μέσω SMART on FHIR, που δείχνει στο ιατρικό προσωπικό ποιοι παράγοντες (SHAP) βγάζουν κάθε δείκτη κινδύνου.',
   'Integration with UKG workforce management systems.':
     'Ενσωμάτωση με συστήματα διαχείρισης προσωπικού UKG.',
   'SAML 2.0 single sign-on against Microsoft ADFS.':
     'Single sign-on με SAML 2.0 απέναντι σε Microsoft ADFS.',
-  'A secure notification framework and comprehensive activity audit logging, reaching nurses through Microsoft Teams and Twilio SMS.':
-    'Ασφαλές framework ειδοποιήσεων και πλήρες audit logging δραστηριότητας, που φτάνει στους νοσηλευτές μέσω Microsoft Teams και Twilio SMS.',
+  'A secure notification framework, reaching nurses through Microsoft Teams and Twilio SMS.':
+    'Ασφαλές framework ειδοποιήσεων, που φτάνει στους νοσηλευτές μέσω Microsoft Teams και Twilio SMS.',
+  'Platform security: penetration-test findings fixed, MFA step-up for administrators, and activity audit logging rebuilt for SOC 2.':
+    'Ασφάλεια της πλατφόρμας: διορθώθηκαν τα ευρήματα των penetration tests, μπήκε επιπλέον επιβεβαίωση MFA για τους διαχειριστές και το audit logging ξαναχτίστηκε για το SOC 2.',
   'A Jira-integrated ticketing system with Google reCAPTCHA for secure issue submission and workflow automation.':
     'Σύστημα αιτημάτων ενσωματωμένο με Jira και Google reCAPTCHA για ασφαλή υποβολή και αυτοματοποίηση ροών.',
   'HIPAA-compliant security and data handling architecture across all of it.':
@@ -666,8 +688,8 @@ export const PROFILE: Record<string, string> = {
     'Το Ραδιοφωνικό Κέντρο εκπέμπει σε τρεις συχνότητες. Διάλεξε μία και το μήνυμα έρχεται κατευθείαν σε μένα, χωρίς κανέναν χειριστή στη μέση.',
 
   /* -------------------------- The keeper’s logbook -------------------- */
-  'Senior full-stack engineer and technical lead with a track record of taking healthcare products from concept to production. Java and Spring Boot on the backend, React on the front, AWS underneath, and teams of 5–10 engineers across three countries shipping weekly into U.S. hospitals under HIPAA.':
-    'Senior full-stack μηχανικός και technical lead, που έχει βγάλει προϊόντα υγείας από την ιδέα ως την παραγωγή. Java και Spring Boot στο backend, React στο front, AWS από κάτω, και ομάδες 5–10 μηχανικών σε τρεις χώρες που παραδίδουν κάθε εβδομάδα σε νοσοκομεία των ΗΠΑ, με συμμόρφωση στο HIPAA.',
+  'Senior full-stack and AI Forward Deployed Engineer and technical lead, taking healthcare products from concept to production. Java and Spring Boot on the backend, React on the front, AWS underneath, and teams of 5–10 engineers across three countries shipping weekly into U.S. hospitals under HIPAA.':
+    'Senior full-stack μηχανικός, AI Forward Deployed Engineer και technical lead, που βγάζει προϊόντα υγείας από την ιδέα ως την παραγωγή. Java και Spring Boot στο backend, React στο front, AWS από κάτω, και ομάδες 5–10 μηχανικών σε τρεις χώρες που παραδίδουν κάθε εβδομάδα σε νοσοκομεία των ΗΠΑ, με συμμόρφωση στο HIPAA.',
   Now: 'Τώρα',
   'Senior Software Engineer, Veltiston AI':
     'Senior Software Engineer, Veltiston AI',
@@ -891,6 +913,7 @@ export const PROFILE: Record<string, string> = {
   Core: 'Πυρήνας',
   'Vector search': 'Διανυσματική αναζήτηση',
   'LLM tooling': 'Εργαλεία LLM',
+  'LLM security': 'Ασφάλεια LLM',
   Front: 'Frontend',
   Data: 'Δεδομένα',
   Cloud: 'Cloud',

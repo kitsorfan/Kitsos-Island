@@ -282,6 +282,50 @@ const llmTooling = (
   </>
 )
 
+/** Function calling: the call's own brackets, with the arrow going in. */
+const functionCalling = (
+  <>
+    <g fill="none" stroke="#5b4b8a" strokeWidth="2.2" strokeLinecap="round">
+      <path d="M7 3.5c-4.4 4.6-4.4 12.4 0 17" />
+      <path d="M17 3.5c4.4 4.6 4.4 12.4 0 17" />
+    </g>
+    <path
+      d="M8 12h7.4M12.4 8.6l3.4 3.4-3.4 3.4"
+      fill="none"
+      stroke="#f0a33a"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </>
+)
+
+/** MCP: the one plug that is meant to fit every socket. */
+const mcp = (
+  <>
+    <g stroke="#3d3a44" strokeWidth="2.2" strokeLinecap="round" fill="none">
+      <path d="M9 2.8v4.4" />
+      <path d="M15 2.8v4.4" />
+      <path d="M12 16.5v4.9" />
+    </g>
+    <path d="M5.5 7.5h13v3.2a6.5 6.5 0 0 1-13 0z" fill="#5b4b8a" />
+  </>
+)
+
+/** LLM security: the shield, with the model's spark kept behind it. */
+const llmSecurity = (
+  <>
+    <path
+      d="M12 2.2l8 2.8v6.4c0 4.7-3.3 8.6-8 10.4-4.7-1.8-8-5.7-8-10.4V5z"
+      fill="#5b4b8a"
+    />
+    <path
+      d="M12 6.4l1.5 3.9 3.9 1.5-3.9 1.5-1.5 3.9-1.5-3.9-3.9-1.5 3.9-1.5z"
+      fill="#f0a33a"
+    />
+  </>
+)
+
 /** Neural networks: the three-layer net. */
 const neural = (
   <>
@@ -349,6 +393,55 @@ const typescript = (
     >
       TS
     </text>
+  </>
+)
+
+/** Next.js: the N on its dark disc. */
+const nextjs = (
+  <>
+    <circle cx="12" cy="12" r="9.8" fill="#2a2a30" />
+    <path
+      d="M8.4 16.4V7.8l7.2 8.4V7.6"
+      fill="none"
+      stroke="#f7f4ea"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </>
+)
+
+/** React Query: fetched once, and fetched again when it goes stale. */
+const reactQuery = (
+  <>
+    <g
+      fill="none"
+      stroke="#c0364a"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M19.6 10.2a8 8 0 0 0-14.4-2.6M5 3.6v4.2h4.2" />
+      <path d="M4.4 13.8a8 8 0 0 0 14.4 2.6M19 20.4v-4.2h-4.2" />
+    </g>
+    <circle cx="12" cy="12" r="2.6" fill="#f0a33a" />
+  </>
+)
+
+/** Zustand: the bear. */
+const zustand = (
+  <>
+    <g fill="#6b4a34">
+      <circle cx="5.8" cy="6.4" r="3.2" />
+      <circle cx="18.2" cy="6.4" r="3.2" />
+      <circle cx="12" cy="13" r="8.4" />
+    </g>
+    <ellipse cx="12" cy="16" rx="4" ry="3.2" fill="#e8d3b4" />
+    <g fill="#2a2a30">
+      <circle cx="8.8" cy="11.2" r="1.2" />
+      <circle cx="15.2" cy="11.2" r="1.2" />
+      <ellipse cx="12" cy="14.8" rx="1.6" ry="1.1" />
+    </g>
   </>
 )
 
@@ -591,6 +684,49 @@ const vitest = (
   </>
 )
 
+/** React Testing Library: the lens held over what is on the screen. */
+const testingLibrary = (
+  <>
+    <circle
+      cx="10"
+      cy="10"
+      r="6.4"
+      fill="#f7f4ea"
+      stroke="#c0364a"
+      strokeWidth="2.4"
+    />
+    <path
+      d="M15 15l5.6 5.6"
+      stroke="#c0364a"
+      strokeWidth="2.8"
+      strokeLinecap="round"
+    />
+    <path
+      d="M7.2 10.2l2 2 3.6-4"
+      fill="none"
+      stroke="#4a8a4a"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </>
+)
+
+/** Playwright: the theatre mask. */
+const playwright = (
+  <>
+    <path
+      d="M4 4.4c5 1.8 11 1.8 16 0v7.4c0 5-3.6 8.4-8 9.8-4.4-1.4-8-4.8-8-9.8z"
+      fill="#4a8a4a"
+    />
+    <g fill="none" stroke="#f7f4ea" strokeWidth="1.8" strokeLinecap="round">
+      <path d="M7 10.4c.8-1 2.2-1 3 0" />
+      <path d="M14 10.4c.8-1 2.2-1 3 0" />
+      <path d="M8 14.2c2 2.8 6 2.8 8 0" />
+    </g>
+  </>
+)
+
 /** JaCoCo: the coverage ring, most of the way round. */
 const jacoco = (
   <>
@@ -774,6 +910,7 @@ export const MARKS: Record<string, ReactNode> = {
   'Java 17–25': java,
   'Java 17-25': java,
   'Spring Boot': springLeaf,
+  'Spring Boot 4': springLeaf,
   'Spring Framework': springLeaf,
   Spring: springLeaf,
   'Spring Security': springSecurity,
@@ -786,7 +923,11 @@ export const MARKS: Record<string, ReactNode> = {
   'Spring AI': springAi,
   Ollama: ollama,
   RAG: rag,
+  MCP: mcp,
   'Agentic AI': agentic,
+  'Function calling': functionCalling,
+  'LLM security': llmSecurity,
+  'AWS Bedrock': aws,
   'Vector search': vectorSearch,
   'LLM tooling': llmTooling,
   'Artificial neural networks': neural,
@@ -795,6 +936,9 @@ export const MARKS: Record<string, ReactNode> = {
   /* Front */
   React: react,
   'React Native': react,
+  'Next.js': nextjs,
+  'React Query': reactQuery,
+  Zustand: zustand,
   TypeScript: typescript,
   JavaScript: typescript,
   Angular: angular,
@@ -834,6 +978,8 @@ export const MARKS: Record<string, ReactNode> = {
   Mockito: mockito,
   JaCoCo: jacoco,
   Vitest: vitest,
+  'React Testing Library': testingLibrary,
+  Playwright: playwright,
 
   /* Hospital side */
   'Microsoft Teams': teams,
@@ -846,5 +992,7 @@ export const MARKS: Record<string, ReactNode> = {
   'Microsoft ADFS': sso,
   JWT: sso,
   HIPAA: hipaa,
+  'SOC 2': hipaa,
+  MFA: sso,
   reCAPTCHA: recaptcha,
 }

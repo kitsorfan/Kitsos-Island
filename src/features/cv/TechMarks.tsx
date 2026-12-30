@@ -1024,6 +1024,13 @@ export const TECH_GROUPS: TechGroup[] = [
     ],
   },
   {
+    label: 'AI',
+    marks: [
+      { id: 'spring-ai', name: 'Spring AI', draw: springAi },
+      { id: 'neural', name: 'Neural networks', draw: neural },
+    ],
+  },
+  {
     label: 'Backend',
     marks: [
       { id: 'spring-boot', name: 'Spring Boot', draw: springBoot },
@@ -1031,13 +1038,6 @@ export const TECH_GROUPS: TechGroup[] = [
       { id: 'hibernate', name: 'Hibernate', draw: hibernate },
       { id: 'rest', name: 'REST APIs', draw: rest },
       { id: 'microservices', name: 'Microservices', draw: microservices },
-    ],
-  },
-  {
-    label: 'AI',
-    marks: [
-      { id: 'spring-ai', name: 'Spring AI', draw: springAi },
-      { id: 'neural', name: 'Neural networks', draw: neural },
     ],
   },
   {

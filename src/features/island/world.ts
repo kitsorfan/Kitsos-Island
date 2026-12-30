@@ -442,7 +442,7 @@ export const NPCS: Npc[] = [
     ],
     journal: {
       title: 'Welcome to Kitsos Town',
-      body: 'Kitsos Orfanopoulos, Senior Full Stack Software Engineer & Technical Lead, based in Athens, Greece. Five keys, one per district, open the Old Lighthouse on the north-west cape.',
+      body: 'Kitsos Orfanopoulos, Senior Software Engineer, AI Forward Deployed Engineer & Technical Lead, based in Athens, Greece. Five keys, one per district, open the Old Lighthouse on the north-west cape.',
     },
   },
   {
@@ -1321,6 +1321,7 @@ export const NPCS: Npc[] = [
       'Three time zones is an excuse most companies use. He refuses it. The handover is written down, the decisions are written down, and nobody in Casablanca finds out on Thursday what was settled in Athens on Monday.',
       'He leads teams of five to ten across all of it: architecture, code reviews, sprint planning, the customer calls nobody wants.',
       'He reviews my code properly — line by line, with the reason, and he changes his mind when I am right. That sounds small. Ask around how rare it is.',
+      'He built the gates so we do not have to argue about them. The pipeline picks the tests your change touches, checks the migrations, scans for security holes. If it is red, it is red in all three time zones.',
       'He runs the technical interviews and he onboards every new engineer himself. I was onboarded by him. That is why I am still here.',
       'Good leadership, honestly. I do not say that about many people and I am not paid to say it about him.',
     ],
@@ -1351,16 +1352,18 @@ export const NPCS: Npc[] = [
     lines: [
       'Michalis. I joined about the same time he did, so I watched all of this get built.',
       'You want the interesting part? The integrations.',
-      'A documentation assistant on Spring AI — retrieval-augmented generation over the hospital’s own material, with agentic AI on top so it can actually do something rather than just answer.',
+      'A documentation assistant on Spring AI: retrieval-augmented generation over the hospital’s own material, and it only finds you what you are allowed to see.',
+      'Then a scheduling assistant that does things rather than just answer. You ask in plain words, it turns that into an action, and every action is validated. He weighed MCP for it and went with direct function calling: one assistant, one API, nothing extra to guard.',
       'A SMART on FHIR application running inside Epic. If you have not worked with an EHR: you do not get to ask Epic to change. You arrive in the shape it expects.',
       'A Length of Stay analytics plugin delivered the same way, UKG workforce management wired in, SAML 2.0 single sign-on against Microsoft ADFS.',
-      'A secure notification framework, full activity audit logging, and a Jira-integrated ticketing system with reCAPTCHA on the front so the queue stays real.',
+      'A secure notification framework, and a Jira-integrated ticketing system with reCAPTCHA on the front so the queue stays real.',
+      'Security is the part nobody claps for. Penetration-test findings fixed, MFA step-up for administrators, activity logging rebuilt for SOC 2.',
       'Java 17 through 25, Spring Boot, React, MySQL with Flyway, AWS, Docker, Jenkins and GitLab CI. Grafana, Graylog and Sentry watching it. JUnit, Mockito and JaCoCo proving it.',
       'And it goes to production most weeks. That pace is not normal. It works because HIPAA and the security architecture were designed in at the start, not bolted on when the auditor called.',
     ],
     journal: {
       title: 'What the platform is made of',
-      body: 'Spring AI documentation assistant with RAG and agentic AI, a SMART on FHIR app inside Epic EHR, a Length of Stay plugin, UKG integration, SAML 2.0 SSO via Microsoft ADFS, secure notifications, audit logging and Jira-integrated ticketing with reCAPTCHA — on Java, Spring Boot, React, MySQL, AWS and Docker, released to production most weeks.',
+      body: 'Spring AI documentation assistant with RAG, an agentic scheduling assistant on direct function calling, a SMART on FHIR app inside Epic EHR, a Length of Stay plugin, UKG integration, SAML 2.0 SSO via Microsoft ADFS, secure notifications, audit logging and Jira-integrated ticketing with reCAPTCHA — on Java, Spring Boot, React, MySQL, AWS and Docker, released to production most weeks.',
     },
   },
 
@@ -1386,6 +1389,7 @@ export const NPCS: Npc[] = [
       'Josh, out of Boston. Data science side, the MIT team.',
       'We work in H2O. Kitsos leads the software on that side, which means he is the one turning what we prove into something a hospital can actually run.',
       'That handoff is where most of these companies die. The model is beautiful in a notebook and then nobody can deploy it, or it deploys and nobody can explain it to a clinician.',
+      'So the length-of-stay score never shows up alone. The clinician sees what pushed it up and what pulled it down. If you cannot say why, a ward will not use it, and they are right.',
       'He asks the right question, which is never "what accuracy did you get". It is "what happens to this the week the data looks different", and then he builds for that answer.',
       'He does not pretend to be a data scientist and he does not let us pretend to be engineers. Everybody is better off.',
       'Length of stay, scheduling, the analytics going into Epic — that is the pipeline from our side to the ward, and he owns the software half of it.',
@@ -1393,6 +1397,39 @@ export const NPCS: Npc[] = [
     journal: {
       title: 'The H2O side',
       body: 'Leads the software on the H2O/data-science side with the MIT team in Boston: turning proven models into something a hospital can run and a clinician can be told about — length of stay, scheduling, and the analytics delivered into Epic.',
+    },
+  },
+
+  /**
+   * Dana, by the sofas, who is the other end of all of it. Everyone else on
+   * the floor builds the thing; she is the one who has to run a ward with it.
+   * She is made up, and names no hospital: she stands for the charge nurses
+   * the platform is for.
+   */
+  {
+    id: 'dana',
+    name: 'Dana',
+    role: 'Charge nurse, U.S. hospital',
+    area: 'work-veltiston',
+    position: [-9, 9.5],
+    facing: Math.PI * 0.6,
+    colors: {
+      skin: SKIN.light,
+      hair: '#5a3a28',
+      shirt: '#2f8f9b',
+      pants: '#2f8f9b',
+    },
+    hair: 'long',
+    smile: true,
+    lines: [
+      'Dana, charge nurse. I am the one holding the schedule when somebody calls out at five in the morning.',
+      'Most vendors give you a ticket number. He gets on the call himself, asks how the shift really runs, and then builds that.',
+      'Now I say what I need in plain words. It writes the change up, checks it, and I confirm. It never moves a shift behind my back.',
+      'They have a title for it, forward deployed engineer. I call it picking up the phone.',
+    ],
+    journal: {
+      title: 'The other end of the line',
+      body: 'Dana, a charge nurse, on what a forward deployed engineer is from the other end of the line: he works with the ward directly, asks how the shift really runs, and builds that. Her scheduling assistant writes up a change from plain words, checks it, and waits for her to confirm.',
     },
   },
 

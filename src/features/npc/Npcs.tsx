@@ -825,6 +825,8 @@ function NpcActor({
           smile={npc.smile}
           hand={searching ? 'flashlight' : npc.hand}
           map={npc.map}
+          // Dressed for dinner, which is a different sort of hat.
+          bareheaded={feasting}
           gun={Boolean(team) && !painted}
           gunColor={team === 'friend' ? PAINT.friend : PAINT.enemy}
           kit={

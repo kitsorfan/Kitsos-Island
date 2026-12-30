@@ -12,6 +12,7 @@ import type {
 import { partyBeat } from '../party/partyLogic'
 import { RING } from '../party/partyData'
 import { starShape } from '../launch/starShape'
+import { SEASON } from '../christmas/season'
 import type { HandLight, Npc } from '../../types'
 
 export interface CharacterMotion {
@@ -118,6 +119,8 @@ interface CharacterProps {
   map?: boolean
   /** A crash helmet in this colour, over the hair. Nobody rides without one. */
   helmet?: string
+  /** Keeps the Christmas hat off, for whoever is dressed for something else. */
+  bareheaded?: boolean
   /** Match kit in a team colour: a bib over the shirt and a mask over the eyes. */
   kit?: string
   /**
@@ -215,6 +218,7 @@ export function Character({
   bouquet = false,
   map = false,
   helmet,
+  bareheaded = false,
   spacesuit,
   starShirt,
   camo = false,
@@ -1510,6 +1514,13 @@ export function Character({
               {helmet && !spacesuit && <Helmet color={helmet} />}
               {kit && !helmet && !spacesuit && <Mask color={kit} />}
               {!helmet && !spacesuit && <Accessory prop={prop} />}
+              {SEASON &&
+                !bareheaded &&
+                !helmet &&
+                !spacesuit &&
+                !kit &&
+                !suit &&
+                !(prop && HEADWEAR.has(prop)) && <SantaHat />}
             </group>
           </group>
         </group>
@@ -2747,6 +2758,43 @@ export function Marker({ accent }: { accent: string }) {
       <mesh position={[0, -0.1, -0.03]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.055, 0.014, 5, 10]} />
         <meshStandardMaterial color={GUN_DARK} flatShading roughness={0.7} />
+      </mesh>
+    </group>
+  )
+}
+
+/** What is on somebody's head already, and stays there. */
+const HEADWEAR = new Set<Npc['prop']>([
+  'cap',
+  'beret',
+  'headset',
+  'hardhat',
+  'flowers',
+])
+
+/**
+ * The hat everybody with a bare head is in from December to the seventh of
+ * January. It flops over to one side: stood up straight it would go through
+ * the mark that hangs over anybody he has not met.
+ */
+function SantaHat() {
+  return (
+    <group position={[0, 0.29, -0.02]}>
+      <mesh castShadow>
+        <boxGeometry args={[0.68, 0.15, 0.64]} />
+        <meshStandardMaterial color="#f7f4ee" flatShading roughness={1} />
+      </mesh>
+      <mesh position={[0.02, 0.2, 0]} rotation={[0, 0, -0.16]} castShadow>
+        <cylinderGeometry args={[0.18, 0.33, 0.3, 8]} />
+        <meshStandardMaterial color="#d3342a" flatShading roughness={0.95} />
+      </mesh>
+      <mesh position={[0.18, 0.34, 0]} rotation={[0, 0, -1.25]} castShadow>
+        <coneGeometry args={[0.18, 0.42, 8]} />
+        <meshStandardMaterial color="#d3342a" flatShading roughness={0.95} />
+      </mesh>
+      <mesh position={[0.39, 0.38, 0]} castShadow>
+        <icosahedronGeometry args={[0.1, 1]} />
+        <meshStandardMaterial color="#f7f4ee" flatShading roughness={1} />
       </mesh>
     </group>
   )

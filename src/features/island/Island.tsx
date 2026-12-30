@@ -2,6 +2,7 @@ import { BalloonGame } from '../balloon/Balloon'
 import { BoatGame } from '../rescue/Boat'
 import { Hide } from '../hide/Hide'
 import { Buildings } from './Buildings'
+import { Christmas } from '../christmas/Christmas'
 import { Daylight } from './Daylight'
 import { Foliage } from './Foliage'
 import { GamesBoard } from '../arcade/GamesBoard'
@@ -15,6 +16,8 @@ import { Paths } from './Paths'
 import { Player } from '../player/Player'
 import { Proposal } from '../proposal/Proposal'
 import { Props } from './Props'
+import { SEASON } from '../christmas/season'
+import { Snowed } from '../christmas/Snowed'
 import { SwimWake } from '../rescue/Swim'
 import { swimmingPlayer } from '../rescue/swimLogic'
 import { Terrain } from './Terrain'
@@ -45,10 +48,13 @@ export function Island() {
       <Terrain />
       <Water />
       <Paths />
-      <Foliage />
-      <Props />
-      <Buildings />
-      <GamesBoard />
+      <Snowed>
+        <Foliage />
+        <Props />
+        <Buildings />
+        <GamesBoard />
+      </Snowed>
+      {SEASON && <Christmas />}
       <PartyButton />
       <Npcs area="island" />
       {/* On the bike, up in the basket or out at sea the game owns the

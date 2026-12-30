@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Instance, Instances } from '@react-three/drei'
 import { FLOWERS, HILLS, HILL_TREES, ROCKS, TREES, TUFTS } from './terrainLogic'
 import type { Scatter } from './terrainLogic'
+import { SEASON } from '../christmas/season'
 
 const CANOPY_COLORS = ['#4f9c3f', '#3f8a37', '#63ad46', '#2f7a35']
 const FLOWER_COLORS = ['#f4d03f', '#ef6f8b', '#f0f3f5', '#a06fd6']
@@ -29,7 +30,8 @@ export function Foliage() {
         <Palm key={`palm${i}`} data={t} />
       ))}
       <Rocks />
-      <Flowers />
+      {/* Under the snow until it goes. The taller grass still shows. */}
+      {!SEASON && <Flowers />}
       <Tufts />
     </group>
   )

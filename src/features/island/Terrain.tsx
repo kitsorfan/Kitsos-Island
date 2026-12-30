@@ -1,10 +1,13 @@
 import { useMemo } from 'react'
 import { BufferAttribute, Color, PlaneGeometry } from 'three'
 import { ISLAND_EDGE, smoothstep, terrainHeight } from './terrainLogic'
+import { SEASON } from '../christmas/season'
 
-const GRASS_A = new Color('#7cbb4e')
-const GRASS_B = new Color('#5fa23c')
-const GRASS_DARK = new Color('#4b8a35')
+/* Grass, or what it is under from December to the seventh of January. The
+   snow stops where the sand starts: the beach is too salty to hold it. */
+const GRASS_A = new Color(SEASON ? '#e6eef6' : '#7cbb4e')
+const GRASS_B = new Color(SEASON ? '#d3dfeb' : '#5fa23c')
+const GRASS_DARK = new Color(SEASON ? '#b7c8d9' : '#4b8a35')
 const SAND = new Color('#eadaa8')
 const WET_SAND = new Color('#c9b483')
 const SEABED = new Color('#3f7b78')

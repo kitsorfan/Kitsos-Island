@@ -185,6 +185,7 @@ export const INTERIORS: Interior[] = [
         to: 'house-garage',
       },
     ],
+    seasonal: [{ kind: 'christmasTree', position: [-3.5, -8.7] }],
     exhibits: [
       {
         id: 'house-card',
@@ -818,6 +819,7 @@ export const INTERIORS: Interior[] = [
         to: 'university-council',
       },
     ],
+    seasonal: [{ kind: 'christmasTree', position: [-14.8, -11.2] }],
     exhibits: [
       {
         id: 'uni-degree',
@@ -1133,6 +1135,7 @@ export const INTERIORS: Interior[] = [
       { kind: 'monitor', position: [7, -6.6], rotation: Math.PI },
       { kind: 'chair', position: [7, -5], rotation: Math.PI },
     ],
+    seasonal: [{ kind: 'christmasTree', position: [-15, -9] }],
     exhibits: [
       {
         id: 'work-directory',
@@ -1524,6 +1527,7 @@ export const INTERIORS: Interior[] = [
         },
       },
     ],
+    seasonal: [{ kind: 'christmasTree', position: [-7.9, -9.1] }],
     exhibits: [
       {
         id: 'army-service',
@@ -1666,6 +1670,7 @@ export const INTERIORS: Interior[] = [
         },
       },
     ],
+    seasonal: [{ kind: 'christmasTree', position: [10.4, 1.2] }],
     exhibits: [
       {
         id: 'school-trophies',
@@ -1981,6 +1986,7 @@ export const INTERIORS: Interior[] = [
       { kind: 'plant', position: [9.6, 7.6] },
       { kind: 'lamp', position: [-9.4, 7.4] },
     ],
+    seasonal: [{ kind: 'christmasTree', position: [9.4, -7.9] }],
     exhibits: [
       {
         id: 'radio-desk',

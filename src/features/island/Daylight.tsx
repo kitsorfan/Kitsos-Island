@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { Sky, Stars } from '@react-three/drei'
 import { Color } from 'three'
 import type { Group } from 'three'
+import { SEASON } from '../christmas/season'
 import { useGame } from '../../shared/state/store'
 import { hazeColor, weatherHaze } from '../live/haze'
 import { gloom, overcast } from '../live/weatherLogic'
@@ -34,6 +35,8 @@ const DARK = 0.34
 /** The sky light on a fair day, and on a grey one. */
 const BLUE = new Color('#cfe9ff')
 const GREY = new Color('#c9cfd6')
+/** What comes back up off the ground: grass, or a good deal of snow. */
+const BOUNCE = SEASON ? '#a9b8ca' : '#6d8f4c'
 
 function Day({ weather }: { weather: Conditions }) {
   const grey = overcast(weather)
@@ -70,7 +73,7 @@ function Day({ weather }: { weather: Conditions }) {
           day is flat rather than dark. Rain and a storm take some of it. */}
       <hemisphereLight
         color={sky}
-        groundColor="#6d8f4c"
+        groundColor={BOUNCE}
         intensity={1.05 + grey * 0.3 - dark * 0.4}
       />
       <ambientLight intensity={0.25 + grey * 0.2 - dark * 0.1} />

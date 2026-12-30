@@ -8,8 +8,10 @@
  * family — both families — is standing round the table, because the feast on
  * Christmas Day is also his nameday and it has always been hosted here.
  *
- * Nothing else in the island reads the date. It is a switch with a nice face
- * on it.
+ * Nothing else in the island reads this date. It is a switch with a nice face
+ * on it. The one that dresses the whole island from the first of December to
+ * the seventh of January is the visitor's own, and lives in
+ * features/christmas/season.ts.
  */
 
 export interface CalendarDate {

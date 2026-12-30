@@ -11,6 +11,9 @@ import {
   groundHeight,
   terrainHeight,
 } from './terrainLogic'
+import { SEASON } from '../christmas/season'
+import { SHELTERED } from '../christmas/sheltered'
+import { TownTree } from '../christmas/TownTree'
 import { useGame } from '../../shared/state/store'
 import { TextPlane } from '../../shared/engine/TextSign'
 import { useT } from '../../shared/i18n/useT'
@@ -37,6 +40,24 @@ export function Props() {
 /* ------------------------------- plaza ---------------------------- */
 
 function Fountain() {
+  return (
+    <group position={[FOUNTAIN[0], 0, FOUNTAIN[1]]}>
+      <mesh position={[0, 0.45, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[3.1, 3.4, 0.9, 22]} />
+        <meshStandardMaterial color="#dcd3bd" flatShading roughness={1} />
+      </mesh>
+      <mesh position={[0, 1, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[3.1, 0.2, 8, 26]} />
+        <meshStandardMaterial color="#c7bda4" flatShading roughness={1} />
+      </mesh>
+      {/* Turned off for the winter, and the tree stood in the basin. */}
+      {SEASON ? <TownTree /> : <FountainWater />}
+    </group>
+  )
+}
+
+/** Everything in the basin while it is running: the pool, bowl and jets. */
+function FountainWater() {
   const water = useRef<Mesh>(null)
   const jets = useRef<Group>(null)
 
@@ -54,15 +75,7 @@ function Fountain() {
   })
 
   return (
-    <group position={[FOUNTAIN[0], 0, FOUNTAIN[1]]}>
-      <mesh position={[0, 0.45, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[3.1, 3.4, 0.9, 22]} />
-        <meshStandardMaterial color="#dcd3bd" flatShading roughness={1} />
-      </mesh>
-      <mesh position={[0, 1, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[3.1, 0.2, 8, 26]} />
-        <meshStandardMaterial color="#c7bda4" flatShading roughness={1} />
-      </mesh>
+    <>
       <mesh ref={water} position={[0, 1.24, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[2.95, 26]} />
         <meshStandardMaterial
@@ -100,14 +113,15 @@ function Fountain() {
           )
         })}
       </group>
-    </group>
+    </>
   )
 }
 
 /** Mosaic in the middle of the square, pointing at the districts. */
 function CompassRose() {
   return (
-    <group position={[0, 0.03, 0]}>
+    // The square is swept like the roads are, so no snow lies on it.
+    <group position={[0, 0.03, 0]} userData={SHELTERED}>
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[4.4, 5, 48]} />
         <meshStandardMaterial
@@ -363,7 +377,12 @@ function ChessCorner() {
   const x = 29.5
   const z = 18.5
   return (
-    <group position={[x, groundHeight(x, z), z]} rotation={[0, -0.6, 0]}>
+    // There is a game on, so somebody keeps the board clear of snow.
+    <group
+      position={[x, groundHeight(x, z), z]}
+      rotation={[0, -0.6, 0]}
+      userData={SHELTERED}
+    >
       <mesh position={[0, 0.4, 0]} castShadow>
         <cylinderGeometry args={[0.15, 0.18, 0.8, 8]} />
         <meshStandardMaterial color="#7a6a55" flatShading roughness={1} />
@@ -471,11 +490,13 @@ function VolunteerTent() {
         </mesh>
       ))}
 
-      <KioskBanner />
-      <KioskTable />
-      <KioskSaplings />
-      <KioskCrates />
-      <KioskDonorBoard />
+      <group userData={SHELTERED}>
+        <KioskBanner />
+        <KioskTable />
+        <KioskSaplings />
+        <KioskCrates />
+        <KioskDonorBoard />
+      </group>
     </group>
   )
 }

@@ -1,14 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { BUILDINGS, NPCS, SIGNS } from '../island/world'
-import {
-  PATH_WIDTH,
-  PROP_COLLIDERS,
-  STATIC_COLLIDERS,
-  TREE_COLLIDERS,
-  distToSegment,
-  nearPath,
-} from '../island/terrainLogic'
-import type { Collider } from '../island/terrainLogic'
+import { inTheWayOf } from '../../test/ground'
+import { NPCS } from '../island/world'
 import { INTERIORS } from '../interior/interiors'
 import {
   PROP_FOOTPRINT,
@@ -17,7 +9,6 @@ import {
   linkReached,
   roomProps,
 } from '../interior/interiorLogic'
-import { LAP_LENGTH, ROAD_HALF, pointAt } from '../moto/motoLogic'
 import { SNOWMAN_COLLIDERS, SNOWMAN_RADIUS, SNOWMEN } from './snowmen'
 
 /**
@@ -28,63 +19,16 @@ import { SNOWMAN_COLLIDERS, SNOWMAN_RADIUS, SNOWMEN } from './snowmen'
  * not in a doorway, and not where somebody already lives.
  */
 
-/** How far a point is from the edge of something solid. */
-function clearance(x: number, z: number, c: Collider) {
-  if (c.circle) return Math.hypot(x - c.x, z - c.z) - c.hx
-  return Math.hypot(
-    Math.max(0, Math.abs(x - c.x) - c.hx),
-    Math.max(0, Math.abs(z - c.z) - c.hz),
-  )
-}
-
 describe('the snowmen', () => {
-  const spots = SNOWMEN.map((s) => s.position)
-
   it('are solid, every one', () => {
-    expect(SNOWMAN_COLLIDERS.map((c) => [c.x, c.z])).toEqual(spots)
+    expect(SNOWMAN_COLLIDERS.map((c) => [c.x, c.z])).toEqual(
+      SNOWMEN.map((s) => s.position),
+    )
   })
 
-  it('leave room to walk round them', () => {
-    const solid = [...STATIC_COLLIDERS, ...PROP_COLLIDERS, ...TREE_COLLIDERS]
-    for (const [x, z] of spots) {
-      for (const c of solid) {
-        expect(clearance(x, z, c)).toBeGreaterThan(SNOWMAN_RADIUS + 0.8)
-      }
-    }
-  })
-
-  it('stay off the roads, and out of the race', () => {
-    for (const [x, z] of spots) {
-      expect(nearPath(x, z, PATH_WIDTH / 2 + SNOWMAN_RADIUS)).toBe(false)
-      for (let d = 0; d < LAP_LENGTH; d += 1) {
-        const track = pointAt(d)
-        expect(Math.hypot(x - track.x, z - track.z)).toBeGreaterThan(
-          ROAD_HALF + SNOWMAN_RADIUS,
-        )
-      }
-    }
-  })
-
-  it('are not standing where anybody stands, strolls or walks in', () => {
-    for (const [x, z] of spots) {
-      for (const npc of NPCS) {
-        if (npc.area !== 'island') continue
-        const route = npc.route ?? [npc.position]
-        route.forEach((from, i) => {
-          const to = route[(i + 1) % route.length]
-          expect(distToSegment(x, z, from, to), npc.id).toBeGreaterThan(
-            SNOWMAN_RADIUS + 0.8,
-          )
-        })
-      }
-      for (const b of BUILDINGS) {
-        expect(Math.hypot(x - b.door[0], z - b.door[1])).toBeGreaterThan(5)
-      }
-      for (const sign of SIGNS) {
-        expect(
-          Math.hypot(x - sign.position[0], z - sign.position[1]),
-        ).toBeGreaterThan(2.5)
-      }
+  it('are in nobody’s way', () => {
+    for (const { position } of SNOWMEN) {
+      expect(inTheWayOf(...position, SNOWMAN_RADIUS)).toEqual([])
     }
   })
 })

@@ -77,6 +77,8 @@ import {
 } from '../lecture/lecture'
 import { PLAYER_POS, PLAYER_VIEW } from './playerLogic'
 import { SEASON } from '../christmas/season'
+import { timelyLines } from '../days/days'
+import { dayColliders } from '../days/dressing'
 import { SNOWMAN_COLLIDERS } from '../christmas/snowmen'
 import {
   cameraZoom,
@@ -605,6 +607,7 @@ export function Player() {
       ...PROP_COLLIDERS,
       ...TREE_COLLIDERS,
       ...(SEASON ? SNOWMAN_COLLIDERS : []),
+      ...dayColliders(),
     ]
   }, [interior, christmas])
 
@@ -706,10 +709,7 @@ export function Player() {
           /* What they have to say about the time of year goes first, and
              only in front of what they always say: somebody waiting on a
              key or an answer sticks to the point. */
-          const usual =
-            SEASON && npc.seasonLines
-              ? [...npc.seasonLines, ...npc.lines]
-              : npc.lines
+          const usual = [...timelyLines(npc), ...npc.lines]
           const lines = ongoing
             ? npc.missionLines!
             : settled

@@ -1,3 +1,4 @@
+import { today } from '../days/today'
 import { TRAILER } from '../trailer/rig'
 
 /**
@@ -10,8 +11,8 @@ import { TRAILER } from '../trailer/rig'
  *
  * This is not the calendar on the basement wall. That one is an egg that
  * dresses a single room for the twenty-fifth, whatever day it really is;
- * this one dresses the whole island, and is the only thing on it that asks
- * what the date actually is.
+ * this one dresses the whole island, by the date it actually is. The single
+ * days that get the same treatment are in features/days.
  */
 
 /** The first day of it, and the last. */
@@ -34,7 +35,7 @@ export function inSeason(date: Date): boolean {
  *
  * Never for the trailer, which is one film however often it is recorded.
  */
-export const SEASON = !TRAILER && inSeason(new Date())
+export const SEASON = !TRAILER && inSeason(today())
 
 /** What the title screen wishes everybody. It covers all five weeks. */
 export const SEASON_GREETING = 'Merry Christmas and a happy New Year!'

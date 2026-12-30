@@ -11,7 +11,8 @@
  * Nothing else in the island reads this date. It is a switch with a nice face
  * on it. The one that dresses the whole island from the first of December to
  * the seventh of January is the visitor's own, and lives in
- * features/christmas/season.ts.
+ * features/christmas/season.ts, and the one that brings the cake out on the
+ * real eighth of April is in features/days.
  */
 
 export interface CalendarDate {

@@ -165,6 +165,329 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: 'premo',
+    name: 'Premo',
+    kicker: 'Side project · 2026',
+    image: 'premo.jpg',
+    alt: 'Premo after a run, in its dark theme: an example queue of six videos and five photos, all done, 5.57 GB saved and 72% smaller',
+    links: [
+      {
+        label: 'Download Premo',
+        href: 'https://github.com/kitsorfan/Premo/releases/latest',
+        primary: true,
+      },
+      {
+        label: 'Source on GitHub',
+        href: 'https://github.com/kitsorfan/Premo',
+      },
+    ],
+    sections: [
+      {
+        heading: 'What it is',
+        blocks: [
+          {
+            type: 'text',
+            text: 'A desktop app for Windows and Linux that makes videos and photos smaller and keeps them looking the same. Drag in files or whole folders, press Start, and get copies that take a fraction of the space.',
+          },
+          {
+            type: 'text',
+            text: 'Everything is compressed on your own computer, and there is nothing else to install. The name is Latin for “I press”.',
+          },
+        ],
+      },
+      {
+        heading: 'What it does',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Compresses video to H.265 on NVIDIA, Intel or AMD graphics, and on the processor when there is no card that can. On the newer NVIDIA cards it does AV1 too.',
+              'Five quality levels, calibrated with VMAF, which measures how close a compressed video looks to its original. The default is hard to tell apart in normal viewing.',
+              'JPEGs often come out around half the size, and PNGs get smaller without changing a pixel. The date, the place and the camera stay with the file.',
+              'Estimate tries your settings on a few of the files and says how much space you would save and how long it would take. Preview lays the compressed picture over the original, with a line to drag between the two.',
+              'Works through a whole library, for days if it has to. It keeps the computer awake, lets other programs go first, and if it is interrupted, the next run skips what is already done.',
+              'In English, Greek and French, with a light and a dark theme.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Careful with the originals',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Unless you ask otherwise, the originals stay where they are and each smaller copy is saved next to its own.',
+              'If you ask it to replace them, every new video is checked first: it has to be as long as the original and at least 5% smaller, or the original stays.',
+              'The originals it replaces go to the recycle bin, so you can still get one back.',
+              'Photos that hold more than a picture, such as motion photos and portraits with a depth map, are left alone, because compressing them would lose the rest.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How it is built',
+        blocks: [
+          {
+            type: 'stats',
+            stats: [
+              { label: 'Runs on', value: 'Windows and Linux' },
+              { label: 'Encoding', value: 'On the GPU or the CPU' },
+              { label: 'Languages', value: 'English · Ελληνικά · Français' },
+              { label: 'Licence', value: 'MIT' },
+            ],
+          },
+          {
+            type: 'text',
+            text: 'Python and Qt, with FFmpeg doing the encoding. The same encoder works from the command line too, for scripts and batch jobs.',
+          },
+          {
+            type: 'text',
+            text: 'The installed app updates itself. The checksums of every release are signed, and nothing is installed until the signature and the download have both been checked.',
+          },
+          {
+            type: 'text',
+            text: 'The tests run on Windows and on Linux. They compress clips and photos made on the spot, try the ways that replacing a file could go wrong, and hand the updater downloads that are damaged or wrongly signed. A release goes out only once every package has been built and has started.',
+          },
+          {
+            type: 'tags',
+            groups: [
+              {
+                label: 'Built with',
+                tags: ['Python', 'PySide6', 'FFmpeg', 'NVENC', 'pytest'],
+              },
+              {
+                label: 'Shipped with',
+                tags: ['GitHub Actions', 'GitHub Releases'],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    journal: {
+      title: 'Premo',
+      body: 'A side project, free and open source: a desktop app for Windows and Linux that makes videos and photos smaller and keeps them looking the same. It uses the graphics card when there is one, shows a preview and an estimate before you start, and is careful with the originals. At github.com/kitsorfan/Premo.',
+    },
+  },
+  {
+    id: 'argonauts-of-the-galaxy',
+    name: 'Argonauts of the Galaxy',
+    kicker: 'Side project · 2026',
+    image: 'argonauts-of-the-galaxy.jpg',
+    alt: 'The title screen of Argonauts of the Galaxy: Jason waves in his orange spacesuit with LUX, the little robot, beside him, and behind them the colony ship is wrapped in glowing pink vines',
+    links: [
+      {
+        label: 'See the game on GitHub',
+        href: 'https://github.com/kitsorfan/ArgonautsOfTheGalaxy',
+        primary: true,
+      },
+      {
+        label: 'How to play',
+        href: 'https://github.com/kitsorfan/ArgonautsOfTheGalaxy#how-to-play',
+      },
+    ],
+    sections: [
+      {
+        heading: 'What it is',
+        blocks: [
+          {
+            type: 'text',
+            text: 'A 3D action-adventure platformer for Android. A glowing space vine has taken over a colony ship and is steering it into a star. You are Jason, a junior engineer who woke up too early, and with you is LUX, a repair drone who is scared of the dark.',
+          },
+          {
+            type: 'text',
+            text: 'It is the Argonauts’ story, retold in space: three chapters that go from the decks of the ship to a new planet, and then after the Golden Fleece, past the Clashing Rocks, the Sirens and Medusa. The code is open, and the game is on its way to Google Play.',
+          },
+        ],
+      },
+      {
+        heading: 'What it does',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Three heroes to play: Jason, Atalanta the archer, and General Brennus, the villain of the second chapter, out to pay his debts in the third.',
+              'You run, jump, dash and fight on foot, fly the Argo through an asteroid belt, and take a submarine down into the Sirens’ Sea.',
+              'Boss fights, side quests, secret endings, and a shop with upgrades, weapons and outfits.',
+              'Cutscenes that move the camera through the level itself, and story pictures drawn like a graphic novel.',
+              'English and Greek. It asks which you want the first time it starts, and a test fails if any line is missing its Greek.',
+              'It sizes up the phone when it starts and picks the graphics to match, then eases off if play gets slow.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Levels that prove they can be won',
+        blocks: [
+          {
+            type: 'text',
+            text: 'The levels are maps written in plain text, and a solver goes through them before any player does. It simulates Jason’s jumps, dashes and hovering, and reports anything he cannot reach.',
+          },
+          {
+            type: 'text',
+            text: 'It also checks that each deck really needs the new ability it hands you, and times the fastest way through every countdown puzzle, to prove it can be beaten with time to spare. The same checks run with the tests.',
+          },
+        ],
+      },
+      {
+        heading: 'A cast of synthetic voices',
+        blocks: [
+          {
+            type: 'text',
+            text: 'The whole story is voiced in English, about 1,140 lines and two hours of speech, by open speech models running locally. A script finds every line that is new or has changed and records it, and Whisper listens to every take and points out the ones that dropped or swapped a word.',
+          },
+        ],
+      },
+      {
+        heading: 'How it is built',
+        blocks: [
+          {
+            type: 'stats',
+            stats: [
+              { label: 'Plays on', value: 'Android phones' },
+              { label: 'Levels', value: '22, in three chapters' },
+              { label: 'Languages', value: 'English · Ελληνικά' },
+              { label: 'Licence', value: 'MIT' },
+            ],
+          },
+          {
+            type: 'text',
+            text: 'TypeScript and three.js. The whole game is one web page that works offline, and an Expo app shows it full screen and looks after what a page cannot: saving, vibration, the back button and which way up the screen is.',
+          },
+          {
+            type: 'text',
+            text: 'The characters, the bosses and the levels are built in code, the textures are drawn on a canvas, and the sound effects are synthesised on the spot. The music and the voices are recordings, all under open licences and all credited.',
+          },
+          {
+            type: 'tags',
+            groups: [
+              {
+                label: 'Built with',
+                tags: [
+                  'TypeScript',
+                  'three.js',
+                  'React Native',
+                  'Expo',
+                  'Web Audio',
+                  'Pocket TTS',
+                  'Whisper',
+                  'Jest',
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    journal: {
+      title: 'Argonauts of the Galaxy',
+      body: 'A side project, open source: a 3D action-adventure platformer for Android that retells the Argonauts’ story in space. Three chapters, 22 levels that a solver has checked can be won, and a story voiced by synthetic speech. On its way to Google Play. At github.com/kitsorfan/ArgonautsOfTheGalaxy.',
+    },
+  },
+  {
+    id: 'ordino',
+    name: 'Ordino',
+    kicker: 'Side project · 2026',
+    image: 'ordino.jpg',
+    alt: 'Ordino with example photos sorted into four suggested events, and one of them being named “Odysseus’s birthday”',
+    links: [
+      {
+        label: 'Download Ordino',
+        href: 'https://github.com/kitsorfan/Ordino/releases/latest',
+        primary: true,
+      },
+      {
+        label: 'Source on GitHub',
+        href: 'https://github.com/kitsorfan/Ordino',
+      },
+    ],
+    sections: [
+      {
+        heading: 'What it is',
+        blocks: [
+          {
+            type: 'text',
+            text: 'A desktop app for Windows and Linux that turns a pile of photos into a tidy archive. Drop in a folder and the photos come back as suggested events. You give each one a name, and they go where they belong: a folder for the year, the month and the event.',
+          },
+          {
+            type: 'text',
+            text: 'It works with the folders you already have, however they are spelled, and the archive stays plain folders and files that any other program can open.',
+          },
+        ],
+      },
+      {
+        heading: 'What it does',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Groups photos by the gaps between them. You can split an event, join two, or drag photos from one to another, and a video plays in its place when you point at it.',
+              'Sorts into more than one archive, such as one for the family and one for the club. Photos of a wedding can go to both, a copy in each.',
+              'Spots the photos an archive already has, whatever they are called there, and sets them aside for you to look at.',
+              'Marks dates that look wrong, such as 1 January from a camera whose clock had started again, and can move every photo from that camera by as much.',
+              'Tidy up goes through a year of an old archive and proposes what to fix: folders to rename, files that are there twice, photos in the wrong month.',
+              'In English and Greek, and it reads the dates in old Greek folder names too, such as «Πάρτι-Κυριακή 9 Φεβρουαρίου 2014».',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Careful with your only copy',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'You see every old and new name before anything happens.',
+              'Nothing is ever overwritten, and it never deletes a photo by itself. Duplicates go to a folder for you to review.',
+              'Between two disks, each file is copied and compared before the original is removed.',
+              'History undoes a whole batch, even one that a power cut stopped halfway.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How it is built',
+        blocks: [
+          {
+            type: 'stats',
+            stats: [
+              { label: 'Runs on', value: 'Windows and Linux' },
+              { label: 'Your archive', value: 'Plain folders and files' },
+              { label: 'Languages', value: 'English · Ελληνικά' },
+              { label: 'Licence', value: 'MIT' },
+            ],
+          },
+          {
+            type: 'text',
+            text: 'Python and Qt. The photos themselves are never edited: a corrected date is remembered in the archive, next to its history, so both go wherever the archive goes.',
+          },
+          {
+            type: 'text',
+            text: 'The tests run on Windows and on Linux, and drive the real window the way a person would, on archives made to be thrown away. Releases are built by GitHub Actions and signed, and the app checks the signature before it updates itself.',
+          },
+          {
+            type: 'tags',
+            groups: [
+              {
+                label: 'Built with',
+                tags: ['Python', 'PySide6', 'Pillow', 'pytest'],
+              },
+              {
+                label: 'Shipped with',
+                tags: ['GitHub Actions', 'GitHub Releases'],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    journal: {
+      title: 'Ordino',
+      body: 'A side project, free and open source: a desktop app for Windows and Linux that sorts photos into events, in a tidy archive. You see every new name before anything happens, nothing is overwritten, and a whole batch can be undone. At github.com/kitsorfan/Ordino.',
+    },
+  },
+  {
     id: 'oxi-1940',
     name: 'OXI 1940',
     kicker: 'Side project · 2026',

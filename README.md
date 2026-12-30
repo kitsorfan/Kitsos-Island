@@ -450,8 +450,8 @@ the README there). The screens stand in rows of four, each growing sideways
 from its middle, and the fifth project starts a row behind. Nothing in the
 room stops the stand walking into the bookshelves or across somebody's spot,
 so `src/features/showcase/projects.test.ts` says so instead, and by how much.
-It holds the stand both as it is and at two full rows, so there is room for
-eight before anything has to move.
+Two full rows, eight projects, is all the stand holds, and there are eight on
+it now: a ninth has to take somebody's place, or the room has to change.
 
 Adding a townsperson is one entry in `NPCS` — the model, marker, dialogue,
 journal slot and map dot follow automatically. Adding a new exhibit to a room is

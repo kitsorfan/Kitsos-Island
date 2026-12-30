@@ -55,6 +55,7 @@ export const PROMPTS: Record<string, string> = {
   'Talk to <b>Karim</b>': 'Μίλα με τον <b>Καρίμ</b>',
   'Talk to <b>Michalis</b>': 'Μίλα με τον <b>Μιχάλη</b>',
   'Talk to <b>Josh</b>': 'Μίλα με τον <b>Τζος</b>',
+  'Talk to <b>Dana</b>': 'Μίλα με την <b>Ντέινα</b>',
   'Talk to <b>Private Giotampas</b>': 'Μίλα με τον <b>στρατιώτη Γιωταμπά</b>',
   'Talk to <b>Lt Col Mitsidis</b>':
     'Μίλα με τον <b>Αντισυνταγματάρχη Μητσίδη</b>',

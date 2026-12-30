@@ -159,6 +159,8 @@ export const WORLD: Record<string, string> = {
   'Engineer, Veltiston AI': 'Μηχανικός, Veltiston AI',
   Josh: 'Τζος',
   'Data scientist, MIT team · Boston': 'Data scientist, ομάδα MIT · Βοστώνη',
+  Dana: 'Ντέινα',
+  'Charge nurse, U.S. hospital': 'Προϊσταμένη νοσηλεύτρια, νοσοκομείο στις ΗΠΑ',
   'Ms. Maria': 'Κυρία Μαρία',
   Stelios: 'Στέλιος',
   'Night watch, Work District': 'Νυχτοφύλακας, Συνοικία Εργασίας',
@@ -260,6 +262,9 @@ export const WORLD: Record<string, string> = {
     'Βοηθός τεκμηρίωσης σε Spring AI με RAG, βοηθός για τις βάρδιες με agentic AI και απευθείας function calling, εφαρμογή SMART on FHIR μέσα στο Epic EHR, plugin Length of Stay, ενσωμάτωση UKG, SSO με SAML 2.0 μέσω Microsoft ADFS, ασφαλείς ειδοποιήσεις, audit logging και σύστημα αιτημάτων με Jira και reCAPTCHA — πάνω σε Java, Spring Boot, React, MySQL, AWS και Docker, με έκδοση στην παραγωγή τις περισσότερες εβδομάδες.',
   'Java 17–25, Spring Boot and Spring AI, React, MySQL, AWS, Docker, Jenkins and GitLab CI, watched with Grafana, Graylog and Sentry — shipped to production most weeks, into major U.S. hospitals.':
     'Java 17–25, Spring Boot και Spring AI, React, MySQL, AWS, Docker, Jenkins και GitLab CI, υπό παρακολούθηση με Grafana, Graylog και Sentry — σε παραγωγή τις περισσότερες εβδομάδες, σε μεγάλα νοσοκομεία των ΗΠΑ.',
+  'The other end of the line': 'Στην άλλη άκρη της γραμμής',
+  'Dana, a charge nurse, on what a forward deployed engineer is from the other end of the line: he works with the ward directly, asks how the shift really runs, and builds that. Her scheduling assistant writes up a change from plain words, checks it, and waits for her to confirm.':
+    'Η Ντέινα, προϊσταμένη νοσηλεύτρια, για το τι σημαίνει forward deployed engineer όταν είσαι στην άλλη άκρη της γραμμής: δουλεύει απευθείας με τον θάλαμο, ρωτάει πώς βγαίνει στ’ αλήθεια η βάρδια, και αυτό φτιάχνει. Ο βοηθός για τις βάρδιες ετοιμάζει την αλλαγή από δυο απλά λόγια, την ελέγχει, και περιμένει το δικό της ναι.',
   'The H2O side': 'Η πλευρά του H2O',
   'Leads the software on the H2O/data-science side with the MIT team in Boston: turning proven models into something a hospital can run and a clinician can be told about — length of stay, scheduling, and the analytics delivered into Epic.':
     'Ηγείται του λογισμικού στην πλευρά H2O/data science μαζί με την ομάδα του MIT στη Βοστώνη: μετατρέπει αποδεδειγμένα μοντέλα σε κάτι που μπορεί να τρέξει ένα νοσοκομείο και να εξηγηθεί σε έναν κλινικό γιατρό — length of stay, προγραμματισμός βαρδιών, και τα analytics που παραδίδονται στο Epic.',
@@ -690,6 +695,8 @@ export const WORLD: Record<string, string> = {
     'Ηγείται ομάδων πέντε ως δέκα ατόμων σε όλα αυτά: αρχιτεκτονική, code reviews, sprint planning, και τις κλήσεις με τους πελάτες που δεν θέλει κανείς.',
   'He reviews my code properly — line by line, with the reason, and he changes his mind when I am right. That sounds small. Ask around how rare it is.':
     'Κάνει review στον κώδικά μου σωστά — γραμμή γραμμή, με την αιτιολογία, και αλλάζει γνώμη όταν έχω δίκιο. Ακούγεται μικρό. Ρώτα τριγύρω πόσο σπάνιο είναι.',
+  'He built the gates so we do not have to argue about them. The pipeline picks the tests your change touches, checks the migrations, scans for security holes. If it is red, it is red in all three time zones.':
+    'Έστησε τους ελέγχους για να μην τσακωνόμαστε εμείς γι’ αυτούς. Το pipeline διαλέγει τα τεστ που αγγίζει η αλλαγή σου, κοιτάει τα migrations, ψάχνει για κενά ασφαλείας. Αν είναι κόκκινο, είναι κόκκινο και στις τρεις ζώνες ώρας.',
   'He runs the technical interviews and he onboards every new engineer himself. I was onboarded by him. That is why I am still here.':
     'Κάνει τις τεχνικές συνεντεύξεις και υποδέχεται κάθε νέο μηχανικό ο ίδιος. Εμένα με υποδέχτηκε εκείνος. Γι’ αυτό είμαι ακόμη εδώ.',
   'Good leadership, honestly. I do not say that about many people and I am not paid to say it about him.':
@@ -708,8 +715,10 @@ export const WORLD: Record<string, string> = {
     'Μια εφαρμογή SMART on FHIR που τρέχει μέσα στο Epic. Αν δεν έχεις δουλέψει με EHR: δεν έχεις το δικαίωμα να ζητήσεις από το Epic να αλλάξει. Φτάνεις στη μορφή που περιμένει εκείνο.',
   'A Length of Stay analytics plugin delivered the same way, UKG workforce management wired in, SAML 2.0 single sign-on against Microsoft ADFS.':
     'Ένα plugin analytics για το Length of Stay που παραδόθηκε με τον ίδιο τρόπο, ενσωματωμένο UKG για τη διαχείριση προσωπικού, single sign-on με SAML 2.0 απέναντι σε Microsoft ADFS.',
-  'A secure notification framework, full activity audit logging, and a Jira-integrated ticketing system with reCAPTCHA on the front so the queue stays real.':
-    'Ένα ασφαλές framework ειδοποιήσεων, πλήρες audit logging δραστηριότητας, και σύστημα αιτημάτων ενσωματωμένο με Jira, με reCAPTCHA μπροστά ώστε η ουρά να μένει πραγματική.',
+  'Security is the part nobody claps for. Penetration-test findings fixed, MFA step-up for administrators, activity logging rebuilt for SOC 2.':
+    'Η ασφάλεια είναι το κομμάτι που κανείς δεν χειροκροτάει. Διορθώθηκαν τα ευρήματα των penetration tests, μπήκε επιπλέον επιβεβαίωση MFA για τους διαχειριστές, ξαναχτίστηκε το audit logging για το SOC 2.',
+  'A secure notification framework, and a Jira-integrated ticketing system with reCAPTCHA on the front so the queue stays real.':
+    'Ένα ασφαλές framework ειδοποιήσεων, και σύστημα αιτημάτων ενσωματωμένο με Jira, με reCAPTCHA μπροστά ώστε η ουρά να μένει πραγματική.',
   'Java 17 through 25, Spring Boot, React, MySQL with Flyway, AWS, Docker, Jenkins and GitLab CI. Grafana, Graylog and Sentry watching it. JUnit, Mockito and JaCoCo proving it.':
     'Java 17 ως 25, Spring Boot, React, MySQL με Flyway, AWS, Docker, Jenkins και GitLab CI. Grafana, Graylog και Sentry να το παρακολουθούν. JUnit, Mockito και JaCoCo να το αποδεικνύουν.',
   'And it goes to production most weeks. That pace is not normal. It works because HIPAA and the security architecture were designed in at the start, not bolted on when the auditor called.':
@@ -722,12 +731,24 @@ export const WORLD: Record<string, string> = {
     'Δουλεύουμε σε H2O. Ο Κίτσος ηγείται του λογισμικού σε εκείνη την πλευρά, που σημαίνει ότι είναι αυτός που μετατρέπει όσα αποδεικνύουμε σε κάτι που μπορεί πραγματικά να τρέξει ένα νοσοκομείο.',
   'That handoff is where most of these companies die. The model is beautiful in a notebook and then nobody can deploy it, or it deploys and nobody can explain it to a clinician.':
     'Σε αυτό το πέρασμα πεθαίνουν οι περισσότερες τέτοιες εταιρείες. Το μοντέλο είναι όμορφο σε ένα notebook και μετά κανείς δεν μπορεί να το κάνει deploy, ή γίνεται deploy και κανείς δεν μπορεί να το εξηγήσει σε έναν κλινικό γιατρό.',
+  'So the length-of-stay score never shows up alone. The clinician sees what pushed it up and what pulled it down. If you cannot say why, a ward will not use it, and they are right.':
+    'Γι’ αυτό ο δείκτης για τη διάρκεια νοσηλείας δεν βγαίνει ποτέ μόνος του. Ο γιατρός βλέπει τι τον ανέβασε και τι τον κατέβασε. Αν δεν μπορείς να πεις το γιατί, ο θάλαμος δεν θα τον χρησιμοποιήσει, και με το δίκιο του.',
   'He asks the right question, which is never "what accuracy did you get". It is "what happens to this the week the data looks different", and then he builds for that answer.':
     'Κάνει τη σωστή ερώτηση, που δεν είναι ποτέ «τι ακρίβεια πέτυχες». Είναι «τι γίνεται με αυτό την εβδομάδα που τα δεδομένα δείχνουν αλλιώς», και μετά χτίζει για εκείνη την απάντηση.',
   'He does not pretend to be a data scientist and he does not let us pretend to be engineers. Everybody is better off.':
     'Δεν προσποιείται τον data scientist και δεν μας αφήνει να προσποιούμαστε τους μηχανικούς. Όλοι βγαίνουν κερδισμένοι.',
   'Length of stay, scheduling, the analytics going into Epic — that is the pipeline from our side to the ward, and he owns the software half of it.':
     'Length of stay, προγραμματισμός βαρδιών, τα analytics που μπαίνουν στο Epic — αυτό είναι το pipeline από τη δική μας πλευρά ως τον θάλαμο, και εκείνος έχει το μισό κομμάτι του λογισμικού.',
+
+  /* -------------------------------- Ντέινα ---------------------------- */
+  'Dana, charge nurse. I am the one holding the schedule when somebody calls out at five in the morning.':
+    'Ντέινα, προϊσταμένη νοσηλεύτρια. Εγώ έχω το πρόγραμμα στα χέρια μου όταν κάποιος παίρνει στις πέντε το πρωί να πει ότι δεν θα έρθει.',
+  'Most vendors give you a ticket number. He gets on the call himself, asks how the shift really runs, and then builds that.':
+    'Οι περισσότερες εταιρείες σού δίνουν έναν αριθμό αιτήματος. Αυτός μπαίνει ο ίδιος στην κλήση, ρωτάει πώς βγαίνει στ’ αλήθεια η βάρδια, και αυτό φτιάχνει.',
+  'Now I say what I need in plain words. It writes the change up, checks it, and I confirm. It never moves a shift behind my back.':
+    'Τώρα λέω τι χρειάζομαι με απλά λόγια. Μου ετοιμάζει την αλλαγή, την ελέγχει, κι εγώ λέω το ναι. Δεν κουνάει βάρδια πίσω από την πλάτη μου.',
+  'They have a title for it, forward deployed engineer. I call it picking up the phone.':
+    'Έχουν και τίτλο γι’ αυτό, forward deployed engineer. Εγώ το λέω «σηκώνει το τηλέφωνο».',
 
   /* ------------------------------ Ms. Maria --------------------------- */
   'The trophy case, here in the hall. Quietly, please.':

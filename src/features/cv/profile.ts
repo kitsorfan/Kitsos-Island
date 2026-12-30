@@ -4,7 +4,7 @@ export const PROFILE = {
   firstName: 'Christos',
   nickname: 'Kitsos',
   lastName: 'Orfanopoulos',
-  title: 'Senior Software Engineer & Technical Lead',
+  title: 'Senior Software Engineer & AI FDE, Technical Lead',
   location: 'Athens, Greece',
   nationality: 'Greek',
   email: 'kitsorfan@protonmail.com',
@@ -26,7 +26,7 @@ export const HOUSE_SECTIONS: PanelSection[] = [
     blocks: [
       {
         type: 'text',
-        text: 'Senior Software Engineer and Technical Lead based in Athens, Greece. I build cloud-native healthcare products end to end, Java and Spring Boot on the backend, React on the front, AWS underneath, and I lead the teams that ship them into hospitals.',
+        text: 'Senior Software Engineer, AI Forward Deployed Engineer and Technical Lead based in Athens, Greece. I build cloud-native healthcare products end to end, Java and Spring Boot on the backend, React on the front, AWS underneath, and I lead the teams that ship them into hospitals.',
       },
       {
         type: 'stats',
@@ -658,11 +658,11 @@ export const VELTISTON_SECTIONS: PanelSection[] = [
               'Led production deployments across major U.S. hospitals, working directly with hospital stakeholders.',
               'Works with Product, Design, QA and DevOps to deliver weekly production releases.',
               'Mentors engineers, runs technical interviews and coordinates distributed international teams.',
-              'Modernized legacy applications: Agile practices, engineering standards, CI/CD pipelines, documentation, automated testing and incremental refactoring.',
+              'Modernized a legacy Java/Angular application and built CI quality gates: affected-test selection, migration checks and security scanning.',
             ],
             tags: [
               'Java',
-              'Spring Boot',
+              'Spring Boot 4',
               'Spring AI',
               'React',
               'React Native',
@@ -692,16 +692,22 @@ export const PLATFORM_SECTIONS: PanelSection[] = [
         type: 'list',
         items: [
           'The flagship Nurse Scheduling platform, live in major U.S. hospitals.',
-          'An AI-powered documentation assistant built on Spring AI, retrieval-augmented generation and agentic AI.',
+          'An AI documentation assistant built on Spring AI and retrieval-augmented generation, with permission-gated retrieval, prompt-injection defences and per-user rate limits.',
+          'An agentic AI scheduling assistant that turns plain-language requests into actions, with validation on each action.',
           'A SMART on FHIR application embedded inside Epic EHR.',
-          'A Length of Stay analytics plugin delivered into Epic EHR through SMART on FHIR.',
+          'A Length of Stay analytics plugin delivered into Epic EHR through SMART on FHIR, showing clinicians the SHAP factors behind each risk score.',
           'Integration with UKG workforce management systems.',
           'SAML 2.0 single sign-on against Microsoft ADFS.',
           'A React Native mobile app for the nurses themselves: their schedule, their shift preferences and the rest of the platform on their phone, not only on the web.',
-          'A secure notification framework and comprehensive activity audit logging, reaching nurses through Microsoft Teams and Twilio SMS.',
+          'A secure notification framework, reaching nurses through Microsoft Teams and Twilio SMS.',
+          'Platform security: penetration-test findings fixed, MFA step-up for administrators, and activity audit logging rebuilt for SOC 2.',
           'A Jira-integrated ticketing system with Google reCAPTCHA for secure issue submission and workflow automation.',
           'HIPAA-compliant security and data handling architecture across all of it.',
         ],
+      },
+      {
+        type: 'text',
+        text: 'For the scheduling assistant I weighed MCP against direct function calling, and chose function calling: with one assistant and one API, MCP would have added a gateway to run and secure for no gain. It earns its place once several AI clients need the same tools.',
       },
       {
         type: 'quote',
@@ -880,7 +886,7 @@ export const VELTISTON_STACK_SECTIONS: PanelSection[] = [
             label: 'Core',
             tags: [
               'Java 17–25',
-              'Spring Boot',
+              'Spring Boot 4',
               'Spring Framework',
               'Spring Security',
               'Spring Data JPA',
@@ -894,10 +900,13 @@ export const VELTISTON_STACK_SECTIONS: PanelSection[] = [
             tags: [
               'Spring AI',
               'Ollama',
+              'AWS Bedrock',
               'RAG',
               'Agentic AI',
+              'Function calling',
               'Vector search',
               'LLM tooling',
+              'LLM security',
             ],
           },
           {
@@ -905,6 +914,9 @@ export const VELTISTON_STACK_SECTIONS: PanelSection[] = [
             tags: [
               'React',
               'React Native',
+              'Next.js',
+              'React Query',
+              'Zustand',
               'TypeScript',
               'Angular',
               'Tailwind CSS',
@@ -924,12 +936,29 @@ export const VELTISTON_STACK_SECTIONS: PanelSection[] = [
           },
           {
             label: 'Delivery',
-            tags: ['Jenkins', 'GitLab CI', 'Bitbucket Pipelines', 'Git'],
+            tags: [
+              'Jenkins',
+              'GitLab CI',
+              'Bitbucket Pipelines',
+              'Git',
+              'Checkstyle',
+              'Spotless',
+              'OSV-Scanner',
+              'Datadog SAST',
+            ],
           },
           { label: 'Watching it', tags: ['Grafana', 'Graylog', 'Sentry'] },
           {
             label: 'Proving it',
-            tags: ['JUnit', 'Mockito', 'JaCoCo', 'Vitest'],
+            tags: [
+              'JUnit',
+              'Mockito',
+              'JaCoCo',
+              'Vitest',
+              'React Testing Library',
+              'MSW',
+              'Playwright',
+            ],
           },
           {
             label: 'Hospital side',
@@ -944,6 +973,8 @@ export const VELTISTON_STACK_SECTIONS: PanelSection[] = [
               'Microsoft ADFS',
               'JWT',
               'HIPAA',
+              'SOC 2',
+              'MFA',
               'reCAPTCHA',
             ],
           },
@@ -987,9 +1018,24 @@ export const SKILLS_SECTIONS: PanelSection[] = [
             tags: ['Java (17–25)', 'JavaScript', 'TypeScript', 'Python', 'C++'],
           },
           {
+            label: 'AI',
+            tags: [
+              'Spring AI',
+              'Ollama',
+              'RAG',
+              'MCP',
+              'Agentic AI',
+              'Function calling',
+              'LLM security',
+              'AWS Bedrock',
+              'Artificial neural networks',
+              'Pose estimation',
+            ],
+          },
+          {
             label: 'Backend',
             tags: [
-              'Spring Boot',
+              'Spring Boot 4',
               'Spring Framework',
               'Spring Security',
               'Spring Data JPA',
@@ -999,21 +1045,13 @@ export const SKILLS_SECTIONS: PanelSection[] = [
             ],
           },
           {
-            label: 'AI',
-            tags: [
-              'Spring AI',
-              'Ollama',
-              'RAG',
-              'Agentic AI',
-              'Artificial neural networks',
-              'Pose estimation',
-            ],
-          },
-          {
             label: 'Frontend',
             tags: [
               'React',
               'React Native',
+              'Next.js',
+              'React Query',
+              'Zustand',
               'Angular',
               'HTML',
               'CSS',
@@ -1038,7 +1076,17 @@ export const SKILLS_SECTIONS: PanelSection[] = [
             label: 'Observability & monitoring',
             tags: ['Grafana', 'Graylog', 'ELK Stack', 'Sentry'],
           },
-          { label: 'Testing', tags: ['JUnit', 'Mockito', 'JaCoCo'] },
+          {
+            label: 'Testing',
+            tags: [
+              'JUnit',
+              'Mockito',
+              'JaCoCo',
+              'Vitest',
+              'React Testing Library',
+              'Playwright',
+            ],
+          },
           {
             label: 'Architecture & design',
             tags: ['Jira', 'Confluence', 'Figma', 'UML', 'SRS', 'Agile/Scrum'],
@@ -1053,6 +1101,8 @@ export const SKILLS_SECTIONS: PanelSection[] = [
               'Microsoft ADFS',
               'JWT',
               'HIPAA',
+              'SOC 2',
+              'MFA',
               'reCAPTCHA',
             ],
           },
@@ -1373,7 +1423,7 @@ export const LIGHTHOUSE_SECTIONS: PanelSection[] = [
     blocks: [
       {
         type: 'text',
-        text: 'Senior full-stack engineer and technical lead with a track record of taking healthcare products from concept to production. Java and Spring Boot on the backend, React on the front, AWS underneath, and teams of 5–10 engineers across three countries shipping weekly into U.S. hospitals under HIPAA.',
+        text: 'Senior full-stack and AI Forward Deployed Engineer and technical lead, taking healthcare products from concept to production. Java and Spring Boot on the backend, React on the front, AWS underneath, and teams of 5–10 engineers across three countries shipping weekly into U.S. hospitals under HIPAA.',
       },
       {
         type: 'stats',

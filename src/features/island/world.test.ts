@@ -187,6 +187,16 @@ describe('Angelica, the island warden', () => {
   })
 })
 
+describe('the ward staff', () => {
+  it('has a coat to wear the stethoscope over', () => {
+    /* The kit is drawn on the `blazer` and not at all without one, so
+       somebody missing it would just quietly turn up in plain clothes. */
+    const staff = NPCS.filter((n) => n.medic)
+    expect(staff.map((n) => n.id)).toContain('dana')
+    for (const n of staff) expect(n.blazer, n.id).toBeTruthy()
+  })
+})
+
 describe('Angelica on the twenty-fifth', () => {
   const angelica = NPCS.find((n) => n.id === 'inlaw-angelica')!
 

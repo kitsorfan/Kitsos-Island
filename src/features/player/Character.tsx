@@ -96,6 +96,8 @@ interface CharacterProps {
   blazer?: string
   /** The blouse under it. Off-white if not given. */
   blouse?: string
+  /** The ward's kit on top of a `blazer`: coat tails, stethoscope, badge, pens. */
+  medic?: boolean
   /** A mouth, turned up. Nobody else on the island has one. */
   smile?: boolean
   /** Overrides the dance step the seed would have picked. */
@@ -204,6 +206,7 @@ export function Character({
   dressTrim,
   blazer,
   blouse,
+  medic = false,
   smile = false,
   danceStyle,
   suit = false,
@@ -1271,6 +1274,8 @@ export function Character({
               </group>
             )}
 
+            {medic && blazer && !spacesuit && <MedicKit coat={blazer} />}
+
             {/* A dinner jacket: white shirt, lapels, bow tie */}
             {suit && (
               <group>
@@ -1575,6 +1580,108 @@ function CamoKit() {
           </mesh>
         </group>
       ))}
+    </group>
+  )
+}
+
+/** The tubing of the stethoscope: dark, because everything behind it is white. */
+const TUBING = '#27405a'
+
+/**
+ * What turns a white jacket into somebody who works on a ward: the tails of a
+ * long coat, a stethoscope round the neck, a badge on one side and two pens
+ * in a pocket on the other.
+ *
+ * It goes over the `blazer`, whose lapels stand out to z=0.227, so everything
+ * on the chest starts at 0.235: closer than that and the two faces fight over
+ * which is in front. Nothing here casts but the tails, for the reason the
+ * camouflage does not.
+ */
+function MedicKit({ coat }: { coat: string }) {
+  return (
+    <group>
+      {/* The tails, open at the front so the legs still show walking. */}
+      <mesh position={[0, 0.5, -0.17]} castShadow>
+        <boxGeometry args={[0.66, 0.34, 0.08]} />
+        <meshStandardMaterial color={coat} flatShading roughness={0.7} />
+      </mesh>
+      {[-0.23, 0.23].map((x) => (
+        <group key={x}>
+          <mesh position={[x * 1.3, 0.5, 0.02]} castShadow>
+            <boxGeometry args={[0.07, 0.34, 0.38]} />
+            <meshStandardMaterial color={coat} flatShading roughness={0.7} />
+          </mesh>
+          <mesh position={[x, 0.5, 0.18]} castShadow>
+            <boxGeometry args={[0.2, 0.34, 0.06]} />
+            <meshStandardMaterial color={coat} flatShading roughness={0.7} />
+          </mesh>
+          {/* The top edge of a hip pocket. */}
+          <mesh position={[x, 0.79, 0.214]}>
+            <boxGeometry args={[0.16, 0.025, 0.012]} />
+            <meshStandardMaterial color="#c3cfd6" roughness={0.8} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* The stethoscope: down both sides of the collar, joined across the
+          chest, and the silver end hanging off the middle. */}
+      <group position={[0, 0, 0.245]}>
+        {[-0.125, 0.125].map((x) => (
+          <mesh key={x} position={[x, 1.31, 0]}>
+            <boxGeometry args={[0.036, 0.22, 0.03]} />
+            <meshStandardMaterial color={TUBING} roughness={0.6} />
+          </mesh>
+        ))}
+        <mesh position={[0, 1.2, 0]} rotation={[0, 0, Math.PI]}>
+          <torusGeometry args={[0.125, 0.018, 6, 14, Math.PI]} />
+          <meshStandardMaterial color={TUBING} roughness={0.6} />
+        </mesh>
+        <mesh position={[0, 1.02, 0]}>
+          <boxGeometry args={[0.036, 0.13, 0.03]} />
+          <meshStandardMaterial color={TUBING} roughness={0.6} />
+        </mesh>
+        <mesh position={[0, 0.93, 0.005]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.062, 0.062, 0.035, 14]} />
+          <meshStandardMaterial
+            color="#c9d2da"
+            metalness={0.55}
+            roughness={0.3}
+          />
+        </mesh>
+      </group>
+
+      {/* The badge: a card with a coloured band, and a face on it. */}
+      <group position={[-0.225, 1.06, 0.238]}>
+        <mesh>
+          <boxGeometry args={[0.115, 0.15, 0.012]} />
+          <meshStandardMaterial color="#dfe9ee" roughness={0.6} />
+        </mesh>
+        <mesh position={[0, 0.052, 0.008]}>
+          <boxGeometry args={[0.115, 0.046, 0.008]} />
+          <meshStandardMaterial color="#1f8a96" roughness={0.6} />
+        </mesh>
+        <mesh position={[0, -0.022, 0.008]}>
+          <boxGeometry args={[0.05, 0.06, 0.008]} />
+          <meshStandardMaterial color="#d9a585" roughness={0.8} />
+        </mesh>
+      </group>
+
+      {/* Two pens, red and blue, standing out of the breast pocket. */}
+      <group position={[0.225, 1.04, 0.236]}>
+        <mesh>
+          <boxGeometry args={[0.13, 0.12, 0.01]} />
+          <meshStandardMaterial color="#e3eaee" roughness={0.8} />
+        </mesh>
+        {[
+          [-0.03, '#d0393b'],
+          [0.025, '#2b62b8'],
+        ].map(([x, color]) => (
+          <mesh key={color} position={[Number(x), 0.085, 0]}>
+            <boxGeometry args={[0.026, 0.075, 0.016]} />
+            <meshStandardMaterial color={color} roughness={0.5} />
+          </mesh>
+        ))}
+      </group>
     </group>
   )
 }

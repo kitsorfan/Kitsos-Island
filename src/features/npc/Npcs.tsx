@@ -818,6 +818,7 @@ function NpcActor({
           dressTrim={npc.dressTrim}
           blazer={npc.blazer}
           blouse={npc.blouse}
+          medic={npc.medic}
           suit={Boolean(npc.suit)}
           bowTie={npc.suit?.bowTie}
           buttonhole={npc.suit?.buttonhole}

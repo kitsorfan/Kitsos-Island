@@ -4,6 +4,7 @@ import { inSeason } from '../christmas/season'
 import { NPCS } from '../island/world'
 import type { SpecialDay } from '../../types'
 import { DAYS, daysOn, keepsakeFor, orthodoxEaster, timelyLines } from './days'
+import { addressOn, askedDate, readDate } from './today'
 
 /** Both edges of a day and the middle of it, by the visitor's own clock. */
 const allDay = (year: number, month: number, day: number) =>
@@ -94,7 +95,10 @@ describe('the special days', () => {
   })
 
   it('greet everybody in Greek as well', () => {
-    for (const day of ALL) expect(EL[DAYS[day].greeting], day).toBeTruthy()
+    for (const day of ALL) {
+      expect(EL[DAYS[day].greeting], day).toBeTruthy()
+      expect(EL[DAYS[day].name], day).toBeTruthy()
+    }
   })
 })
 
@@ -129,5 +133,37 @@ describe('what people have to say about it', () => {
     expect(keepsakeFor(true, ['independence'])).toBe('flag')
     expect(keepsakeFor(false, ['birthday', 'easter'])).toBe('egg')
     expect(keepsakeFor(true, ['easter'])).toBe('candle')
+  })
+})
+
+describe('trying a date out', () => {
+  it('reads a date, and refuses anything that is not one', () => {
+    expect(daysOn(readDate('2027-05-02')!)).toEqual(['easter'])
+    for (const junk of ['', 'easter', '2027-5-2', '2027-02-30', '2027-13-01']) {
+      expect(readDate(junk), junk).toBeNull()
+    }
+  })
+
+  it('takes the day from the address, and the clock when there is none', () => {
+    expect(daysOn(askedDate('?date=2029-04-08')!)).toEqual([
+      'birthday',
+      'easter',
+    ])
+    for (const search of ['', '?date=', '?date=someday', '?trailer']) {
+      expect(askedDate(search), search).toBeNull()
+    }
+  })
+
+  it('writes the address of any day, and the way back from it', () => {
+    const home = 'https://www.kitsorfan.com/'
+    const easter = readDate('2027-05-02')!
+    expect(addressOn(easter, home)).toBe(`${home}?date=2027-05-02`)
+    expect(addressOn(null, `${home}?date=2027-05-02#top`)).toBe(home)
+
+    // Whatever is written has to be read back as the same day.
+    for (let i = 0; i < 365; i++) {
+      const date = new Date(2027, 0, 1 + i, 12)
+      expect(askedDate(new URL(addressOn(date, home)).search)).toEqual(date)
+    }
   })
 })

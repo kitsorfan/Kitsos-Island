@@ -238,6 +238,7 @@ src/
     live/         the live sky: the sun over Athens, the weather, the card
     christmas/    the season: snow, lights, the tree, and the dates it is up
     days/         the single days: his birthday, 25 March, Ochi Day, Greek Easter
+    cheats/       the words the settings listen for, and the calendar one brings
     lecture/  party/  proposal/  calendar/  radio/  toys/
     showcase/     the side projects: their screens in the Work lobby and their cards
   shared/
@@ -303,6 +304,13 @@ Some notes on how it hangs together:
   looked up, and in 2029 it lands on his birthday, so the code keeps a list of
   days and `dressing.ts` gives each its own plot. Every day has its own tune,
   a line on the title screen, and somebody in town with something to say.
+- **There is a cheat for not waiting.** Type `calendar` (or `ημερολόγιο`) into
+  the box under Progress in the settings and a calendar comes out, with the days
+  the island dresses for marked on it and a button for each. Going to one opens
+  the page again at `?date=2027-05-02`, which is all the cheat does, and which
+  works typed by hand too: `features/days/today.ts` reads the address before it
+  asks the visitor's clock. Nothing is stored, so closing the tab or pressing
+  Back to today is the end of it. The words live in `features/cheats/cheats.ts`.
 - **The music is composed in code**, not shipped as a file — a I–V–vi–IV loop in
   D major with a pad, bass, arpeggio, melody and light percussion, scheduled a
   bar and a half ahead of the audio clock. Original by construction, so there is

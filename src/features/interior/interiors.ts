@@ -2014,6 +2014,15 @@ export const INTERIORS: Interior[] = [
               blocks: [
                 {
                   type: 'text',
+                  text: 'Three more side projects in the Work District, and both rows of screens are full: Premo, which makes videos and photos smaller, Argonauts of the Galaxy, a 3D adventure for Android with a story told in synthetic voices, and Ordino, which sorts photos into events.',
+                },
+              ],
+            },
+            {
+              heading: 'Version 1.11 · 2026-12-30',
+              blocks: [
+                {
+                  type: 'text',
                   text: 'The CV, brought up to date: Senior Software Engineer & AI FDE, two AI assistants and why one of them runs on function calling rather than MCP, and the security work. And a new face on the second floor of the Work District: Dana, a charge nurse, from the other end of the line.',
                 },
               ],
@@ -2134,7 +2143,7 @@ export const INTERIORS: Interior[] = [
         },
         journal: {
           title: 'Release notes',
-          body: `Version ${LATEST_RELEASE.version}, ${LATEST_RELEASE.date}: the CV brought up to date with the AI and security work, and Dana, a charge nurse, on the second floor of the Work District. Version 1.10: two more side projects, Ram Altman, a parody arcade game, and Accelerating Education, physics lessons in English and Greek. Version 1.9: a third side project, the website of a dental clinic in Santorini. Version 1.8.1: Founding Engineer, the right title for the first two years at Veltiston. Version 1.8: a second side project, OXI 1940, a history quiz for Ochi Day, and the screens closer together. Version 1.7: side projects on the ground floor of the Work District, starting with a dental CBCT viewer. Version 1.6.1: lighter signs, with nothing downloaded for the wordmarks. Version 1.6: a trailer, filmed in the game and cut to its own music. Version 1.5: the island keeps the real sky over Athens, weather and all. Version 1.4: the message desk says plainly when your message is on its way. Version 1.3: a motorbike you can ride on a touch screen, Greek all the way through, and Inspiration Road. Version 1.2: plays on a phone, a certificate with a link to verify it, and a message desk that transmits. Version 1.1: a two-page PDF CV, to download from the full CV. Version 1.0: the first working version of the island.`,
+          body: `Version ${LATEST_RELEASE.version}, ${LATEST_RELEASE.date}: three more side projects, Premo, which makes videos and photos smaller, Argonauts of the Galaxy, a 3D adventure for Android, and Ordino, which sorts photos into events. Version 1.11: the CV brought up to date with the AI and security work, and Dana, a charge nurse, on the second floor of the Work District. Version 1.10: two more side projects, Ram Altman, a parody arcade game, and Accelerating Education, physics lessons in English and Greek. Version 1.9: a third side project, the website of a dental clinic in Santorini. Version 1.8.1: Founding Engineer, the right title for the first two years at Veltiston. Version 1.8: a second side project, OXI 1940, a history quiz for Ochi Day, and the screens closer together. Version 1.7: side projects on the ground floor of the Work District, starting with a dental CBCT viewer. Version 1.6.1: lighter signs, with nothing downloaded for the wordmarks. Version 1.6: a trailer, filmed in the game and cut to its own music. Version 1.5: the island keeps the real sky over Athens, weather and all. Version 1.4: the message desk says plainly when your message is on its way. Version 1.3: a motorbike you can ride on a touch screen, Greek all the way through, and Inspiration Road. Version 1.2: plays on a phone, a certificate with a link to verify it, and a message desk that transmits. Version 1.1: a two-page PDF CV, to download from the full CV. Version 1.0: the first working version of the island.`,
         },
       },
     ],

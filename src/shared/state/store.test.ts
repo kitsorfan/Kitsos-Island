@@ -354,6 +354,25 @@ describe('the calendar on the basement wall', () => {
   })
 })
 
+describe('the vasilopita', () => {
+  it('is cut a slice at a time, until the coin turns up', () => {
+    useGame.setState({ pita: { taken: 0, coin: 1 } })
+    const { cutPita } = useGame.getState()
+
+    cutPita()
+    expect(useGame.getState().pita.taken).toBe(1)
+    expect(useGame.getState().dialogue?.slots).toEqual({ left: 8 })
+
+    cutPita()
+    expect(useGame.getState().pita.taken).toBe(2)
+    expect(useGame.getState().dialogue?.lines[0]).toMatch(/coin!$/)
+
+    // He has what he came for, and the rest is for other people.
+    cutPita()
+    expect(useGame.getState().pita.taken).toBe(2)
+  })
+})
+
 describe('the night', () => {
   it('turns the lights on and off', () => {
     const was = state().night

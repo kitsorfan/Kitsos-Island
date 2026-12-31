@@ -18,9 +18,9 @@ const dice = (n: number) => {
 }
 
 /**
- * Fireworks out over the sea after dark, for the two days that have them:
- * his birthday, and the night every village in Greece lets everything off at
- * once. One set of points, and no light on the ground.
+ * Fireworks out over the sea after dark, for the few nights that have them:
+ * New Year, the birthdays, and the one when every village in Greece lets
+ * everything off at once. One set of points, and no light on the ground.
  */
 export function Fireworks({ colors = COLORS }: { colors?: string[] }) {
   const points = useRef<Points>(null)

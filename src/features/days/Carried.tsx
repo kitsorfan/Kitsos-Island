@@ -1,8 +1,10 @@
 import { useMemo } from 'react'
 import { DoubleSide } from 'three'
 import type { Keepsake } from '../../types'
+import { Baked } from './Baked'
 import { Flame } from './Flame'
 import { flagTexture } from './flagCloth'
+import { crown, posy } from './flowers'
 
 /**
  * What somebody is carrying about on the day, built standing up out of the
@@ -34,6 +36,30 @@ export function Carried({ kind }: { kind: Keepsake }) {
           <Flame position={[0, 0.66, 0]} size={1.2} />
         </group>
       )
+    case 'pomegranate':
+      return (
+        <group position={[0, 0.13, 0.02]}>
+          <mesh castShadow>
+            <icosahedronGeometry args={[0.16, 1]} />
+            <meshStandardMaterial
+              color="#b8283a"
+              flatShading
+              roughness={0.55}
+            />
+          </mesh>
+          {/* The little crown they all have on top. */}
+          <mesh position={[0, 0.18, 0]}>
+            <cylinderGeometry args={[0.065, 0.03, 0.09, 6, 1, true]} />
+            <meshStandardMaterial
+              color="#8f1f2e"
+              side={DoubleSide}
+              flatShading
+            />
+          </mesh>
+        </group>
+      )
+    case 'posy':
+      return <Baked geometry={posy()} />
   }
 }
 
@@ -70,5 +96,17 @@ export function PartyHat({ color }: { color: string }) {
         <meshStandardMaterial color="#fffaf2" flatShading roughness={1} />
       </mesh>
     </group>
+  )
+}
+
+/** What everybody has on their head on the first of May. */
+export function FlowerCrown() {
+  return (
+    <Baked
+      geometry={crown()}
+      position={[0, 0.27, 0]}
+      rotation={[-0.1, 0, 0.05]}
+      receiveShadow={false}
+    />
   )
 }

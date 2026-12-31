@@ -26,10 +26,14 @@ export type Mood =
   | 'christmas'
   /** The same carol from inside, the way 'indoor' is the island's tune. */
   | 'fireside'
-  /** The single days in features/days: his birthday, the flags, and Easter. */
+  /** The single days in features/days. The two birthdays share one tune. */
+  | 'newyear'
+  | 'kites'
   | 'birthday'
   | 'parade'
   | 'easter'
+  | 'mayday'
+  | 'panigiri'
   /**
    * On the flight deck, with a rocket standing over him.
    *
@@ -1246,6 +1250,351 @@ function scheduleEaster(ac: AudioContext, index: number, at: number) {
   for (const step of [2, 5, 7]) tick(ac, at + step * half, 0.045)
 }
 
+/**
+ * New Year's morning: children at the door with a triangle, singing for their
+ * money. A major and four square, an accordion that breathes on the beat, and
+ * the triangle going the whole way through it, because nobody has ever got a
+ * child to put one down.
+ */
+const NEW_YEAR: Chord[] = [
+  { bass: 45, triad: [61, 64, 69] }, // A
+  { bass: 38, triad: [62, 66, 69] }, // D
+  { bass: 45, triad: [61, 64, 69] }, // A
+  { bass: 40, triad: [59, 64, 68] }, // E
+  { bass: 45, triad: [61, 64, 69] }, // A
+  { bass: 38, triad: [62, 66, 69] }, // D
+  { bass: 40, triad: [59, 64, 68] }, // E
+  { bass: 45, triad: [61, 64, 69] }, // A
+]
+
+const AT_THE_DOOR: (number | null)[][] = [
+  [76, null, 76, 78, 76, null, 73, null],
+  [78, null, 78, 81, 78, null, 74, null],
+  [76, null, 73, 76, 81, null, 80, 81],
+  [83, null, 80, null, 76, null, null, null],
+  [81, null, 81, 80, 78, null, 76, null],
+  [78, null, 81, 78, 76, null, 74, null],
+  [71, null, 76, 74, 73, null, 71, null],
+  [69, null, null, 76, 69, null, null, null],
+]
+
+function scheduleNewYear(ac: AudioContext, index: number, at: number) {
+  const chord = NEW_YEAR[index % NEW_YEAR.length]
+  const line = AT_THE_DOOR[index % AT_THE_DOOR.length]
+
+  for (let beat = 0; beat < 4; beat++) {
+    if (beat % 2 === 0) {
+      tone(ac, {
+        freq: midi(chord.bass + (beat ? 7 : 0)),
+        at: at + beat * BEAT,
+        duration: BEAT * 0.8,
+        type: 'triangle',
+        level: 0.3,
+      })
+      continue
+    }
+    // The bellows, in on the second beat and out on the fourth.
+    for (const note of chord.triad) {
+      tone(ac, {
+        freq: midi(note),
+        at: at + beat * BEAT,
+        duration: BEAT * 0.55,
+        type: 'sawtooth',
+        level: 0.03,
+        attack: 0.04,
+      })
+    }
+  }
+  for (let i = 0; i < line.length; i++) {
+    const note = line[i]
+    if (note === null) continue
+    // Two reeds a hair apart, which is all an accordion is.
+    for (const detune of [-7, 8]) {
+      tone(ac, {
+        freq: midi(note),
+        at: at + i * (BEAT / 2),
+        duration: BEAT * (line[i + 1] === null ? 0.92 : 0.46),
+        type: 'sawtooth',
+        level: 0.042,
+        attack: 0.03,
+        detune,
+      })
+    }
+  }
+  // Open on the beat, and damped by a small hand in between.
+  for (let i = 0; i < 8; i++) {
+    const open = i % 2 === 0
+    tone(ac, {
+      freq: midi(105),
+      at: at + i * (BEAT / 2),
+      duration: BEAT * (open ? 0.9 : 0.16),
+      type: 'sine',
+      level: open ? 0.05 : 0.028,
+      attack: 0.003,
+    })
+  }
+  thump(ac, at, 0.24)
+}
+
+/**
+ * Clean Monday, which is mostly sky. G major, a string plucked upwards a note
+ * at a time the way one is let out, and a whistle over it that holds on to
+ * whatever it gets hold of.
+ */
+const KITES: Chord[] = [
+  { bass: 43, triad: [62, 67, 71] }, // G
+  { bass: 38, triad: [62, 66, 69] }, // D
+  { bass: 40, triad: [59, 64, 67] }, // Em
+  { bass: 48, triad: [60, 64, 67] }, // C
+  { bass: 43, triad: [62, 67, 71] }, // G
+  { bass: 48, triad: [60, 64, 67] }, // C
+  { bass: 38, triad: [62, 66, 69] }, // D
+  { bass: 43, triad: [62, 67, 71] }, // G
+]
+
+const WHISTLE: (number | null)[][] = [
+  [79, null, null, 81, 83, null, null, null],
+  [81, null, null, 78, 74, null, null, null],
+  [79, null, null, 76, 83, null, 81, 79],
+  [76, null, null, 79, 84, null, null, null],
+  [83, null, null, 86, 83, null, 79, null],
+  [84, null, null, 81, 79, null, 76, null],
+  [78, null, 81, null, 86, null, 84, 81],
+  [79, null, null, null, null, null, 74, null],
+]
+
+function scheduleKites(ac: AudioContext, index: number, at: number) {
+  const chord = KITES[index % KITES.length]
+  const line = WHISTLE[index % WHISTLE.length]
+
+  pad(ac, chord.triad, at, 0.09, 0.4)
+  tone(ac, {
+    freq: midi(chord.bass),
+    at,
+    duration: BEAT * 1.8,
+    type: 'triangle',
+    level: 0.3,
+  })
+  tone(ac, {
+    freq: midi(chord.bass + 7),
+    at: at + BEAT * 2.5,
+    duration: BEAT * 1.2,
+    type: 'triangle',
+    level: 0.2,
+  })
+  // Up through the chord and out of the top of it, twice to a bar.
+  for (let i = 0; i < 8; i++) {
+    const step = i % 4
+    tone(ac, {
+      freq: midi(chord.triad[step % 3] + (step === 3 ? 12 : 0)),
+      at: at + i * (BEAT / 2),
+      duration: BEAT * 0.5,
+      type: 'triangle',
+      level: 0.085,
+      attack: 0.004,
+    })
+  }
+  for (let i = 0; i < line.length; i++) {
+    const note = line[i]
+    if (note === null) continue
+    let rest = 1
+    while (i + rest < line.length && line[i + rest] === null) rest++
+    tone(ac, {
+      freq: midi(note),
+      at: at + i * (BEAT / 2),
+      duration: (BEAT / 2) * rest * 0.96,
+      type: 'sine',
+      level: 0.15,
+      attack: 0.05,
+      vibrato: 3.4,
+    })
+  }
+  for (const beat of [1, 3]) tick(ac, at + beat * BEAT, 0.04)
+}
+
+/**
+ * The first of May, out in a field. F major and three to every beat, so the
+ * whole of it leans from side to side: a guitar going round under it, and a
+ * clarinet with nowhere to be.
+ */
+const MAY: Chord[] = [
+  { bass: 41, triad: [60, 65, 69] }, // F
+  { bass: 38, triad: [62, 65, 69] }, // Dm
+  { bass: 46, triad: [62, 65, 70] }, // Bb
+  { bass: 36, triad: [60, 64, 67] }, // C
+  { bass: 41, triad: [60, 65, 69] }, // F
+  { bass: 46, triad: [62, 65, 70] }, // Bb
+  { bass: 36, triad: [60, 64, 67] }, // C
+  { bass: 41, triad: [60, 65, 69] }, // F
+]
+
+/** Twelve to the bar rather than eight. */
+const CLARINET: (number | null)[][] = [
+  [77, null, null, 81, null, 79, 77, null, null, 72, null, null],
+  [74, null, null, 77, null, 76, 74, null, null, 69, null, null],
+  [70, null, 72, 74, null, null, 77, null, 74, 82, null, null],
+  [79, null, null, 76, null, 77, 79, null, null, null, null, null],
+  [81, null, null, 84, null, 82, 81, null, null, 77, null, null],
+  [82, null, null, 81, null, 79, 77, null, null, 74, null, null],
+  [76, null, null, 79, null, 77, 76, null, 74, 72, null, null],
+  [77, null, null, null, null, null, 72, null, null, null, null, null],
+]
+
+function scheduleMayDay(ac: AudioContext, index: number, at: number) {
+  const chord = MAY[index % MAY.length]
+  const line = CLARINET[index % CLARINET.length]
+  const third = BEAT / 3
+
+  for (const [beat, up] of [
+    [0, 0],
+    [2, 7],
+  ]) {
+    tone(ac, {
+      freq: midi(chord.bass + up),
+      at: at + beat * BEAT,
+      duration: BEAT * 1.5,
+      type: 'triangle',
+      level: 0.3,
+    })
+  }
+  for (let i = 0; i < 12; i++) {
+    tone(ac, {
+      freq: midi(chord.triad[i % 3]),
+      at: at + i * third,
+      duration: BEAT * 0.5,
+      type: 'triangle',
+      level: i % 3 === 0 ? 0.13 : 0.085,
+      attack: 0.005,
+    })
+  }
+  for (let i = 0; i < line.length; i++) {
+    const note = line[i]
+    if (note === null) continue
+    let rest = 1
+    while (i + rest < line.length && line[i + rest] === null) rest++
+    tone(ac, {
+      freq: midi(note),
+      at: at + i * third,
+      duration: third * rest * 0.95,
+      type: 'square',
+      level: 0.055,
+      attack: 0.04,
+      vibrato: 1.8,
+    })
+  }
+  for (const beat of [1, 3]) tick(ac, at + (beat + 2 / 3) * BEAT, 0.03)
+}
+
+/**
+ * The fifteenth of August, some time after midnight. An island dance again,
+ * but a fast one, in D minor with the sixth left bright: the laouto does not
+ * stop, the drum is two against it, and the violin has sixteen notes to every
+ * bar and means to use them.
+ */
+const PANIGIRI: Chord[] = [
+  { bass: 38, triad: [62, 65, 69] }, // Dm
+  { bass: 38, triad: [62, 65, 69] }, // Dm
+  { bass: 36, triad: [60, 64, 67] }, // C
+  { bass: 38, triad: [62, 65, 69] }, // Dm
+  { bass: 41, triad: [60, 65, 69] }, // F
+  { bass: 36, triad: [60, 64, 67] }, // C
+  { bass: 43, triad: [62, 67, 71] }, // G, and the bright sixth in it
+  { bass: 38, triad: [62, 65, 69] }, // Dm
+]
+
+const FIDDLE: (number | null)[][] = [
+  [74, null, 76, 77, 76, null, 74, null, 77, null, 79, 81, 79, null, 77, null],
+  [81, null, 79, 77, 79, null, 77, 76, 77, null, 76, 74, 76, null, null, null],
+  [72, null, 74, 76, 74, null, 72, null, 76, null, 77, 79, 77, null, 76, null],
+  [
+    77,
+    null,
+    76,
+    74,
+    76,
+    null,
+    72,
+    null,
+    74,
+    null,
+    null,
+    null,
+    74,
+    null,
+    null,
+    null,
+  ],
+  [81, null, 82, 84, 82, null, 81, null, 84, null, 82, 81, 79, null, 77, null],
+  [79, null, 81, 82, 81, null, 79, null, 76, null, 77, 79, 77, null, 76, null],
+  [74, null, 76, 79, 83, null, 81, 79, 83, null, 81, 79, 76, null, 74, null],
+  [
+    77,
+    null,
+    76,
+    74,
+    73,
+    null,
+    76,
+    null,
+    74,
+    null,
+    null,
+    null,
+    74,
+    null,
+    null,
+    null,
+  ],
+]
+
+function schedulePanigiri(ac: AudioContext, index: number, at: number) {
+  const chord = PANIGIRI[index % PANIGIRI.length]
+  const line = FIDDLE[index % FIDDLE.length]
+  const step = BEAT / 4
+
+  for (let i = 0; i < 8; i++) {
+    const accent = i % 2 === 0
+    if (accent) {
+      tone(ac, {
+        freq: midi(chord.bass + (i % 4 ? 7 : 0)),
+        at: at + i * step * 2,
+        duration: BEAT * 0.5,
+        type: 'triangle',
+        level: 0.28,
+      })
+    }
+    chord.triad.forEach((note, string) => {
+      tone(ac, {
+        freq: midi(note),
+        // Down across the strings, and back up them.
+        at: at + i * step * 2 + (accent ? string : 2 - string) * 0.012,
+        duration: BEAT * 0.3,
+        type: 'sawtooth',
+        level: accent ? 0.042 : 0.026,
+        attack: 0.004,
+      })
+    })
+  }
+  for (let i = 0; i < line.length; i++) {
+    const note = line[i]
+    if (note === null) continue
+    const held = line[(i + 1) % line.length] === null
+    tone(ac, {
+      freq: midi(note),
+      at: at + i * step,
+      duration: step * (held ? 1.8 : 0.95),
+      type: 'sawtooth',
+      level: 0.058,
+      attack: 0.018,
+      vibrato: held ? 2.6 : 1,
+    })
+  }
+  for (const beat of [0, 1.5, 2, 3.5]) {
+    thump(ac, at + beat * BEAT, beat % 2 === 0 ? 0.36 : 0.22, 140, 62)
+  }
+  for (const beat of [1, 2.5, 3]) tick(ac, at + beat * BEAT, 0.045)
+}
+
 /* -------------------------------- tracks ------------------------------ */
 
 interface Track {
@@ -1398,6 +1747,10 @@ const TRACKS: Record<Mood, Track> = {
   birthday: { gain: 0.16, cutoff: 3600, play: scheduleBirthday },
   parade: { gain: 0.27, cutoff: 2800, play: scheduleParade },
   easter: { gain: 0.23, cutoff: 3000, play: scheduleEaster },
+  newyear: { gain: 0.27, cutoff: 5200, play: scheduleNewYear },
+  kites: { gain: 0.155, cutoff: 3600, play: scheduleKites },
+  mayday: { gain: 0.2, cutoff: 2800, play: scheduleMayDay },
+  panigiri: { gain: 0.21, cutoff: 3000, play: schedulePanigiri },
 }
 
 /* ------------------------------ sequencing ---------------------------- */

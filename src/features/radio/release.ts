@@ -5,7 +5,7 @@
  * pulling in every room on the island to find out.
  */
 export const LATEST_RELEASE = {
-  version: '1.14',
+  version: '1.15',
   /** ISO date, as the release notes print it. */
   date: '2026-12-31',
 } as const

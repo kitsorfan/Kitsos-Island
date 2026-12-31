@@ -26,6 +26,8 @@ import type {
 import * as sfx from '../engine/audio'
 import { LEVELS, setSfxLevel as applySfxLevel } from '../engine/audio'
 import { BIRTHDAY, clampDate, isFeast } from '../../features/calendar/calendar'
+import { bakePita, cutSlice } from '../../features/days/pita'
+import type { Pita } from '../../features/days/pita'
 import {
   LIFT_DOORS,
   LIFT_PER_FLOOR,
@@ -612,6 +614,8 @@ interface GameState {
   launched: boolean
   /** The panel, while he is in the car and has not pressed anything. */
   liftCall: LiftCall | null
+  /** The New Year's cake, and which slice of it has the coin in. */
+  pita: Pita
   /**
    * What the calendar on the basement wall is turned to, and whether that
    * happens to be Christmas Day. The second is only ever the first read
@@ -752,6 +756,9 @@ interface GameState {
   /** Escape: the candles out, her away, and back to an ordinary night. */
   clearProposal: () => void
   markMoved: () => void
+
+  /** The New Year's cake by the square: another slice of it, coin or no coin. */
+  cutPita: () => void
 
   /** Takes the calendar off the wall, and puts it back. */
   openCalendar: () => void
@@ -1125,6 +1132,7 @@ export const useGame = create<GameState>((raw, get) => {
     trophies: RESTORED.trophies,
     calendar: SAVED.calendar,
     christmas: isFeast(SAVED.calendar),
+    pita: bakePita(),
     firstPerson: false,
     handLight: 'flashlight',
     swimming: false,
@@ -1578,6 +1586,21 @@ export const useGame = create<GameState>((raw, get) => {
     closeArcade: () => {
       sfx.cancel()
       set({ mode: 'explore' })
+    },
+
+    /* ---------------------------- New Year ---------------------------- */
+
+    cutPita: () => {
+      const cut = cutSlice(get().pita)
+      if (cut.found) sfx.jingle()
+      else sfx.confirm()
+      set({ pita: cut.pita })
+      get().talk({
+        speaker: 'Vasilopita',
+        role: 'Baked last night',
+        lines: cut.lines,
+        slots: { left: cut.left },
+      })
     },
 
     /* ----------------------------- calendar --------------------------- */

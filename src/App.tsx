@@ -146,12 +146,11 @@ export default function App() {
             (area === 'island'
               ? party
                 ? 'party'
-                : /* The carol belongs to the whole island at Christmas, day
-                     and night, and not only to the basement. */
-                  SEASON
-                  ? 'christmas'
-                  : /* And a feast day has its own tune, after dark too. */
-                    (DAY_MOOD ?? (night ? 'night' : 'island'))
+                : /* A feast day has its own tune, after dark too. For the
+                     rest of Christmas the carol belongs to the whole
+                     island, and not only to the basement. */
+                  (DAY_MOOD ??
+                  (SEASON ? 'christmas' : night ? 'night' : 'island'))
               : /* The summit room is a flight deck and gets the fanfare.
                    'lighthouse' - the quiet, shimmering one - was written for
                    a keeper's room, and it is the wrong music for a man

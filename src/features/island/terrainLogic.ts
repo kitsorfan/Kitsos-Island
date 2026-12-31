@@ -450,7 +450,7 @@ export interface Scatter {
   variant: number
 }
 
-function scatter(
+export function scatter(
   count: number,
   seed: number,
   opts: {

@@ -137,6 +137,11 @@ export const FEAST: Record<string, string> = {
   'Greek Independence Day': 'Επέτειος της Επανάστασης του 1821',
   'Ochi Day': 'Επέτειος του Όχι',
   'Greek Easter': 'Πάσχα',
+  'New Year’s Day': 'Πρωτοχρονιά',
+  'Clean Monday': 'Καθαρά Δευτέρα',
+  'May Day': 'Πρωτομαγιά',
+  'The fifteenth of August': 'Δεκαπενταύγουστος',
+  'The island’s birthday': 'Τα γενέθλια του νησιού',
   'A day like any other': 'Μια μέρα σαν όλες τις άλλες',
   'What the island celebrates': 'Τι γιορτάζει το νησί',
   'Previous year': 'Προηγούμενη χρονιά',
@@ -145,6 +150,69 @@ export const FEAST: Record<string, string> = {
   'Back to today': 'Πίσω στο σήμερα',
   'The island opens again on the day you choose. What you have found is kept.':
     'Το νησί θα ξανανοίξει στη μέρα που διάλεξες. Ό,τι έχεις βρει δεν χάνεται.',
+
+  /* ------------------------------- New Year -------------------------- */
+  'Happy New Year! There is a coin hidden in the vasilopita.':
+    'Καλή χρονιά! Κάπου στη βασιλόπιτα κρύβεται το φλουρί.',
+  'And many happy returns to me: it is Saint Basil’s, and I am a Vasilis. The vasilopita is by the square. There is a coin in it, so mind your teeth.':
+    'Χρόνια πολλά και σε μένα, του Αγίου Βασιλείου σήμερα και γιορτάζω! Η βασιλόπιτα είναι δίπλα στην πλατεία. Έχει φλουρί μέσα, πρόσεχε τα δόντια σου.',
+  'Right foot first over the doorstep, my child, for a good year. Then the pomegranate, down on the step, as hard as you can.':
+    'Με το δεξί να μπεις, παιδί μου, να μας πάει καλά η χρονιά. Και μετά το ρόδι στο κατώφλι, με όλη σου τη δύναμη.',
+  Vasilopita: 'Βασιλόπιτα',
+  'Baked last night': 'Βγήκε χθες βράδυ από τον φούρνο',
+  'The first three slices are spoken for: one for Christ, one for the house, and one for whoever turns up late. The coin could be in any of the others.':
+    'Τα τρία πρώτα κομμάτια είναι πιασμένα: του Χριστού, του σπιτιού και του ξένου. Το φλουρί μπορεί να είναι σε οποιοδήποτε από τα άλλα.',
+  'You take a slice. Orange, almonds, a cloud of icing sugar, and no coin.':
+    'Παίρνεις ένα κομμάτι. Πορτοκάλι, αμύγδαλο, μπόλικη άχνη, και φλουρί πουθενά.',
+  'Another slice. Delicious, and still no coin.':
+    'Άλλο ένα κομμάτι. Πεντανόστιμο, αλλά ούτε εδώ είναι το φλουρί.',
+  'Somebody is watching you now. There is no coin in this one either.':
+    'Κάποιος άρχισε να σε κοιτάει. Ούτε αυτό έχει φλουρί.',
+  'There are {left} slices left.': 'Μένουν {left} κομμάτια.',
+  'There is one slice left. It can only be in there.':
+    'Έμεινε ένα κομμάτι. Εκεί θα είναι, δεν γίνεται αλλιώς.',
+  'Your teeth find it first. It is the coin!':
+    'Πρώτα το βρήκαν τα δόντια σου. Είναι το φλουρί!',
+  'Good luck for the whole of the year, then. That is how it works, and nobody on this island is going to argue with it.':
+    'Θα είσαι ο τυχερός της χρονιάς! Έτσι το θέλει το έθιμο, και στο νησί με τα έθιμα δεν τα βάζει κανείς.',
+  'The coin is already in your pocket. Leave some for everybody else.':
+    'Το φλουρί το έχεις ήδη στην τσέπη. Άσε και κανένα κομμάτι για τους άλλους.',
+
+  /* ----------------------------- Clean Monday ------------------------ */
+  'Clean Monday. Look up, the kites are out!':
+    'Καθαρά Δευτέρα. Κοίτα ψηλά, βγήκαν οι χαρταετοί!',
+  'Kali Sarakosti! There is lagana on the blanket by the square. It is baked on one day of the year, and this is the day.':
+    'Καλή Σαρακοστή! Έχει λαγάνα στην κουβέρτα, δίπλα στην πλατεία. Μια μέρα τον χρόνο τη βγάζουν οι φούρνοι, και είναι σήμερα.',
+  'My kite goes higher than the radio mast! I let out ALL the string!':
+    'Ο χαρταετός μου πάει πιο ψηλά κι από την κεραία! Αμόλησα ΟΛΗ την καλούμπα!',
+  'No fish today. Octopus, cuttlefish, taramosalata. They call it fasting, and I have never once got up hungry from it.':
+    'Σήμερα ψάρι δεν έχει. Έχει χταπόδι, σουπιές, ταραμοσαλάτα. Νηστεία το λένε, κι εγώ νηστικός δεν σηκώθηκα ποτέ.',
+
+  /* ------------------------------- May Day --------------------------- */
+  'Happy May Day! There is a wreath on every door.':
+    'Καλή Πρωτομαγιά! Κάθε πόρτα έχει βάλει το στεφάνι της.',
+  'I was out before the sun picking these. The wreath stays on the door until Saint John’s in June. Then we burn it, and we jump over the fire.':
+    'Βγήκα πριν τον ήλιο να τα μαζέψω. Το στεφάνι μένει στην πόρτα ως του Αϊ-Γιαννιού του Κλήδονα. Μετά το καίμε, και πηδάμε πάνω από τη φωτιά.',
+  'Pick some, everything is out. The poppies are for the colour. The daisies are for he loves me, he loves me not.':
+    'Κόψε κι εσύ, έχουν ανθίσει τα πάντα. Οι παπαρούνες είναι για το χρώμα. Οι μαργαρίτες για το «μ’ αγαπά, δεν μ’ αγαπά».',
+
+  /* ------------------------- the fifteenth of August ----------------- */
+  'The fifteenth of August. The tables are out, sit anywhere!':
+    'Δεκαπενταύγουστος. Στρώσαμε τραπέζια, κάτσε όπου βρεις!',
+  'Chronia polla! The fifteenth of August, the Easter of the summer. The tables are everybody’s, and nobody goes home before the violin does.':
+    'Χρόνια πολλά! Δεκαπενταύγουστος, το Πάσχα του καλοκαιριού. Τα τραπέζια είναι για όλους, και κανείς δεν φεύγει πριν σταματήσει το βιολί.',
+  'Athens is empty today. Everybody who lives there is at a table like this one, on an island like this one.':
+    'Η Αθήνα σήμερα είναι άδεια. Όλοι είναι σ’ ένα τέτοιο τραπέζι, σ’ ένα τέτοιο νησί.',
+  'Shout Maria across the square today and half of it turns round. Shout Panagiotis and you get the other half.':
+    'Φώναξε «Μαρία» στην πλατεία σήμερα και γυρίζει η μισή. Φώναξε «Παναγιώτη» και γυρίζει κι η άλλη μισή.',
+
+  /* -------------------------- the island’s birthday ------------------ */
+  'The island’s own birthday! It opened on 25 September 2026.':
+    'Σήμερα έχει γενέθλια το νησί! Άνοιξε στις 25 Σεπτεμβρίου 2026.',
+  'Today it is the island itself that has a birthday. The first version went up on 25 September 2026, and there is a candle on the cake for every year since.':
+    'Σήμερα έχει γενέθλια το ίδιο το νησί. Η πρώτη του έκδοση βγήκε στις 25 Σεπτεμβρίου 2026, και η τούρτα έχει ένα κεράκι για κάθε χρόνο από τότε.',
+  'The cake is the island! I am having the lighthouse.':
+    'Η τούρτα είναι το νησί! Εγώ θα φάω τον φάρο.',
 
   /* ------------------------------ his birthday ----------------------- */
   'It is Kitsos’ birthday today. The cake is by the square!':

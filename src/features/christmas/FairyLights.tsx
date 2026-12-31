@@ -18,20 +18,22 @@ const SETS = 3
 export function FairyLights({
   at,
   size = 0.15,
+  colors = FAIRY,
 }: {
   at: Vec3[]
   size?: number
+  colors?: string[]
 }) {
   const sets = useMemo(
     () =>
       Array.from({ length: SETS }, (_, set) =>
         at.flatMap((position, i) =>
           i % SETS === set
-            ? [{ position, color: FAIRY[i % FAIRY.length] }]
+            ? [{ position, color: colors[i % colors.length] }]
             : [],
         ),
       ),
-    [at],
+    [at, colors],
   )
   return (
     <>

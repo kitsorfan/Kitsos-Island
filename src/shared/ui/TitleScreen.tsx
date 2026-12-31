@@ -1,6 +1,6 @@
 import { NAME, PROFILE } from '../../features/cv/profile'
 import { SEASON, SEASON_GREETING } from '../../features/christmas/season'
-import { DAYS, TODAY } from '../../features/days/days'
+import { DAYS, TODAY, isToday } from '../../features/days/days'
 import { useGame } from '../state/store'
 import * as sfx from '../engine/audio'
 import { useT } from '../i18n/useT'
@@ -24,15 +24,19 @@ export function TitleScreen() {
           <span>{t('KITSOS')}</span>
           <span>{t('ISLAND')}</span>
         </h1>
-        {SEASON && (
+        {/* New Year's Day is the one day inside the season with a greeting of
+            its own, and it does not need wishing twice. */}
+        {SEASON && !isToday('newyear') && (
           <p className="title__season">
-            <span aria-hidden>🎄</span> {t(SEASON_GREETING)}{' '}
+            <span aria-hidden>🎄</span> {t(SEASON_GREETING)}
+            {'\u00a0'}
             <span aria-hidden>🎄</span>
           </p>
         )}
         {TODAY.map((day) => (
           <p key={day} className={`title__season title__season--${day}`}>
-            <span aria-hidden>{DAYS[day].icon}</span> {t(DAYS[day].greeting)}{' '}
+            <span aria-hidden>{DAYS[day].icon}</span> {t(DAYS[day].greeting)}
+            {'\u00a0'}
             <span aria-hidden>{DAYS[day].icon}</span>
           </p>
         ))}

@@ -115,13 +115,23 @@ export interface DinnerSuit {
 }
 
 /** The single days the island dresses for. See features/days. */
-export type SpecialDay = 'birthday' | 'independence' | 'ochi' | 'easter'
+export type SpecialDay =
+  | 'newyear'
+  | 'cleanmonday'
+  | 'birthday'
+  | 'independence'
+  | 'ochi'
+  | 'easter'
+  | 'mayday'
+  | 'panigiri'
+  | 'anniversary'
 
 /**
- * What the townspeople carry about on one of them: a paper flag, a red egg
- * to knock against somebody else's, or the candle from the midnight service.
+ * What the townspeople carry about on one of them: a pomegranate to break on
+ * the doorstep, a paper flag, a red egg to knock against somebody else's, the
+ * candle from the midnight service, or a handful of whatever is in flower.
  */
-export type Keepsake = 'flag' | 'egg' | 'candle'
+export type Keepsake = 'pomegranate' | 'flag' | 'egg' | 'candle' | 'posy'
 
 /** What the player can carry in his off hand after dark, or nothing. */
 export type HandLight = 'torch' | 'flashlight'

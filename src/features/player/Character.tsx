@@ -13,7 +13,7 @@ import { partyBeat } from '../party/partyLogic'
 import { RING } from '../party/partyData'
 import { starShape } from '../launch/starShape'
 import { SEASON } from '../christmas/season'
-import { Carried, PartyHat } from '../days/Carried'
+import { Carried, FlowerCrown, PartyHat } from '../days/Carried'
 import { isToday } from '../days/days'
 import type { HandLight, Keepsake, Npc } from '../../types'
 
@@ -64,6 +64,11 @@ export interface CharacterMotion {
   flying?: number
   /** -1 diving to 1 climbing: which way the cape is taking him. */
   climb?: number
+  /**
+   * Both arms put exactly somewhere, for whoever has an instrument: how far
+   * up each is, and how far out. It has the last word over everything above.
+   */
+  arms?: { left: [up: number, out: number]; right: [up: number, out: number] }
 }
 
 interface CharacterProps {
@@ -1007,6 +1012,13 @@ export function Character({
     // — including the dance. Cancelling the arm and the lean above it is what
     // keeps a torch upright, a beam on the road, the flowers pointing up and
     // the map the right way up to read.
+    // Whatever the rest of him is doing, his hands are on an instrument.
+    if (m.arms) {
+      const { left, right } = m.arms
+      armL.current?.rotation.set(left[0], 0, left[1])
+      armR.current?.rotation.set(right[0], 0, right[1])
+    }
+
     if (gripRef.current && armL.current) {
       gripRef.current.rotation.x =
         -(lean + armL.current.rotation.x) + (hand === 'flashlight' ? 0.12 : 0)
@@ -1523,14 +1535,13 @@ export function Character({
               {helmet && !spacesuit && <Helmet color={helmet} />}
               {kit && !helmet && !spacesuit && <Mask color={kit} />}
               {!helmet && !spacesuit && <Accessory prop={prop} />}
-              {FESTIVE &&
+              {HEAD_FOR_IT &&
                 !bareheaded &&
                 !helmet &&
                 !spacesuit &&
                 !kit &&
                 !suit &&
-                !(prop && HEADWEAR.has(prop)) &&
-                (SEASON ? <SantaHat /> : <PartyHat color={hatColor(seed)} />)}
+                !(prop && HEADWEAR.has(prop)) && <FestiveHat seed={seed} />}
             </group>
           </group>
         </group>
@@ -2782,8 +2793,16 @@ const HEADWEAR = new Set<Npc['prop']>([
   'flowers',
 ])
 
-/** Whether there is a hat for everybody today, and which one. */
-const FESTIVE = SEASON || isToday('birthday')
+/** Whose birthday it is does not matter to the hat: his, or the island's. */
+const PARTY = isToday('birthday') || isToday('anniversary')
+
+/** Whether there is something for everybody's head today. */
+const HEAD_FOR_IT = SEASON || PARTY || isToday('mayday')
+
+function FestiveHat({ seed }: { seed: number }) {
+  if (SEASON) return <SantaHat />
+  return PARTY ? <PartyHat color={hatColor(seed)} /> : <FlowerCrown />
+}
 
 const HATS = ['#ff5a4e', '#ffd166', '#5fd08a', '#63b8ff', '#ff8ad0']
 const hatColor = (seed: number) =>

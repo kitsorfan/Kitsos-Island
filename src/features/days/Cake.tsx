@@ -1,5 +1,4 @@
-import { groundHeight } from '../island/terrainLogic'
-import { CAKE_RADIUS, LEFT } from './dressing'
+import { FeastTable } from './FeastTable'
 import { Flame } from './Flame'
 
 /** Each tier: its radius, how tall it is, and where it stands. */
@@ -18,20 +17,9 @@ const CANDLE_COLORS = ['#ff5a4e', '#ffd166', '#5fd08a', '#63b8ff', '#ff8ad0']
  * His birthday cake, taller than he is. It does not say how old he is. There
  * are five candles because five fit, and it is not a CV anybody dates.
  */
-export function Cake({ lit }: { lit: boolean }) {
-  const [x, z] = LEFT.position
+export function Cake({ lit, night }: { lit: boolean; night: boolean }) {
   return (
-    <group position={[x, groundHeight(x, z), z]} rotation={[0, LEFT.facing, 0]}>
-      {/* The table, with a cloth to the ground. */}
-      <mesh position={[0, 0.46, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[1.6, CAKE_RADIUS, 0.92, 18]} />
-        <meshStandardMaterial color="#fbf7ee" flatShading roughness={1} />
-      </mesh>
-      <mesh position={[0, 0.9, 0]}>
-        <cylinderGeometry args={[1.66, 1.66, 0.07, 18]} />
-        <meshStandardMaterial color="#e0574a" flatShading roughness={0.95} />
-      </mesh>
-
+    <FeastTable trim="#e0574a" glowing={lit && night}>
       {TIERS.map(([radius, height, y, sponge]) => (
         <group key={y} position={[0, y, 0]}>
           <mesh position={[0, height / 2, 0]} castShadow receiveShadow>
@@ -92,6 +80,6 @@ export function Cake({ lit }: { lit: boolean }) {
           </group>
         )
       })}
-    </group>
+    </FeastTable>
   )
 }

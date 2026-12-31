@@ -237,7 +237,7 @@ src/
     paintball/  moto/  balloon/  hide/  rescue/     one minigame each
     live/         the live sky: the sun over Athens, the weather, the card
     christmas/    the season: snow, lights, the tree, and the dates it is up
-    days/         the single days: his birthday, 25 March, Ochi Day, Greek Easter
+    days/         the single days: New Year, Greek Easter, 15 August, seven more
     cheats/       the words the settings listen for, and the calendar one brings
     lecture/  party/  proposal/  calendar/  radio/  toys/
     showcase/     the side projects: their screens in the Work lobby and their cards
@@ -296,14 +296,27 @@ Some notes on how it hangs together:
   Live still has the last word on the weather, and the trailer is always
   filmed in summer. The wall calendar in the basement keeps a Christmas of
   its own, and is a separate thing.
-- **And four other days get dressed for.** `features/days/days.ts` has the
-  dates: his birthday on 8 April (a cake, balloons, a party hat on everybody),
-  25 March and 28 October (a flag on every lamp post, and 1821 or ΟΧΙ in
-  letters taller than he is), and Greek Easter, Sunday and Monday (a spit, red
-  eggs, candles and fireworks after dark). Easter is worked out rather than
-  looked up, and in 2029 it lands on his birthday, so the code keeps a list of
-  days and `dressing.ts` gives each its own plot. Every day has its own tune,
-  a line on the title screen, and somebody in town with something to say.
+- **And nine other days get dressed for.** `features/days/days.ts` has the
+  dates:
+
+  | Day                            | What is out                                      |
+  | ------------------------------ | ------------------------------------------------ |
+  | 1 January, New Year            | a vasilopita to cut, with a coin in one slice    |
+  | Clean Monday                   | kites, and lagana and taramosalata on a blanket  |
+  | 25 March                       | flags, and 1821 in letters taller than he is     |
+  | 8 April, his birthday          | a cake, balloons, a party hat on everybody       |
+  | Greek Easter, Sunday to Monday | a spit, red eggs, and candles after dark         |
+  | 1 May                          | poppies, and a wreath of flowers on every door   |
+  | 15 August                      | long tables, a violin and a laouto               |
+  | 25 September, the island’s own | a cake that is a map of it, with a candle a year |
+  | 28 October, Ochi Day           | flags again, and ΟΧΙ                             |
+
+  Easter is worked out rather than looked up, and Clean Monday is counted back
+  from it. In 2029 Easter lands on his birthday, so the code keeps a list of
+  days and `dressing.ts` gives each its own plot. Every day has a tune, a line
+  on the title screen, and somebody in town with something to say. New
+  Year, Easter and the two birthdays have fireworks after dark as well.
+
 - **There is a cheat for not waiting.** Type `calendar` (or `ημερολόγιο`) into
   the box under Progress in the settings and a calendar comes out, with the days
   the island dresses for marked on it and a button for each. Going to one opens

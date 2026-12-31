@@ -167,6 +167,7 @@ canvas {
 /* Only from the first of December to the seventh of January, and on the
    single days the island dresses for. */
 .title__season {
+  text-wrap: balance;
   margin: 1.4rem 0 -0.4rem;
   font-size: 1.12rem;
   font-weight: 800;
@@ -174,8 +175,14 @@ canvas {
 }
 
 .title__season--independence,
-.title__season--ochi {
+.title__season--ochi,
+.title__season--cleanmonday,
+.title__season--panigiri {
   color: #0d5eaf;
+}
+
+.title__season--anniversary {
+  color: #2f7d46;
 }
 
 .title__name {

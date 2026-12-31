@@ -155,6 +155,7 @@ describe('the Greek island', () => {
     for (const sign of world.SIGNS) phrases.push(`Read <b>${sign.label}</b>`)
     phrases.push(`Read <b>${minigames.BOARD.label}</b>`)
     phrases.push(`Press <b>${partyData.PARTY_BUTTON.label}</b>`)
+    phrases.push('Cut <b>the vasilopita</b>')
     phrases.push(`Talk to <b>${partyData.AMALIA.name}</b>`)
     for (const room of interiors.INTERIORS) {
       for (const e of room.exhibits) {

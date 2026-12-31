@@ -3,7 +3,14 @@ import { EL } from '../../shared/i18n/el'
 import { inSeason } from '../christmas/season'
 import { NPCS } from '../island/world'
 import type { SpecialDay } from '../../types'
-import { DAYS, daysOn, keepsakeFor, orthodoxEaster, timelyLines } from './days'
+import {
+  DAYS,
+  daysOn,
+  islandAge,
+  keepsakeFor,
+  orthodoxEaster,
+  timelyLines,
+} from './days'
 import { addressOn, askedDate, readDate } from './today'
 
 /** Both edges of a day and the middle of it, by the visitor's own clock. */
@@ -59,6 +66,9 @@ describe('the special days', () => {
       expect(allDay(year, 4, 8)).toEqual(Array(3).fill(['birthday']))
       expect(allDay(year, 3, 25)).toEqual(Array(3).fill(['independence']))
       expect(allDay(year, 10, 28)).toEqual(Array(3).fill(['ochi']))
+      expect(allDay(year, 1, 1)).toEqual(Array(3).fill(['newyear']))
+      expect(allDay(year, 5, 1)).toEqual(Array(3).fill(['mayday']))
+      expect(allDay(year, 8, 15)).toEqual(Array(3).fill(['panigiri']))
     }
     for (const [month, day] of [
       [4, 7],
@@ -67,31 +77,64 @@ describe('the special days', () => {
       [3, 26],
       [10, 27],
       [10, 29],
+      [12, 31],
+      [1, 2],
+      [4, 30],
+      [8, 14],
+      [8, 16],
+      [9, 24],
+      [9, 26],
     ]) {
       expect(allDay(2027, month, day)).toEqual(Array(3).fill([]))
     }
   })
 
   it('keep Easter for the Sunday and the Monday', () => {
-    expect(allDay(2027, 5, 1).flat()).toEqual([])
+    expect(allDay(2028, 4, 15).flat()).toEqual([])
     expect(allDay(2027, 5, 2)).toEqual(Array(3).fill(['easter']))
     expect(allDay(2027, 5, 3)).toEqual(Array(3).fill(['easter']))
     expect(allDay(2027, 5, 4).flat()).toEqual([])
   })
 
-  it('have both when Easter falls on his birthday', () => {
-    expect(daysOn(new Date(2029, 3, 8, 12))).toEqual(['birthday', 'easter'])
+  it('find Clean Monday seven weeks before the Monday after Easter', () => {
+    for (const [year, month, day] of [
+      [2024, 3, 18],
+      [2025, 3, 3],
+      [2026, 2, 23],
+      [2027, 3, 15],
+      [2028, 2, 28],
+      [2029, 2, 19],
+    ]) {
+      expect(allDay(year, month, day), `${year}`).toEqual(
+        Array(3).fill(['cleanmonday']),
+      )
+      expect(new Date(year, month - 1, day).getDay()).toBe(1)
+    }
   })
 
-  it('leave Christmas to itself, and most of the year alone', () => {
+  it('give the island a birthday from the year after it opened', () => {
+    expect(allDay(2026, 9, 25).flat()).toEqual([])
+    expect(allDay(2027, 9, 25)).toEqual(Array(3).fill(['anniversary']))
+    expect(islandAge(new Date(2027, 8, 25))).toBe(1)
+    expect(islandAge(new Date(2031, 8, 25))).toBe(5)
+  })
+
+  it('have both when Easter falls on somebody else’s day', () => {
+    expect(daysOn(new Date(2029, 3, 8, 12))).toEqual(['birthday', 'easter'])
+    // Easter Sunday of 2016, when Easter had the music and the first of May
+    // had the flowers.
+    expect(daysOn(new Date(2016, 4, 1, 12))).toEqual(['easter', 'mayday'])
+  })
+
+  it('leave all of Christmas alone but New Year, and most of the year', () => {
     let dressed = 0
     for (let i = 0; i < 365; i++) {
       const date = new Date(2027, 0, 1 + i, 12)
       const days = daysOn(date)
       if (days.length) dressed++
-      expect(days.length > 0 && inSeason(date)).toBe(false)
+      if (inSeason(date)) expect(days).toEqual(i === 0 ? ['newyear'] : [])
     }
-    expect(dressed).toBe(5)
+    expect(dressed).toBe(10)
   })
 
   it('greet everybody in Greek as well', () => {
@@ -123,6 +166,7 @@ describe('what people have to say about it', () => {
       'cake',
       'eggs',
     ])
+    expect(timelyLines(npc, true, ['birthday'])).toEqual(['cake', 'snow'])
     expect(timelyLines({}, true, ALL)).toEqual([])
   })
 
@@ -133,6 +177,9 @@ describe('what people have to say about it', () => {
     expect(keepsakeFor(true, ['independence'])).toBe('flag')
     expect(keepsakeFor(false, ['birthday', 'easter'])).toBe('egg')
     expect(keepsakeFor(true, ['easter'])).toBe('candle')
+    expect(keepsakeFor(false, ['newyear'])).toBe('pomegranate')
+    expect(keepsakeFor(true, ['mayday'])).toBe('posy')
+    expect(keepsakeFor(true, ['easter', 'mayday'])).toBe('candle')
   })
 })
 

@@ -77,8 +77,8 @@ import {
 } from '../lecture/lecture'
 import { PLAYER_POS, PLAYER_VIEW } from './playerLogic'
 import { SEASON } from '../christmas/season'
-import { timelyLines } from '../days/days'
-import { dayColliders } from '../days/dressing'
+import { isToday, timelyLines } from '../days/days'
+import { LEFT, dayColliders } from '../days/dressing'
 import { SNOWMAN_COLLIDERS } from '../christmas/snowmen'
 import {
   cameraZoom,
@@ -862,6 +862,19 @@ export function Player() {
               lines: engaged ? AMALIA.engaged : AMALIA.lines,
             })
           },
+        })
+      }
+
+      if (isToday('newyear')) {
+        list.push({
+          id: 'vasilopita',
+          kind: 'board',
+          label: 'the vasilopita',
+          verb: 'Cut',
+          x: LEFT.position[0],
+          z: LEFT.position[1],
+          range: 3.6,
+          trigger: () => useGame.getState().cutPita(),
         })
       }
 

@@ -32,23 +32,33 @@ describe('the magic word', () => {
 })
 
 describe('what there is to see', () => {
-  it('is five things a year, in order, with Easter wherever it falls', () => {
+  it('is ten things a year, in order, with Easter wherever it falls', () => {
     const dates = (year: number) =>
       celebrationsIn(year).map(({ date }) => [
         date.getMonth() + 1,
         date.getDate(),
       ])
     expect(dates(2027)).toEqual([
+      [1, 1],
+      [3, 15],
       [3, 25],
       [4, 8],
+      [5, 1],
       [5, 2],
+      [8, 15],
+      [9, 25],
       [10, 28],
       [12, 1],
     ])
     expect(dates(2029)).toEqual([
+      [1, 1],
+      [2, 19],
       [3, 25],
       [4, 8],
       [4, 8],
+      [5, 1],
+      [8, 15],
+      [9, 25],
       [10, 28],
       [12, 1],
     ])

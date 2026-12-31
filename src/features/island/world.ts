@@ -436,6 +436,18 @@ export const NPCS: Npc[] = [
       'Happy holidays! We turn the fountain off for the winter, so we stood the tree in it. No complaints so far.',
     ],
     dayLines: {
+      newyear: [
+        'And many happy returns to me: it is Saint Basil’s, and I am a Vasilis. The vasilopita is by the square. There is a coin in it, so mind your teeth.',
+      ],
+      cleanmonday: [
+        'Kali Sarakosti! There is lagana on the blanket by the square. It is baked on one day of the year, and this is the day.',
+      ],
+      panigiri: [
+        'Chronia polla! The fifteenth of August, the Easter of the summer. The tables are everybody’s, and nobody goes home before the violin does.',
+      ],
+      anniversary: [
+        'Today it is the island itself that has a birthday. The first version went up on 25 September 2026, and there is a candle on the cake for every year since.',
+      ],
       birthday: [
         'You picked a good day. The eighth of April: it is his birthday. The cake by the square is for everybody.',
       ],
@@ -622,6 +634,9 @@ export const NPCS: Npc[] = [
     ],
     pace: 1.5,
     dayLines: {
+      panigiri: [
+        'Shout Maria across the square today and half of it turns round. Shout Panagiotis and you get the other half.',
+      ],
       ochi: [
         'He made a quiz about today, OXI 1940. It is on a screen on the ground floor of the Work District. Eighteen out of twenty and there is a medal in it.',
       ],
@@ -651,6 +666,11 @@ export const NPCS: Npc[] = [
       [-18, 8],
     ],
     pace: 1.3,
+    dayLines: {
+      mayday: [
+        'Pick some, everything is out. The poppies are for the colour. The daisies are for he loves me, he loves me not.',
+      ],
+    },
     lines: [
       'Looking for the Lighthouse? Freedom Road, north-west, out to the cape.',
       'Locked since before I moved here. Five keys, they say. One per district.',
@@ -707,6 +727,12 @@ export const NPCS: Npc[] = [
       'The lights stay up until the seventh of January. That is Saint John’s, which makes it my nameday, so nobody goes up a ladder before the cake.',
     ],
     dayLines: {
+      cleanmonday: [
+        'No fish today. Octopus, cuttlefish, taramosalata. They call it fasting, and I have never once got up hungry from it.',
+      ],
+      panigiri: [
+        'Athens is empty today. Everybody who lives there is at a table like this one, on an island like this one.',
+      ],
       easter: ['Lamb today. The fish have the day off.'],
     },
     lines: [
@@ -747,6 +773,12 @@ export const NPCS: Npc[] = [
       'There are melomakarona in the oven. You are not leaving this street without a plate of them.',
     ],
     dayLines: {
+      newyear: [
+        'Right foot first over the doorstep, my child, for a good year. Then the pomegranate, down on the step, as hard as you can.',
+      ],
+      mayday: [
+        'I was out before the sun picking these. The wreath stays on the door until Saint John’s in June. Then we burn it, and we jump over the fire.',
+      ],
       birthday: [
         'It is his birthday, bless him. He will tell you not to make a fuss. Make a fuss.',
       ],
@@ -824,6 +856,10 @@ export const NPCS: Npc[] = [
     pace: 2.2,
     seasonLines: ['I made a snowman! He does not go forward OR turn. Yet.'],
     dayLines: {
+      cleanmonday: [
+        'My kite goes higher than the radio mast! I let out ALL the string!',
+      ],
+      anniversary: ['The cake is the island! I am having the lighthouse.'],
       independence: [
         'I marched in the school parade! Left, right, left, right. My robot cannot do that yet.',
       ],

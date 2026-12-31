@@ -86,6 +86,7 @@ export const PROMPTS: Record<string, string> = {
 
   /* ----------------------- In the square and on the roads ------------- */
   'Read <b>Games Board</b>': 'Δες τα <b>Παιχνίδια του Νησιού</b>',
+  'Cut <b>the vasilopita</b>': 'Κόψε τη <b>βασιλόπιτα</b>',
   'Press <b>The Big Red Button</b>': 'Πάτα το <b>Μεγάλο Κόκκινο Κουμπί</b>',
   'Read <b>Town Plaza</b>': 'Διάβασε την πινακίδα <b>Κεντρική Πλατεία</b>',
   'Read <b>Inspiration Road</b>': 'Διάβασε την πινακίδα <b>Οδός Έμπνευσης</b>',

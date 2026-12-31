@@ -2020,6 +2020,15 @@ export const INTERIORS: Interior[] = [
               blocks: [
                 {
                   type: 'text',
+                  text: 'Five more days to keep: a vasilopita with a coin in it on New Year’s Day, kites on Clean Monday, a wreath on every door on 1 May, long tables and a violin on 15 August, and on 25 September a cake for the island itself, which opened on that day.',
+                },
+              ],
+            },
+            {
+              heading: 'Version 1.14 · 2026-12-31',
+              blocks: [
+                {
+                  type: 'text',
                   text: 'Four more days to dress up for: his birthday on 8 April, 25 March, 28 October and Greek Easter, each with music of its own and something put up by the square. Nobody has to wait for them, either. The settings now have room for a magic word, and there is one that brings out a calendar.',
                 },
               ],
@@ -2176,7 +2185,7 @@ export const INTERIORS: Interior[] = [
         },
         journal: {
           title: 'Release notes',
-          body: `Version ${LATEST_RELEASE.version}, ${LATEST_RELEASE.date}: four more days to celebrate, his birthday, 25 March, 28 October and Greek Easter, and a magic word in the settings for whoever cannot wait. Version 1.13: Christmas on the island, from 1 December to 7 January, with snow, lights and a tree in the fountain. Version 1.12.1: Dana, the charge nurse, in a white coat. Version 1.12: three more side projects, Premo, which makes videos and photos smaller, Argonauts of the Galaxy, a 3D adventure for Android, and Ordino, which sorts photos into events. Version 1.11: the CV brought up to date with the AI and security work, and Dana, a charge nurse, on the second floor of the Work District. Version 1.10: two more side projects, Ram Altman, a parody arcade game, and Accelerating Education, physics lessons in English and Greek. Version 1.9: a third side project, the website of a dental clinic in Santorini. Version 1.8.1: Founding Engineer, the right title for the first two years at Veltiston. Version 1.8: a second side project, OXI 1940, a history quiz for Ochi Day, and the screens closer together. Version 1.7: side projects on the ground floor of the Work District, starting with a dental CBCT viewer. Version 1.6.1: lighter signs, with nothing downloaded for the wordmarks. Version 1.6: a trailer, filmed in the game and cut to its own music. Version 1.5: the island keeps the real sky over Athens, weather and all. Version 1.4: the message desk says plainly when your message is on its way. Version 1.3: a motorbike you can ride on a touch screen, Greek all the way through, and Inspiration Road. Version 1.2: plays on a phone, a certificate with a link to verify it, and a message desk that transmits. Version 1.1: a two-page PDF CV, to download from the full CV. Version 1.0: the first working version of the island.`,
+          body: `Version ${LATEST_RELEASE.version}, ${LATEST_RELEASE.date}: five more days to keep, New Year’s Day, Clean Monday, 1 May, 15 August and the island’s own birthday on 25 September. Version 1.14: four more days to celebrate, his birthday, 25 March, 28 October and Greek Easter, and a magic word in the settings for whoever cannot wait. Version 1.13: Christmas on the island, from 1 December to 7 January, with snow, lights and a tree in the fountain. Version 1.12.1: Dana, the charge nurse, in a white coat. Version 1.12: three more side projects, Premo, which makes videos and photos smaller, Argonauts of the Galaxy, a 3D adventure for Android, and Ordino, which sorts photos into events. Version 1.11: the CV brought up to date with the AI and security work, and Dana, a charge nurse, on the second floor of the Work District. Version 1.10: two more side projects, Ram Altman, a parody arcade game, and Accelerating Education, physics lessons in English and Greek. Version 1.9: a third side project, the website of a dental clinic in Santorini. Version 1.8.1: Founding Engineer, the right title for the first two years at Veltiston. Version 1.8: a second side project, OXI 1940, a history quiz for Ochi Day, and the screens closer together. Version 1.7: side projects on the ground floor of the Work District, starting with a dental CBCT viewer. Version 1.6.1: lighter signs, with nothing downloaded for the wordmarks. Version 1.6: a trailer, filmed in the game and cut to its own music. Version 1.5: the island keeps the real sky over Athens, weather and all. Version 1.4: the message desk says plainly when your message is on its way. Version 1.3: a motorbike you can ride on a touch screen, Greek all the way through, and Inspiration Road. Version 1.2: plays on a phone, a certificate with a link to verify it, and a message desk that transmits. Version 1.1: a two-page PDF CV, to download from the full CV. Version 1.0: the first working version of the island.`,
         },
       },
     ],
